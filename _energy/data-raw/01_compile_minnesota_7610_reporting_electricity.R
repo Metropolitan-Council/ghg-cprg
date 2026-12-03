@@ -44,6 +44,12 @@ utility_name_lookup <- c(
   # Chaska capitalization inconsistency in 2020 filing
   "CITY OF CHASKA" = "City of Chaska",
 
+  #Remove Commission
+  "Shakopee Public Utilities Commission" = "Shakopee Public Utilities",
+  
+  #Consistent naming
+  "City of North Saint Paul" = "City of North St Paul",
+  
   # North Branch has appeared under three names
   "North Branch Municipal Water & Light" = "City of North Branch",
   "North Branch Water & Light" = "City of North Branch"
@@ -75,6 +81,8 @@ known_gaps <- tribble(
   "Elk River Municipal Utilities", 2020L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
   "Elk River Municipal Utilities", 2022L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
   "Elk River Municipal Utilities", 2023L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
+  "Elk River Municipal Utilities", 2024L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
+  "Elk River Municipal Utilities", 2025L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
   # Shakopee Public Utilities — missing early years
   "Shakopee Public Utilities", 2013L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
   "Shakopee Public Utilities", 2014L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
@@ -88,7 +96,9 @@ known_gaps <- tribble(
   "City of North Branch", 2016L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
   "City of North Branch", 2017L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
   "City of North Branch", 2018L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
-  "City of North Branch", 2020L, "not_filed", "No 7610 filing found on MN Commerce eFiling"
+  "City of North Branch", 2020L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
+  "City of North Branch", 2024L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
+  "City of North Branch", 2025L, "not_filed", "No 7610 filing found on MN Commerce eFiling"
 )
 
 
