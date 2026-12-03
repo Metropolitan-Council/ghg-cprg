@@ -16,7 +16,10 @@
 #   - County data is parsed by anchoring on the header row ("COUNTY"/"MWH"),
 #     not hardcoded cell ranges.
 #   - Filters to 9-county scope: 7 metro + Sherburne + Chisago.
-#   - GRE/Connexus Anoka dedup handled explicitly.
+#   - GRE/Connexus dedup handled explicitly (Anoka/Ramsey/Washington dropped,
+#     Hennepin/Sherburne/Chisago netted) for years GRE still included Connexus.
+#   - MVEC is kept as its own utility here; 02_ folds it back into the GRE
+#     family for post-2023 years so it matches EIA 861's GRE aggregate.
 #   - Emissions calculations are NOT performed here (see 05_* scripts).
 # ──────────────────────────────────────────────────────────────────────────────
 
@@ -52,7 +55,11 @@ utility_name_lookup <- c(
   
   # North Branch has appeared under three names
   "North Branch Municipal Water & Light" = "City of North Branch",
-  "North Branch Water & Light" = "City of North Branch"
+  "North Branch Water & Light" = "City of North Branch",
+
+  # MVEC filed its own 7610 from 2023 after leaving GRE's filing; name varies
+  "Minnesota Valley Electric Coop" = "Minnesota Valley Electric",
+  "Minnesota Valley Electric Cooperative" = "Minnesota Valley Electric"
 )
 
 harmonize_utility_names <- function(names) {
@@ -98,7 +105,9 @@ known_gaps <- tribble(
   "City of North Branch", 2018L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
   "City of North Branch", 2020L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
   "City of North Branch", 2024L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
-  "City of North Branch", 2025L, "not_filed", "No 7610 filing found on MN Commerce eFiling"
+  "City of North Branch", 2025L, "not_filed", "No 7610 filing found on MN Commerce eFiling",
+  # MVEC — own filings start 2023 (earlier years are inside GRE's filing)
+  "Minnesota Valley Electric", 2024L, "not_filed", "No 7610 filing found on MN Commerce eFiling"
 )
 
 
@@ -295,25 +304,55 @@ message(sprintf(
 elec_7610 <- elec_7610_raw %>%
   filter(county_name %in% scope_counties)
 
-# --- GRE / Connexus dedup in Anoka -------------------------------------------
-# GRE and Connexus split in 2022. Prior to that, GRE's Anoka values are a
-# double-count of Connexus deliveries. Remove GRE Anoka entirely.
+# --- GRE / Connexus dedup ----------------------------------------------------
+# Through 2022, GRE's 7610 reports wholesale load by county for its member
+# co-ops, including Connexus, which also files its own 7610. Connexus left
+# GRE's filing during 2022 (partially) and is fully out from 2023.
+#   - Anoka, Ramsey, Washington: GRE load here is (almost) entirely Connexus.
+#     From 2023 GRE reports 0 in Anoka/Ramsey and <1,000 MWh in Washington,
+#     so drop GRE rows in these counties for all years.
+#   - Hennepin, Sherburne, Chisago: GRE also carries other members here
+#     (Wright-Hennepin, MVEC, East Central), so subtract Connexus's own
+#     same-year filing from GRE while GRE still included Connexus.
 
-gre_connexus_anoka <- elec_7610 %>%
+gre_connexus_drop_counties <- c("Anoka", "Ramsey", "Washington")
+gre_connexus_net_counties <- c("Hennepin", "Sherburne", "Chisago")
+gre_connexus_last_year <- 2022L
+
+gre_connexus_overlap <- elec_7610 %>%
   filter(
-    county_name == "Anoka",
-    utility_name %in% c("Connexus Energy", "Great River Energy")
+    county_name %in% c(gre_connexus_drop_counties, gre_connexus_net_counties),
+    utility_name %in% c("Connexus Energy", "Great River Energy"),
+    emissions_year <= gre_connexus_last_year
   ) %>%
-  select(emissions_year, utility_name, value_activity) %>%
-  arrange(utility_name, emissions_year)
+  select(emissions_year, county_name, utility_name, value_activity) %>%
+  pivot_wider(names_from = utility_name, values_from = value_activity) %>%
+  arrange(county_name, emissions_year)
 
-if (nrow(gre_connexus_anoka) > 0) {
-  message("\nGRE/Connexus Anoka overlap (removing GRE):")
-  print(gre_connexus_anoka, n = 40)
+if (nrow(gre_connexus_overlap) > 0) {
+  message("\nGRE/Connexus overlap (GRE dropped in Anoka/Ramsey/Washington; Connexus netted out elsewhere):")
+  print(gre_connexus_overlap, n = 60)
 }
 
+connexus_net <- elec_7610 %>%
+  filter(
+    utility_name == "Connexus Energy",
+    county_name %in% gre_connexus_net_counties,
+    emissions_year <= gre_connexus_last_year
+  ) %>%
+  select(emissions_year, county_name, connexus_mwh = value_activity)
+
 elec_7610 <- elec_7610 %>%
-  filter(!(utility_name == "Great River Energy" & county_name == "Anoka"))
+  filter(!(utility_name == "Great River Energy" & county_name %in% gre_connexus_drop_counties)) %>%
+  left_join(connexus_net, by = c("emissions_year", "county_name")) %>%
+  mutate(
+    value_activity = if_else(
+      utility_name == "Great River Energy" & !is.na(connexus_mwh),
+      pmax(value_activity - connexus_mwh, 0),
+      value_activity
+    )
+  ) %>%
+  select(-connexus_mwh)
 
 # --- manual gap-fills ---------------------------------------------------------
 # Elk River Municipal Utilities (Sherburne County) — not in 7610 system for

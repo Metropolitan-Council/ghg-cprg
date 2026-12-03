@@ -22,6 +22,7 @@
 # data_source values:
 #   "mn_7610"              — observed from 7610 filing
 #   "manual_annual_report" — manually entered from utility annual report
+#   "mn_7610_gre_composite" — GRE + MVEC 7610 + Wright-Hennepin EIA estimate (2023+)
 #   "eia_861_gapfill"      — gap-filled using EIA 861 + county proportions
 #   "eia_861_backcast"     — backcast using EIA 861 + county proportions
 # ──────────────────────────────────────────────────────────────────────────────
@@ -389,6 +390,130 @@ message(sprintf(
 ))
 
 # ═════════════════════════════════════════════════════════════════════════════
+# PART 1b: Rebuild the GRE family for years after the member co-op split
+# ═════════════════════════════════════════════════════════════════════════════
+# From 2023, MVEC and Wright-Hennepin no longer appear in GRE's 7610 filing,
+# but eia_name_lookup still sums them into the EIA "Great River Energy" total.
+# To keep the 7610 side comparable to that EIA family total:
+#
+#   GRE family = GRE filing + MVEC's own 7610 + Wright-Hennepin estimate
+#
+# Wright-Hennepin does not file a 7610. Its Hennepin load is estimated as its
+# EIA 861 total x a fixed Hennepin share, derived once from pre-split GRE
+# years: (GRE Hennepin [net of Connexus] - estimated MVEC Hennepin) / W-H EIA.
+# Post-split years without an MVEC filing are flagged suspect below and get
+# filled from the EIA family total x nearest composite-year proportions.
+
+gre_split_year <- 2023L
+gre_partial_year <- 2022L # members leaving mid-transition; stays suspect
+mvec_name <- "Minnesota Valley Electric"
+mvec_eia_names <- c(
+  "Minnesota Valley Elec Coop", "Minnesota Valley Electric Coop",
+  "Minnesota Valley Electric Cooperative"
+)
+wh_eia_names <- c("Wright-Hennepin Coop Elec Assn", "Wright-Hennepin Cooperative")
+
+member_eia_total <- function(raw_names) {
+  eia_861_raw %>%
+    filter(utility_name_raw %in% raw_names) %>%
+    group_by(emissions_year) %>%
+    summarise(total = sum(total, na.rm = TRUE), .groups = "drop")
+}
+mvec_eia <- member_eia_total(mvec_eia_names)
+wh_eia <- member_eia_total(wh_eia_names)
+
+mvec_7610 <- elec_7610 %>% filter(utility_name == mvec_name)
+
+# MVEC county shares of its statewide total, from its own filings
+mvec_shares <- mvec_7610 %>%
+  inner_join(mvec_eia, by = "emissions_year") %>%
+  mutate(share = value_activity / total) %>%
+  group_by(county_name) %>%
+  summarise(mvec_share = mean(share), .groups = "drop")
+
+mvec_hennepin_share <- mvec_shares %>%
+  filter(county_name == "Hennepin") %>%
+  pull(mvec_share)
+if (length(mvec_hennepin_share) == 0) mvec_hennepin_share <- 0
+
+# Wright-Hennepin Hennepin share from pre-split, non-partial GRE years
+wh_share_by_year <- elec_7610 %>%
+  filter(
+    utility_name == "Great River Energy", county_name == "Hennepin",
+    emissions_year < gre_partial_year
+  ) %>%
+  select(emissions_year, gre_hennepin = value_activity) %>%
+  inner_join(rename(mvec_eia, mvec_total = total), by = "emissions_year") %>%
+  inner_join(rename(wh_eia, wh_total = total), by = "emissions_year") %>%
+  mutate(
+    mvec_hennepin_est = mvec_total * mvec_hennepin_share,
+    wh_hennepin_share = (gre_hennepin - mvec_hennepin_est) / wh_total
+  )
+
+message("\nWright-Hennepin Hennepin share by reference year:")
+print(wh_share_by_year)
+
+wh_hennepin_share <- mean(wh_share_by_year$wh_hennepin_share)
+stopifnot(
+  "W-H Hennepin share should be between 0 and 1" =
+    !is.na(wh_hennepin_share) && wh_hennepin_share > 0 && wh_hennepin_share < 1
+)
+message(sprintf("Using W-H Hennepin share = %.3f", wh_hennepin_share))
+
+# Which post-split GRE years can be completed?
+gre_post_years <- elec_7610 %>%
+  filter(utility_name == "Great River Energy", emissions_year >= gre_split_year) %>%
+  distinct(emissions_year) %>%
+  pull()
+gre_composite_years <- sort(intersect(gre_post_years, unique(mvec_7610$emissions_year)))
+gre_incomplete_years <- sort(setdiff(gre_post_years, gre_composite_years))
+
+hennepin_code <- elec_7610 %>%
+  filter(county_name == "Hennepin") %>%
+  distinct(county_code) %>%
+  pull() %>%
+  first()
+
+wh_hennepin_est <- wh_eia %>%
+  filter(emissions_year %in% gre_composite_years) %>%
+  transmute(
+    emissions_year,
+    county_name = "Hennepin",
+    county_code = hennepin_code,
+    value_activity = total * wh_hennepin_share
+  )
+
+gre_composite <- bind_rows(
+  elec_7610 %>%
+    filter(
+      utility_name %in% c("Great River Energy", mvec_name),
+      emissions_year %in% gre_composite_years
+    ) %>%
+    select(emissions_year, county_name, county_code, value_activity),
+  wh_hennepin_est
+) %>%
+  group_by(emissions_year, county_name, county_code) %>%
+  summarise(value_activity = sum(value_activity), .groups = "drop") %>%
+  mutate(
+    utility_name = "Great River Energy",
+    entity_id = NA_integer_,
+    unit_activity = "mwh",
+    data_source = "mn_7610_gre_composite"
+  )
+
+message(sprintf(
+  "GRE family composite built for %s; incomplete (suspect) years: %s",
+  paste(gre_composite_years, collapse = ", "),
+  if (length(gre_incomplete_years)) paste(gre_incomplete_years, collapse = ", ") else "none"
+))
+
+# Replace GRE rows in composite years, fold MVEC into the GRE family
+elec_7610 <- elec_7610 %>%
+  filter(!(utility_name == "Great River Energy" & emissions_year %in% gre_composite_years)) %>%
+  filter(utility_name != mvec_name) %>%
+  bind_rows(gre_composite)
+
+# ═════════════════════════════════════════════════════════════════════════════
 # PART 2: Compute county allocation proportions from 7610 + EIA 861
 # ═════════════════════════════════════════════════════════════════════════════
 # For each utility, compute each scope county's share of the utility's
@@ -468,9 +593,13 @@ earliest_proportions <- county_proportions %>%
 
 suspect_filings <- tribble(
   ~utility_name,        ~emissions_year, ~reason,
-  "Great River Energy", 2022L,           "GRE 7610 filing appears to exclude some member co-op load (down ~40%)",
-  "Great River Energy", 2023L,           "GRE 7610 filing appears to exclude most member co-op load (down ~95%)"
-)
+  "Great River Energy", gre_partial_year, "GRE 7610 filing excludes some member co-op load mid-transition (down ~40%)"
+) %>%
+  bind_rows(tibble(
+    utility_name = "Great River Energy",
+    emissions_year = as.integer(gre_incomplete_years),
+    reason = "Post-split GRE filing without an MVEC filing to complete the family"
+  ))
 
 n_suspect <- elec_7610 %>%
   semi_join(suspect_filings, by = c("utility_name", "emissions_year")) %>%
@@ -637,6 +766,7 @@ county_year_provenance <- utility_elec_activity %>%
   mutate(
     source_label = case_when(
       data_source == "mn_7610" ~ "7610 observed",
+      data_source == "mn_7610_gre_composite" ~ "7610 observed",
       data_source == "manual_annual_report" ~ "7610 observed",
       data_source == "eia_861_gapfill" ~ "EIA 861 gap-fill",
       data_source == "eia_861_backcast" ~ "EIA 861 backcast"
