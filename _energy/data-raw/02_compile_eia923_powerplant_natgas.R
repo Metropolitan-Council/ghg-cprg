@@ -21,7 +21,8 @@
 #
 # Inputs:  _energy/data-raw/eia_923/eia923_generation_fuel.rds
 #          _energy/data-raw/eia_860/eia860_plants.rds
-# Output:  _energy/data/county_powerplant_natgas.rds
+# Output:  _energy/data/powerplant_natgas_plants.rds (plant x year; aggregated to
+#          county in 03_compile_county_buildings_natgas.R)
 
 source("R/_load_pkgs.R")
 
@@ -58,15 +59,8 @@ powerplant_plants <- powerplant_gas %>%
   group_by(emissions_year, county_name, plant_id, plant_name) %>%
   summarise(mcf_powerplant = sum(elec_fuel_qty, na.rm = TRUE), .groups = "drop")
 
-county_powerplant_natgas <- powerplant_plants %>%
+powerplant_plants <- powerplant_plants %>%
   filter(mcf_powerplant > 0) %>%
-  group_by(emissions_year, county_name) %>%
-  summarise(
-    mcf_powerplant = sum(mcf_powerplant),
-    n_plants = n_distinct(plant_id),
-    plant_names = paste(sort(unique(plant_name)), collapse = "; "),
-    .groups = "drop"
-  ) %>%
   mutate(data_source = "eia_923")
 
 # ── Checks ───────────────────────────────────────────────────────────────────
@@ -86,7 +80,7 @@ powerplant_plants %>%
   print(n = 30)
 
 message("\n7-county power plant gas by year (MMcf):")
-county_powerplant_natgas %>%
+powerplant_plants %>%
   filter(county_name %in% seven_county) %>%
   group_by(emissions_year) %>%
   summarise(mmcf = round(sum(mcf_powerplant) / 1000)) %>%
@@ -94,10 +88,10 @@ county_powerplant_natgas %>%
 
 # ── Save ─────────────────────────────────────────────────────────────────────
 
-saveRDS(county_powerplant_natgas, file.path(here::here(), "_energy/data/county_powerplant_natgas.rds"))
+saveRDS(powerplant_plants, file.path(here::here(), "_energy/data/powerplant_natgas_plants.rds"))
 
 message(sprintf(
-  "\nSaved county_powerplant_natgas.rds: %d county-years, %d-%d",
-  nrow(county_powerplant_natgas),
-  min(county_powerplant_natgas$emissions_year), max(county_powerplant_natgas$emissions_year)
+  "\nSaved powerplant_natgas_plants.rds: %d plant-years, %d-%d",
+  nrow(powerplant_plants),
+  min(powerplant_plants$emissions_year), max(powerplant_plants$emissions_year)
 ))
