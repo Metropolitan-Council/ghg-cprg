@@ -8,8 +8,10 @@
 #   - covers every plant >= 1 MW; GHGRP misses plants under its reporting
 #     threshold (Shakopee Energy Park) and files pre-1990 simple-cycle
 #     turbines as general combustion (Inver Hills)
-#   - reports gas used for electricity separately from useful thermal output,
-#     which is the part that would double count with the electricity inventory
+#   - reports gas used for electricity separately from useful thermal output
+#     (steam/heat from CHP plants, e.g. Cottage Grove's steam to 3M). Both are
+#     kept: total gas is the point-source subtraction for county buildings,
+#     the electric part is what would double count with the electricity inventory
 #
 # Power plants = EIA electric utility and non-CHP independent power producer
 # plants, plus LSP-Cottage Grove (an independent CHP plant that GHGRP also
@@ -57,10 +59,15 @@ powerplant_plants <- powerplant_gas %>%
   group_by(plant_id) %>%
   mutate(plant_name = last(plant_name, order_by = emissions_year)) %>%
   group_by(emissions_year, county_name, plant_id, plant_name) %>%
-  summarise(mcf_powerplant = sum(elec_fuel_qty, na.rm = TRUE), .groups = "drop")
+  summarise(
+    mcf_total = sum(total_fuel_qty, na.rm = TRUE),
+    mcf_elec = sum(elec_fuel_qty, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(mcf_thermal = mcf_total - mcf_elec)
 
 powerplant_plants <- powerplant_plants %>%
-  filter(mcf_powerplant > 0) %>%
+  filter(mcf_total > 0) %>%
   mutate(data_source = "eia_923")
 
 # ── Checks ───────────────────────────────────────────────────────────────────
@@ -69,21 +76,25 @@ seven_county <- c("Anoka", "Carver", "Dakota", "Hennepin", "Ramsey", "Scott", "W
 
 message("\nPower plants in the 7-county region (avg MMcf/yr, years with gas use):")
 powerplant_plants %>%
-  filter(county_name %in% seven_county, mcf_powerplant > 0) %>%
+  filter(county_name %in% seven_county) %>%
   group_by(county_name, plant_name) %>%
   summarise(
     years = paste(range(emissions_year), collapse = "-"),
-    avg_mmcf = round(mean(mcf_powerplant) / 1000),
+    avg_mmcf_total = round(mean(mcf_total) / 1000),
+    avg_mmcf_elec = round(mean(mcf_elec) / 1000),
     .groups = "drop"
   ) %>%
-  arrange(county_name, desc(avg_mmcf)) %>%
+  arrange(county_name, desc(avg_mmcf_total)) %>%
   print(n = 30)
 
 message("\n7-county power plant gas by year (MMcf):")
 powerplant_plants %>%
   filter(county_name %in% seven_county) %>%
   group_by(emissions_year) %>%
-  summarise(mmcf = round(sum(mcf_powerplant) / 1000)) %>%
+  summarise(
+    mmcf_total = round(sum(mcf_total) / 1000),
+    mmcf_elec = round(sum(mcf_elec) / 1000)
+  ) %>%
   print(n = 30)
 
 # ── Save ─────────────────────────────────────────────────────────────────────

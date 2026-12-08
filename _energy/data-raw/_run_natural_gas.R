@@ -67,6 +67,19 @@ source("_energy/data-raw/02_compile_ctu_natgas.R")
 # Output: county_natgas_activity.RDS
 source("_energy/data-raw/02_compile_minnesota_utility_handbook_natgas.R")
 
+# 02_compile_eia923_powerplant_natgas.R
+# Natural gas burned for electricity at MN power plants from EIA-923
+# (requires 01_compile_eia_923.R and 01_compile_eia_860.R outputs).
+# Output: powerplant_natgas_plants.rds
+source("_energy/data-raw/02_compile_eia923_powerplant_natgas.R")
+
+# 03_compile_county_buildings_natgas.R
+# County 7610 totals minus power plants (in years their gas is inside 7610)
+# and industrial combustion (GHGRP subpart C + MPCA; held at 2021-2023 share
+# after GHGRP's last year) = county gas to buildings.
+# Output: county_buildings_natgas.rds
+source("_energy/data-raw/03_compile_county_buildings_natgas.R")
+
 # 02_calculate_fueloil_energy.R
 # Downloads EIA SEDS residential consumption (HLRCB, DFRCB, KSRCB) for MN/WI.
 # Disaggregates state totals to CTU and county using ACS household shares.
@@ -120,8 +133,9 @@ source("_energy/data-raw/05_calculate_ctu_fuel_emissions.R")
 #   Residential  — summed CTU-level residential from RF model
 #   Business     — summed CTU-level non-residential from RF model
 #   Industrial   — non-powerplant/refinery combustion from GHGRP Subpart C + MPCA
-#   Powerplant   — GHGRP Subpart D, subtracted from 7610 (except Cottage Grove
-#                  Cogen pre-2018, which wasn't in MER's 7610 filings)
+#                  (from 03_compile_county_buildings_natgas.R)
+#   Powerplant   — EIA-923 gas for electricity (from 03_; Cottage Grove
+#                  pre-2018 excluded since it wasn't in MER's 7610 filings)
 #   Refinery     — Washington County only; residual attributed to Marathon SPP
 #
 # Residual adjustment:
