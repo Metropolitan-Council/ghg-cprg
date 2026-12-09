@@ -17,6 +17,11 @@ rm(list = ls())
 # denominators. REQUIRES DATA ON MIRRORED TEAMS FOLDER.
 source("_energy/data-raw/01_compile_minnesota_7610_reporting_natgas.R")
 
+# run ctu ingestion scripts only when new data is received. Xcel in particular is 
+# a heavy run time
+run_ctu_sources <- FALSE
+
+if (run_ctu_sources) {
 # 01_compile_xcel_ctu.R
 # Reads CTU-level electricity and natural gas data from Xcel Community Reports.
 # Produces residential_mcf and business_mcf at CTU-year level (2015–2023).
@@ -40,6 +45,7 @@ source("_energy/data-raw/01_compile_sql_utility_records.R")
 # REQUIRES DATA ON MIRRORED TEAMS FOLDER.
 source("_energy/data-raw/01_compile_rii_ctu_elec_natgas.R")
 
+}
 
 # 01_compile_propane_kerosene_hh.R
 # Queries ACS B25040 (house heating fuel) at CTU and county scales.

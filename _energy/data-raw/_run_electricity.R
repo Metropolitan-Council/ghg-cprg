@@ -39,6 +39,11 @@ if (run_setup) {
 # Outputs: county_elec_7610.rds, county_elec_7610_known_gaps.rds
 source("_energy/data-raw/01_compile_minnesota_7610_reporting_electricity.R")
 
+# run ctu ingestion scripts only when new data is received. Xcel in particular is 
+# a heavy run time
+run_ctu_sources <- FALSE
+
+if (run_ctu_sources) {
 # Utility data requests
 # Outputs: connexus_electric_activity.RDS, connexus_electric_county_activity.RDS,
 #          dakota_electric_activity.RDS
@@ -57,6 +62,7 @@ if (run_shared_ctu_sources) {
   source("_energy/data-raw/01_compile_xcel_ctu.R")
   source("_energy/data-raw/01_compile_sql_utility_records.R")
   source("_energy/data-raw/01_compile_rii_ctu_elec_natgas.R")
+}
 }
 
 # 02 — COUNTY AND CTU COMPILATION ---------------------------------------------
