@@ -1,12 +1,14 @@
 # This script sources intercensal population data for ctus within the 7-county region.
 # Data from 2000-2010 comes from census estimates
-# Data from 2011-2019 comes from Met Council estimates based on housing data
+# Data from 2011-2020 comes from Met Council intercensal estimates based on housing data
+# Data from 2021 on comes from Met Council annual estimates (met_council_population.csv)
 
 source("R/_load_pkgs.R")
 # library(tidycensus)
 
-## 2011-2019 ----
+## 2011-2020 ----
 ctu_estimates_2011 <- readxl::read_xlsx("_meta/data-raw/population/IntercensalEstimates.xlsx") %>%
+  filter(EST_YEAR <= 2020) %>%
   rowwise() %>%
   mutate(
     geoid = paste0("27", COUNTY_CODE),
@@ -91,28 +93,46 @@ ctu_estimates_2000 <- ctu_estimates_2000 %>%
   filter(ctu_name != "Hassan township")
 
 
-## 2021-2023 ----
-# from Met Council estimates
+## 2021 onward ----
+# from Met Council annual estimates; names already lack the city/township
+# suffix, so class and name are cleaned here
 
-ctu_estimates_2021 <- readxl::read_xlsx("_meta/data-raw/population/EstimateSeries 1.xlsx") %>%
-  mutate(
-    geoid = paste0("27", COUNTY_CODE),
-    population_data_source = "Met Council Intercensal Estimates 2024"
+ctu_estimates_2021 <- read_csv(
+  "_meta/data-raw/population/met_council_population.csv",
+  col_types = cols(.default = "c")
+) %>%
+  filter(
+    POP_RECORD_TYPE_DESC == "Estimates",
+    as.numeric(YEAR) >= 2021
   ) %>%
-  separate_wider_delim(
-    GEONAME,
-    delim = ",", names = c("ctu_name", "county_name", "state")
+  mutate(
+    geoid = paste0("27", CO_CODE),
+    ctu_class = case_when(
+      str_detect(CTU_NAME, "\\(Unorganized\\)") ~ "UNORGANIZED TERRITORY",
+      str_detect(CTU_NAME, "\\sTownship") ~ "TOWNSHIP",
+      .default = "CITY"
+    ),
+    ctu_name = CTU_NAME %>%
+      str_remove("\\s\\((historical|Historical|historic|Unorganized|[^)]+Co\\. [Pp]art)\\)") %>%
+      str_remove("\\sTownship"),
+    population_data_source = "Met Council Annual Estimates"
   ) %>%
   select(
     geoid,
-    ctuid = CTU_ID_FIPS,
-    coctu_id_fips = COCTU_ID_FIPS,
-    coctu_id_gnis = COCTU_ID_GNIS,
-    gnis = CTU_ID_GNIS,
+    ctuid = CTU_CODE,
+    coctu_id_fips = CTU_CODE,
+    coctu_id_gnis = COCTU_ID,
+    gnis = CTU_ID,
     ctu_name,
-    inventory_year = EST_YEAR,
-    ctu_population = POPTOTAL_EST,
+    ctu_class,
+    inventory_year = YEAR,
+    ctu_population = POPULATION,
     population_data_source
+  ) %>%
+  mutate(
+    coctu_id_fips = paste0(str_sub(geoid, 3, 5), ctuid),
+    inventory_year = as.numeric(inventory_year),
+    ctu_population = as.numeric(ctu_population)
   )
 
 
@@ -137,18 +157,17 @@ ctu_pop_estimates <- ctu_estimates_2000 %>%
     ctu_population,
     population_data_source
   ) %>%
-  rbind(
+  bind_rows(
     ctu_estimates_2011,
-    # ctu_2020,
     ctu_estimates_2021
   ) %>%
   mutate(
-    ctu_class = case_when(
+    ctu_class = coalesce(ctu_class, case_when(
       str_detect(ctu_name, "\\scity") ~ "CITY",
       str_detect(ctu_name, "\\stownship") ~ "TOWNSHIP",
       str_detect(ctu_name, "\\sUT") ~ "UNORGANIZED TERRITORY",
       .default = "NONE"
-    ),
+    )),
     ctu_name = str_remove(ctu_name, "\\scity"),
     ctu_name = str_remove(ctu_name, "\\stownship"),
     ctu_name = str_remove(ctu_name, "\\sUT"),
@@ -180,13 +199,32 @@ ctu_pop_estimates <- ctu_estimates_2000 %>%
   ) # added this for ordering columns
 
 
-any(is.na(c(
-  ctu_pop_estimates$geoid,
-  ctu_pop_estimates$ctuid,
-  ctu_pop_estimates$gnis,
-  ctu_pop_estimates$coctu_id_fips,
-  ctu_pop_estimates$coctu_id_gnis
-)))
+stopifnot(
+  "Missing CTU identifiers" = !any(is.na(c(
+    ctu_pop_estimates$geoid,
+    ctu_pop_estimates$ctuid,
+    ctu_pop_estimates$gnis,
+    ctu_pop_estimates$coctu_id_fips,
+    ctu_pop_estimates$coctu_id_gnis
+  ))),
+  "Unclassified CTUs" = !any(ctu_pop_estimates$ctu_class == "NONE"),
+  "Duplicate CTU-years" = !any(duplicated(
+    ctu_pop_estimates[c("coctu_id_gnis", "inventory_year")]
+  ))
+)
+
+# CTU pieces in the annual estimates should carry the same name/class as in
+# earlier years (new pieces, e.g. township-to-city conversions, are listed)
+ctu_pop_estimates %>%
+  filter(inventory_year >= 2021) %>%
+  distinct(coctu_id_gnis, ctu_name, ctu_class) %>%
+  anti_join(
+    ctu_pop_estimates %>%
+      filter(inventory_year < 2021) %>%
+      distinct(coctu_id_gnis, ctu_name, ctu_class),
+    by = c("coctu_id_gnis", "ctu_name", "ctu_class")
+  ) %>%
+  print()
 ## test ----
 # pop_summary <- ctu_pop_estimates %>%
 #   group_by(inventory_year, geoid) %>%
