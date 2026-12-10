@@ -42,7 +42,7 @@ County-level natural gas deliveries are derived from two primary sources, both o
 County natural gas totals from 7610 filings represent all gas delivered by utilities within each county, including gas delivered to power plants and large industrial facilities. To avoid double-counting with natural gas derived electricity in the region, we subtracted away natural gas combusted for electricity generation within the region.
 
 $$
-\text{County totals} = \text{County total (7610)} - \text{Power plants}
+\text{Reported county totals} = \text{County total (7610)} - \text{Power plants}
 $$
 
 - **Power plants**: total natural gas consumed at power plants is extracted from EIA Form 923 and assigned to counties with EIA Form 860. Total fuel (electricity generation plus useful thermal output from combined heat and power plants) is subtracted, since neither is building use. EIA-923 covers every plant of 1 MW or more from 2005 onward, providing better coverage than EPA's GHG Reporting Program.
@@ -59,15 +59,14 @@ $$
   model (described below), aggregated to county.
 - **Business**: the sum of CTU-level non-residential natural gas from the CTU
   model, aggregated to county.
-- **Industrial**: EPA GHGRP and MPCA industrial combustion as above, plus combined
-  heat and power thermal output gas from EIA-923 (e.g., steam supplied by
-  LSP-Cottage Grove to 3M).
+- **Industrial**: Natural gas combustion from EPA GHGRP and MPCA data sources, with
+  power plants and refineries removed
 - **Power plant**: EIA-923 gas consumed for electricity generation. Power plant
   gas is reported for reference but excluded from emissions totals, since these
   emissions are accounted for in the electricity inventory.
 - **Refinery**: St. Paul Park refinery receives utility and interstate pipeline natural gas
   so is accounted for here to avoid over-allocation to other sectors. 
-  However, refinery emissions are recorded in the separate industrial sector analysis and
+  However, refinery emissions are derived from GHGRP data and recorded in a separate industrial sector analysis, and thus
   are excluded here to avoid double counting.
 
 **Residual adjustment.** After subtracting the components above, a residual
@@ -76,7 +75,7 @@ and business sectors. Where the residual is negative---indicating likely overlap
 the CTU business estimates and GHGRP/MPCA industrial records---the adjustment
 first reduces business by up to the industrial amount before distributing any
 remainder proportionally across residential and business. For Washington County, 
-the large negative residual is attributed to the Marathon St. Paul Park refinery 
+the large positive residual is attributed to the Marathon St. Paul Park refinery 
 which receives an unreported amount of natural gas from utilities. Therefore, 
 there is no reallocation in this county. For years prior to
 2013, when county totals are derived from utility handbook estimates rather than
