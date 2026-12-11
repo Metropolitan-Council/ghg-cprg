@@ -183,7 +183,7 @@ emissions_all <- bind_rows(
   natural_systems_sequestration,
   freshwater_emissions
 ) %>%
-  filter(emissions_year >= 2005 & emissions_year <= 2023) %>%
+  filter(emissions_year >= 2005) %>%
   # mutate(
   #   category = factor(
   #     category,

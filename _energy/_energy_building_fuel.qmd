@@ -24,8 +24,10 @@ county_ng <- readRDS(file.path(
 )) %>%
   filter(county_name %in% seven_county)
 
+# Power plant gas is counted in the electricity sector and refinery gas in the
+# industrial sector analysis; both are excluded here
 county_ng_sector <- county_ng %>%
-  filter(sector != "Powerplant")
+  filter(!sector %in% c("Powerplant", "Refinery"))
 
 county_ng_pp <- county_ng %>%
   filter(sector == "Powerplant")
@@ -59,11 +61,11 @@ ctu_population <- readRDS(file.path(here::here(), "_meta/data/ctu_population.RDS
 mcf_to_mmbtu <- 1.020
 
 # ── Summary statistics ────────────────────────────────────────────────────────
-target_year <- 2022
+target_year <- 2024
 
 # Total building energy emissions in target year
 # Natural gas sectors
-ng_2022 <- county_ng_sector %>%
+ng_target <- county_ng_sector %>%
   filter(emissions_year == target_year) %>%
   pull(value_emissions) %>%
   sum(na.rm = TRUE)
@@ -74,7 +76,7 @@ ng_2005 <- county_ng_sector %>%
   sum(na.rm = TRUE)
 
 # Liquid fuel total
-liquid_2022 <- county_liquid %>%
+liquid_target <- county_liquid %>%
   filter(emissions_year == target_year) %>%
   pull(value_emissions) %>%
   sum(na.rm = TRUE)
@@ -84,18 +86,20 @@ liquid_2005 <- county_liquid %>%
   pull(value_emissions) %>%
   sum(na.rm = TRUE)
 
-building_energy_2022 <- ng_2022 + liquid_2022
+building_energy_target <- ng_target + liquid_target
 
 building_energy_2005 <- ng_2005 + liquid_2005
 
 
 # Residential share
-res_ng_2022 <- county_ng_sector %>%
+res_ng_target <- county_ng_sector %>%
   filter(emissions_year == target_year, sector == "Residential") %>%
   pull(value_emissions) %>%
   sum(na.rm = TRUE)
 
-res_share <- (res_ng_2022 + liquid_2022) / building_energy_2022
+res_share <- (res_ng_target + liquid_target) / building_energy_target
+
+building_energy_change <- (building_energy_target - building_energy_2005) / building_energy_2005
 
 hookaddcap()
 ```
@@ -104,23 +108,23 @@ hookaddcap()
 
 Building energy emissions encompass the combustion of natural gas, propane, and fuel oil for space heating, water heating, cooking, and other end uses in residential, commercial, and industrial buildings. Natural gas is the dominant fuel, delivered through the distribution networks of utilities operating under Minnesota Public Utilities Commission oversight. Propane and fuel oil serve communities beyond the reach of the gas distribution network, particularly in the region's rural areas.
 
-This section presents emissions from all stationary fuel combustion within buildings. Electricity consumption, though a major component of building energy use, is treated separately in the [Electricity](#sec-electricity) section because its emissions derive from the generation mix rather than on-site combustion. Natural gas consumed for electric power generation at power plants is also treated separately; although power plant gas appears in utility delivery totals, those emissions are attributed to the electricity sector to avoid double counting.
+This section presents emissions from all stationary fuel combustion within buildings. Electricity consumption, though a major component of building energy use, is treated separately in the [Electricity](#sec-electricity) section because its emissions derive from the generation mix rather than on-site combustion. Natural gas consumed for electric power generation at power plants is also treated separately; although power plant gas appears in utility delivery totals, those emissions are attributed to the electricity sector to avoid double counting. Natural gas used at the region's two refineries is reported in the industrial sector analysis and is likewise excluded here.
 
 
 ## Results
 
 ### `r target_year` county and subsector breakdown
 
-Building energy accounted for an estimated `r scales::comma(round(building_energy_2022), accuracy = 1)` metric tons CO~2~e across the seven-county metro in `r target_year`. Residential natural gas and liquid fuels account for approximately `r round(100 * res_share)`% of total building energy emissions.
+Building energy accounted for an estimated `r scales::comma(round(building_energy_target), accuracy = 1)` metric tons CO~2~e across the seven-county metro in `r target_year`, `r scales::percent(abs(building_energy_change), accuracy = 1)` `r if_else(building_energy_change < 0, "below", "above")` 2005 levels. Building energy emissions vary from year to year with heating demand, and `r target_year` followed an unusually warm winter. Residential natural gas and liquid fuels account for approximately `r round(100 * res_share)`% of total building energy emissions. CTU-level `r target_year` values are a temporary forecast from 2021--2023 county shares until utility-provided CTU data is available.
 
 ```{r fig-be-county-sector-emissions}
-#| fig-cap: "2022 county building energy emissions by sector"
+#| fig-cap: "County building energy emissions by sector"
 #| out-width: "95%"
 #| fig.height: 4
 #| fig.width: 10
 
 # Combine NG sectors and liquid fuels for the stacked bar
-county_be_2022 <- bind_rows(
+county_be_target <- bind_rows(
   county_ng_sector %>%
     filter(emissions_year == target_year) %>%
     transmute(county_name, sector, value_emissions),
@@ -132,7 +136,7 @@ county_be_2022 <- bind_rows(
 )
 
 # Order sectors for stacking
-county_be_2022 <- county_be_2022 %>%
+county_be_target <- county_be_target %>%
   mutate(sector = factor(sector, levels = c(
     "Residential", "Business", "Industrial", "Power plant", "Propane & fuel oil"
   )))
@@ -148,7 +152,7 @@ be_sector_colors <- c(
 fig_be_county_sector <- plot_ly(
   type = "bar",
   source = "fig-be-county-sector-emissions",
-  data = county_be_2022,
+  data = county_be_target,
   y = ~ reorder(county_name, value_emissions),
   x = ~value_emissions,
   color = ~sector,
@@ -330,7 +334,7 @@ fig_ctu_emissions_per_cap_map
 
 ## Summary
 
-Natural gas is the dominant source of building energy emissions in the seven-county metro, with residential consumption accounting for the largest share. The commercial sector is estimated as the residual of county utility deliveries after subtracting residential, industrial, and power plant gas — an approach that likely includes some smaller industrial users. Propane and fuel oil are a small share of regional totals but account for large shares of heating energy in rural cities and townships beyond the gas distribution network. Per-capita energy intensity is highest in lower-density communities with older housing stock, suggesting that building retrofit and electrification programs targeted at these areas could yield outsized emissions reductions and reduction of energy cost burdens.
+Natural gas is the dominant source of building energy emissions in the seven-county metro, with residential consumption accounting for the largest share. The commercial sector is estimated from CTU-level utility data and modeling, reconciled to county utility deliveries after removing power plant, refinery, and industrial point-source gas. District energy systems, campuses, and airport terminals are counted as commercial building use, and some smaller industrial users below point-source reporting thresholds are likely included as well. Propane and fuel oil are a small share of regional totals but account for large shares of heating energy in rural cities and townships beyond the gas distribution network. Per-capita energy intensity is highest in lower-density communities with older housing stock, suggesting that building retrofit and electrification programs targeted at these areas could yield outsized emissions reductions and reduction of energy cost burdens.
 
 
 ```{r echo=FALSE}

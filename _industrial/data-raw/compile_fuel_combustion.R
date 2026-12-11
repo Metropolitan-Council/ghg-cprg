@@ -218,9 +218,10 @@ ind_fuel_activity_out <- ind_fuel_activity %>%
         !grepl("Y", industry_type_subparts),
       "Yes", "No"
     ),
-    power_plant = if_else(
-      grepl("D", industry_type_subparts),
-      TRUE, FALSE
+    power_plant = case_when(
+      grepl("D", industry_type_subparts) ~ TRUE,
+      facility_name %in% c("Inver Hills Generating Plant","Hennepin Energy Recovery Center") ~ TRUE, 
+      TRUE ~ FALSE
     )
   )
 

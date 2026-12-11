@@ -19,7 +19,7 @@ source(file.path(here::here(), "R/_plotting_helpers.R"))
 seven_county <- c("Anoka", "Carver", "Dakota", "Hennepin", "Ramsey", "Scott", "Washington")
 
 # ── Target year (single point of update) ─────────────────────────────────────
-target_year <- 2022
+target_year <- 2024
 
 # ── County-level electricity by sector ────────────────────────────────────────
 county_elec <- readRDS(file.path(
@@ -43,7 +43,7 @@ cprg_ctu <- readRDS(file.path(here::here(), "_meta/data/cprg_ctu.RDS")) %>%
 ctu_population <- readRDS(file.path(here::here(), "_meta/data/ctu_population.RDS"))
 
 # ── Summary statistics ───────────────────────────────────────────────────────
-elec_2022 <- county_elec %>%
+elec_target <- county_elec %>%
   filter(emissions_year == target_year) %>%
   pull(value_emissions) %>%
   sum(na.rm = TRUE)
@@ -53,27 +53,37 @@ elec_2005 <- county_elec %>%
   pull(value_emissions) %>%
   sum(na.rm = TRUE)
 
-res_elec_2022 <- county_elec %>%
+res_elec_target <- county_elec %>%
   filter(emissions_year == target_year, sector == "Residential") %>%
   pull(value_emissions) %>%
   sum(na.rm = TRUE)
 
-res_share <- res_elec_2022 / elec_2022
+res_share <- res_elec_target / elec_target
+
+# Largest sector in the target year
+sector_target <- county_elec %>%
+  filter(emissions_year == target_year) %>%
+  group_by(sector) %>%
+  summarize(value_emissions = sum(value_emissions, na.rm = TRUE), .groups = "drop") %>%
+  arrange(desc(value_emissions))
+
+elec_change <- (elec_target - elec_2005) / elec_2005
 
 hookaddcap()
 ```
 
 ## Introduction
 
-Electricity emissions are driven by the fuel mix used for power generation rather than by on-site combustion. The Twin Cities metro falls within the Midwest Reliability Organization West (MROW) subregion of EPA's Emissions & Generation Resource Integrated Database (eGRID), which provides the emissions factors used to convert electricity deliveries into CO~2~e. The MROW grid mix is shown in @tbl-elec-mrow-proportions.
+Electricity emissions are driven by the fuel mix used for power generation rather than by on-site combustion. The Twin Cities metro falls within the Midwest Reliability Organization West (MROW) subregion of EPA's Emissions & Generation Resource Integrated Database (eGRID), which provides the emissions factors used to convert electricity deliveries into CO~2~e. The MROW grid mix is shown in @tbl-elec-mrow-proportions. EPA had not released eGRID2024 as of this inventory update; 2024 values come from an independent run of EPA's open-source eGRID production code and will be replaced when EPA publishes eGRID2024.
 
 ```{r tbl-elec-mrow-proportions}
-#| tbl-cap: "Grid Mix for MROW subregion of 2022 eGRID"
+#| tbl-cap: "Grid Mix for MROW subregion of 2024 eGRID"
 #| out-width: "95%"
 
 eGRID_mix <- tibble(
   "Energy Source" = c("Coal", "Oil", "Gas", "Other Fossil", "Nuclear", "Hydro", "Biomass", "Wind", "Solar", "Geothermal", "Other"),
-  Percentage = c(38.0, 0.1, 8.3, 0.1, 8.1, 3.9, 0.7, 39.8, 1.0, 0.0, 0.1) / 100
+  # eGRID2024 MROW resource mix (SRL24 sheet, SR**PR fields)
+  Percentage = c(32.1, 0.1, 13.7, 0.1, 7.5, 4.4, 0.7, 39.8, 1.4, 0.0, 0.1) / 100
 )
 
 (eGRID_mix) %>%
@@ -95,7 +105,7 @@ Emissions from electricity consumption have declined substantially since 2005, l
 
 ### `r target_year` county and subsector breakdown
 
-Electricity accounted for an estimated `r scales::comma(round(elec_2022), accuracy = 1)` metric tons CO~2~e across the seven-county metro in `r target_year`. Residential electricity accounts for approximately `r round(100 * res_share)`% of total electricity emissions.
+Electricity accounted for an estimated `r scales::comma(round(elec_target), accuracy = 1)` metric tons CO~2~e across the seven-county metro in `r target_year`, `r scales::percent(abs(elec_change), accuracy = 1)` `r if_else(elec_change < 0, "below", "above")` 2005 levels. `r sector_target$sector[1]` electricity is the largest sector, and residential electricity accounts for approximately `r round(100 * res_share)`% of total electricity emissions. CTU-level `r target_year` values are a temporary forecast from 2021--2023 county shares until utility-provided CTU data is available.
 
 ```{r fig-elec-county-sector-emissions}
 #| fig-cap: "County electricity emissions by sector"
@@ -277,7 +287,7 @@ fig_ctu_elec_per_cap_map
 
 ## Summary
 
-Electricity is a major source of greenhouse gas emissions in the seven-county metro, but one that is declining as the MROW grid transitions from coal to wind and solar. The 2040 carbon-free electricity standard will accelerate this trend. Sector decomposition shows that residential electricity accounts for the largest share of emissions, with the non-residential remainder split into commercial and industrial using NREL SLOPE modeled ratios. At the CTU level, per-capita emissions are uneven across the region, spiking in communities with large commercial or industrial electricity loads relative to population. As building electrification increases — shifting heating and transportation loads onto the grid — continued grid decarbonization will be critical for realizing net emissions reductions.
+Electricity is a major source of greenhouse gas emissions in the seven-county metro, but one that is declining as the MROW grid transitions from coal to wind and solar. The 2040 carbon-free electricity standard will accelerate this trend. Sector decomposition shows that commercial electricity accounts for the largest share of emissions, followed by residential, with the non-residential remainder split into commercial and industrial using NREL SLOPE modeled ratios. At the CTU level, per-capita emissions are uneven across the region, spiking in communities with large commercial or industrial electricity loads relative to population. As building electrification increases — shifting heating and transportation loads onto the grid — continued grid decarbonization will be critical for realizing net emissions reductions.
 
 
 ```{r echo=FALSE}
