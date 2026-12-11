@@ -21,55 +21,23 @@ epa_wastewater_constants <- readRDS("_waste/data-raw/wastewater/epa/epa_wastewat
 epa_protein_consumption <- readRDS("_waste/data-raw/wastewater/epa/epa_protein_consumption.RDS")
 
 
-# population <- 4904562
-# state <- "WI"
-# year <- 1990
+# vectorized over population and year
 calculate_mww_n2o_effluent_emissions <- function(population, year) {
-  # Define constants for the current year
-  days_per_year <- ifelse(lubridate::leap_year(year), 366, 365)
-
   get_epa_wastewater_constant <- function(variable_name) {
     epa_wastewater_constants %>%
       filter(short_text == variable_name) %>%
       pull(value)
   }
 
-
-  # if (year == 2022) browser()
-
-  if (any(epa_protein_consumption$year %in% year)) {
-    # Grab constants
-    protein_consumption <- epa_protein_consumption %>%
-      filter(year == .env$year) %>%
-      pull(Protein_kg_per_person_per_year)
-
-    Percent_biosolids_as_fertilizer <- epa_protein_consumption %>%
-      filter(year == .env$year) %>%
-      pull(pct_of_biosolids_as_fertilizer)
-  } else {
-    # for years that fall after the last estimate of protein consumption,
-    # apply that last year value to extrapolate to the current year
-    if (year > rev(sort(as.numeric(epa_protein_consumption$year)))[1]) {
-      protein_consumption <- epa_protein_consumption %>%
-        filter(year == rev(sort(as.numeric(epa_protein_consumption$year)))[1]) %>%
-        pull(Protein_kg_per_person_per_year)
-
-      Percent_biosolids_as_fertilizer <- epa_protein_consumption %>%
-        filter(year == rev(sort(as.numeric(epa_protein_consumption$year)))[1]) %>%
-        pull(pct_of_biosolids_as_fertilizer)
-    } else {
-      # for years that fall before the earliest estimate of protein consumption,
-      # apply that earliest year value to extrapolate to the current year
-      protein_consumption <- epa_protein_consumption %>%
-        filter(year == sort(as.numeric(epa_protein_consumption$year))[1]) %>%
-        pull(Protein_kg_per_person_per_year)
-
-      Percent_biosolids_as_fertilizer <- epa_protein_consumption %>%
-        filter(year == sort(as.numeric(epa_protein_consumption$year))[1]) %>%
-        pull(pct_of_biosolids_as_fertilizer)
-    }
-  }
-
+  # years outside the EPA protein table take the nearest available year
+  # (last year carried forward, earliest year carried back)
+  protein_years <- as.numeric(epa_protein_consumption$year)
+  protein_idx <- match(
+    pmin(pmax(year, min(protein_years)), max(protein_years)),
+    protein_years
+  )
+  protein_consumption <- epa_protein_consumption$Protein_kg_per_person_per_year[protein_idx]
+  Percent_biosolids_as_fertilizer <- epa_protein_consumption$pct_of_biosolids_as_fertilizer[protein_idx]
 
   Fraction_nitrogen_in_protein <- get_epa_wastewater_constant("Fraction_nitrogen_in_protein")
   Factor_non_consumption_nitrogen <- get_epa_wastewater_constant("Factor_non_consumption_nitrogen")
@@ -99,7 +67,7 @@ calculate_mww_n2o_effluent_emissions <- function(population, year) {
     category = "Wastewater",
     source = "Municipal_N2O_effluent",
     data_source = "EPA State Inventory Tool - Wastewater Module",
-    population = population, inventory_year = year,
+    population = population, emissions_year = year,
     value_emissions = emissions_metric_tons_N2O,
     units_emissions = "Metric tons N2O"
   )

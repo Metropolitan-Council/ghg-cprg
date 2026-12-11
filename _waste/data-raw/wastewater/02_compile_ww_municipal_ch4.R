@@ -5,7 +5,7 @@ epa_wastewater_constants <- readRDS("_waste/data-raw/wastewater/epa/epa_wastewat
 
 calculate_mww_ch4_emissions <- function(population, year) {
   # Define constants for the current year
-  days_per_year <- ifelse(lubridate::leap_year(year), 366, 365)
+  days_per_year <- if_else(lubridate::leap_year(year), 366, 365)
 
   get_epa_wastewater_constant <- function(variable_name) {
     epa_wastewater_constants %>%
@@ -30,7 +30,7 @@ calculate_mww_ch4_emissions <- function(population, year) {
     category = "Wastewater",
     source = "Municipal_CH4",
     data_source = "EPA State Inventory Tool - Wastewater Module",
-    population = population, inventory_year = year,
+    population = population, emissions_year = year,
     value_emissions = emissions_metric_tons_CH4,
     units_emissions = "Metric tons CH4"
   )
@@ -39,6 +39,5 @@ calculate_mww_ch4_emissions <- function(population, year) {
   return(df)
 }
 
-rm(epa_wastewater_constants)
 
 # calculate_mww_ch4_emissions(population = 4904562, year = 1990)

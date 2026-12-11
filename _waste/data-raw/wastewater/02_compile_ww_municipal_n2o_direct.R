@@ -4,9 +4,6 @@ source("R/_load_pkgs.R")
 epa_wastewater_constants <- readRDS("_waste/data-raw/wastewater/epa/epa_wastewater_constants.rds")
 
 calculate_mww_n2o_direct_emissions <- function(population, year) {
-  # Define constants for the current year
-  days_per_year <- ifelse(lubridate::leap_year(year), 366, 365)
-
   get_epa_wastewater_constant <- function(variable_name) {
     epa_wastewater_constants %>%
       filter(short_text == variable_name) %>%
@@ -29,7 +26,7 @@ calculate_mww_n2o_direct_emissions <- function(population, year) {
     category = "Wastewater",
     source = "Municipal_N2O_direct",
     data_source = "EPA State Inventory Tool - Wastewater Module",
-    population = population, inventory_year = year,
+    population = population, emissions_year = year,
     value_emissions = emissions_metric_tons_N2O,
     units_emissions = "Metric tons N2O"
   )
@@ -38,6 +35,5 @@ calculate_mww_n2o_direct_emissions <- function(population, year) {
   return(df)
 }
 
-rm(epa_wastewater_constants)
 
 # calculate_mww_n2o_direct_emissions(population = 4904562, year = 1990)
