@@ -195,6 +195,7 @@ message("\nMinnesota totals by year:")
 print(summary_by_year, n = 30)
 
 stopifnot(
+  "Missing EIA-923 inventory years" = all(2005:2024 %in% summary_by_year$emissions_year),
   "Natural gas should be reported in Mcf" =
     all(eia923_generation_fuel$physical_unit[eia923_generation_fuel$fuel_code == "NG"] %in%
       c("mcf", "Mcf", "MCF", NA)),
