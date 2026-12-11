@@ -173,6 +173,22 @@ ctu_pop_estimates <- ctu_estimates_2000 %>%
     ctu_name = str_remove(ctu_name, "\\sUT"),
     ctu_name = str_replace(ctu_name, "St. ", "Saint ")
   ) %>%
+  # Townships later incorporated as cities: treat as the current city in all
+  # years so they join to emissions inputs and stay one continuous CTU
+  left_join(
+    tribble(
+      ~ctu_name,      ~geoid,  ~gnis_city, ~coctu_id_gnis_city,
+      "Empire",       "27037", "02831011", "03702831011",
+      "Credit River", "27139", "02830139", "13902830139"
+    ),
+    by = c("ctu_name", "geoid")
+  ) %>%
+  mutate(
+    ctu_class     = if_else(!is.na(gnis_city), "CITY", ctu_class),
+    gnis          = coalesce(gnis_city, gnis),
+    coctu_id_gnis = coalesce(coctu_id_gnis_city, coctu_id_gnis)
+  ) %>%
+  select(-gnis_city, -coctu_id_gnis_city) %>%
   group_by(
     geoid, inventory_year
   ) %>%
@@ -210,7 +226,12 @@ stopifnot(
   "Unclassified CTUs" = !any(ctu_pop_estimates$ctu_class == "NONE"),
   "Duplicate CTU-years" = !any(duplicated(
     ctu_pop_estimates[c("coctu_id_gnis", "inventory_year")]
-  ))
+  )),
+  "CTU class changes across years" = ctu_pop_estimates %>%
+    distinct(coctu_id_gnis, ctu_class) %>%
+    count(coctu_id_gnis) %>%
+    filter(n > 1) %>%
+    nrow() == 0
 )
 
 # CTU pieces in the annual estimates should carry the same name/class as in
