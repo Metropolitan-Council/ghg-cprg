@@ -1,7 +1,11 @@
-# rm(list=ls())
+# Municipal wastewater emissions (EPA SIT Wastewater Module, per-capita method)
+# County level: 11-county CPRG area, census county population
+# CTU level: 7-county region, Met Council CTU population
 source("R/_load_pkgs.R")
 source("R/global_warming_potential.R")
 
+# last inventory year; population may run further but the inventory stops here
+max_year <- 2024
 
 # 01 ----------------------------------------------------------------------
 source("_waste/data-raw/wastewater/01_compile_ww_constants.R")
@@ -15,95 +19,52 @@ source("_waste/data-raw/wastewater/02_compile_ww_municipal_n2o_direct.R")
 source("_waste/data-raw/wastewater/03_compile_ww_municipal_n2o_effluent.R")
 
 
-# Load county census data
-cprg_census_county_population <- readRDS("_meta/data/census_county_population.rds") %>% filter(cprg_area)
-
-
-# County-level emissions (11-county MSA) ----------------------------------
-# Pre-allocate memory to this dataframe by constructing it first then populating it
-# 11 counties, 17 years, 3 variables = 561 rows
-states_to_analyze <- c("MN", "WI")
-
-# Identify all available years for county population
-all_county_pop_yrs <- unique(cprg_census_county_population$population_year) %>% sort()
-
-# Create a sequence starting in 2005 and going to the maximum year where data was available for this dataset
-all_years <- seq(
-  ifelse(all_county_pop_yrs[1] >= 2005, all_county_pop_yrs[1], 2005),
-  rev(all_county_pop_yrs)[1]
-)
-# NOTE: To calculate effluent N2O emissions, this routine queries the epa_protein_consumption.rds
-# table, which contains annual estimates of protein consumption. If we have a population estimate
-# for a given year, but that year is not contained in the epa_protein_consumption.rds
-# file, a value of NA gets assigned to value emissions
-
-all_counties <- unique(cprg_census_county_population$county_name)
-
-county_wastewater_emissions <- expand.grid(
-  sector = "Waste",
-  category = "Wastewater",
-  county_name = all_counties,
-  inventory_year = all_years,
-  source = c("Municipal_CH4", "Municipal_N20_direct", "Municipal_N20_effluent"),
-  data_source = "EPA State Inventory Tool - Wastewater Module"
-) %>%
-  arrange(county_name, inventory_year, source) %>%
-  left_join(
-    cprg_census_county_population %>%
-      dplyr::select(county_name, state_name, population_year, population) %>%
-      mutate(inventory_year = as.numeric(population_year)) %>%
-      dplyr::select(-population_year),
-    by = join_by(county_name, inventory_year)
-  ) %>%
-  mutate(
-    state =
-      case_when(
-        state_name == "Minnesota" ~ "MN",
-        state_name == "Wisconsin" ~ "WI"
-      )
-  ) %>%
-  relocate(c(population, inventory_year), .after = everything()) %>%
-  mutate(
-    value_emissions = NA,
-    units_emissions = case_when(
-      source == "Municipal_CH4" ~ "Metric tons CH4",
-      source == "Municipal_N20_direct" ~ "Metric tons N2O",
-      source == "Municipal_N20_effluent" ~ "Metric tons N2O"
+# shared calculation ------------------------------------------------------
+# takes any table with `population` and `emissions_year`,
+# returns one row per input row and source
+calc_wastewater_emissions <- function(df) {
+  df %>%
+    mutate(
+      Municipal_CH4 = calculate_mww_ch4_emissions(population, emissions_year)$value_emissions,
+      Municipal_N2O_direct = calculate_mww_n2o_direct_emissions(population, emissions_year)$value_emissions,
+      Municipal_N2O_effluent = calculate_mww_n2o_effluent_emissions(population, emissions_year)$value_emissions
+    ) %>%
+    pivot_longer(
+      cols = starts_with("Municipal_"),
+      names_to = "source",
+      values_to = "value_emissions"
+    ) %>%
+    mutate(
+      sector = "Waste",
+      category = "Wastewater",
+      data_source = "EPA State Inventory Tool - Wastewater Module",
+      units_emissions = if_else(source == "Municipal_CH4", "Metric tons CH4", "Metric tons N2O"),
+      mt_co2e = value_emissions * if_else(source == "Municipal_CH4", gwp$ch4, gwp$n2o)
     )
-  ) %>%
-  as_tibble()
+}
 
 
-county_wastewater_emissions <- county_wastewater_emissions %>%
-  group_by(county_name, state_name, inventory_year, source) %>%
+# County-level emissions (11-county CPRG area) ----------------------------
+county_wastewater_emissions <- readRDS("_meta/data/census_county_population.RDS") %>%
+  filter(cprg_area) %>%
   mutate(
-    value_emissions =
-      case_when(
-        source == "Municipal_CH4" ~ (calculate_mww_ch4_emissions(year = inventory_year, population = population) %>% pull(value_emissions)),
-        source == "Municipal_N20_direct" ~ (calculate_mww_n2o_direct_emissions(year = inventory_year, population = population) %>% pull(value_emissions)),
-        source == "Municipal_N20_effluent" ~ (calculate_mww_n2o_effluent_emissions(year = inventory_year, population = population) %>% pull(value_emissions))
-      ),
-    mt_co2e =
-      case_when(
-        units_emissions == "Metric tons CH4" ~ value_emissions * gwp$ch4,
-        units_emissions == "Metric tons N2O" ~ value_emissions * gwp$n2o
-      )
+    emissions_year = as.numeric(population_year),
+    state = state_abb
   ) %>%
-  arrange(state, county_name, inventory_year, source) %>%
-  relocate(
-    inventory_year, county_name, state_name, state,
+  filter(between(emissions_year, 2005, max_year)) %>%
+  calc_wastewater_emissions() %>%
+  select(
+    emissions_year, geoid, county_name, state_name, state,
     sector, category, source, data_source,
-    population, value_emissions,
-    units_emissions, mt_co2e
+    value_emissions, units_emissions, mt_co2e
   ) %>%
-  dplyr::select(-population) %>%
-  ungroup()
-
+  arrange(state, county_name, emissions_year, source)
 
 county_wastewater_emissions_meta <-
   tibble::tribble(
     ~"Column", ~"Class", ~"Description",
-    "inventory_year", class(county_wastewater_emissions$inventory_year), "Year of survey",
+    "emissions_year", class(county_wastewater_emissions$emissions_year), "Emissions estimation year",
+    "geoid", class(county_wastewater_emissions$geoid), "5-digit FIPS county code",
     "county_name", class(county_wastewater_emissions$county_name), "County name",
     "state_name", class(county_wastewater_emissions$state_name), "State name",
     "state", class(county_wastewater_emissions$state), "State name (abbreviated)",
@@ -120,104 +81,49 @@ saveRDS(county_wastewater_emissions, "./_waste/data/final_wastewater_allyrs.rds"
 saveRDS(county_wastewater_emissions_meta, "./_waste/data/final_wastewater_allyrs_meta.rds")
 
 
-# county_wastewater_emissions %>%
-#   ggplot() + theme_minimal() +
-#   geom_path(aes(x=inventory_year, y=mt_co2e, color=source)) +
-#   geom_point(aes(x=inventory_year, y=mt_co2e, color=source)) +
-#   facet_wrap(~county_name)
-
-
 # CTU-level emissions (7-county only) -------------------------------------
-# Load CTU census data
-ctu_population <- readRDS("_meta/data/ctu_population.rds")
+ctu_wastewater_emissions <- readRDS("_meta/data/ctu_population.RDS") %>%
+  rename(emissions_year = inventory_year, population = ctu_population) %>%
+  filter(between(emissions_year, 2005, max_year)) %>%
+  calc_wastewater_emissions() %>%
+  select(
+    emissions_year, geoid, ctuid, ctu_name, ctu_class,
+    sector, category, source, data_source,
+    value_emissions, units_emissions, mt_co2e
+  ) %>%
+  arrange(ctu_name, emissions_year, source)
 
-all_ctus <- ctu_population %>%
-  group_by(geoid, ctuid, ctu_name, ctu_class) %>%
-  summarize(tmp = head(1), .groups = "keep") %>%
-  select(-tmp)
 
-# Identify all available years for county population
-all_ctu_pop_yrs <- unique(ctu_population$inventory_year) %>% sort()
-
-# Create a sequence starting in 2005 and going to the maximum year where data was available for this dataset
-all_years <- seq(
-  ifelse(all_ctu_pop_yrs[1] >= 2005, all_ctu_pop_yrs[1], 2005),
-  rev(all_ctu_pop_yrs)[1]
+# checks ------------------------------------------------------------------
+stopifnot(
+  "Missing county wastewater emissions" = !anyNA(county_wastewater_emissions$mt_co2e),
+  "Missing CTU wastewater emissions" = !anyNA(ctu_wastewater_emissions$mt_co2e),
+  "County wastewater years incomplete" =
+    setequal(unique(county_wastewater_emissions$emissions_year), 2005:max_year),
+  "CTU wastewater years incomplete" =
+    setequal(unique(ctu_wastewater_emissions$emissions_year), 2005:max_year)
 )
 
-
-ctu_wastewater_emissions <- all_ctus %>%
-  crossing(
-    sector = "Waste",
-    category = "Wastewater",
-    inventory_year = all_years,
-    source = c("Municipal_CH4", "Municipal_N20_direct", "Municipal_N20_effluent"),
-    data_source = "EPA State Inventory Tool - Wastewater Module"
-  ) %>%
-  arrange(ctu_name, inventory_year, source) %>%
-  left_join(
-    ctu_population %>%
-      dplyr::select(geoid, ctuid, ctu_name, ctu_class, inventory_year, population = ctu_population),
-    by = join_by(geoid, ctuid, ctu_name, ctu_class, inventory_year)
-  ) %>%
-  relocate(c(population, inventory_year), .after = everything()) %>%
-  mutate(
-    value_emissions = NA,
-    units_emissions = case_when(
-      source == "Municipal_CH4" ~ "Metric tons CH4",
-      source == "Municipal_N20_direct" ~ "Metric tons N2O",
-      source == "Municipal_N20_effluent" ~ "Metric tons N2O"
-    )
-  ) %>%
-  as_tibble()
-
-
-ctu_wastewater_emissions <- ctu_wastewater_emissions %>%
-  group_by(geoid, ctuid, ctu_name, ctu_class, inventory_year, source) %>%
-  mutate(
-    value_emissions =
-      case_when(
-        source == "Municipal_CH4" ~ (calculate_mww_ch4_emissions(year = inventory_year, population = population) %>% pull(value_emissions)),
-        source == "Municipal_N20_direct" ~ (calculate_mww_n2o_direct_emissions(year = inventory_year, population = population) %>% pull(value_emissions)),
-        source == "Municipal_N20_effluent" ~ (calculate_mww_n2o_effluent_emissions(year = inventory_year, population = population) %>% pull(value_emissions))
-      ),
-    mt_co2e =
-      case_when(
-        units_emissions == "Metric tons CH4" ~ value_emissions * gwp$ch4,
-        units_emissions == "Metric tons N2O" ~ value_emissions * gwp$n2o
-      )
-  ) %>%
-  arrange(ctu_name, inventory_year, source) %>%
-  relocate(
-    inventory_year, geoid, ctuid, ctu_name, ctu_class,
-    sector, category, source, data_source,
-    population, value_emissions,
-    units_emissions, mt_co2e
-  ) %>%
-  dplyr::select(-population)
-
-### county and ctu emissions should add up to be identical
-
+# 7-county totals from county (census) and CTU (Met Council) populations
+# should track closely; any gap comes only from the two population sources
 waldo::compare(
   county_wastewater_emissions %>%
-    filter(!county_name %in% c("St. Croix", "Pierce", "Sherburne", "Chisago")) %>%
-    group_by(inventory_year) %>%
-    summarize(mt_co2e = sum(mt_co2e)),
+    filter(state == "MN", !county_name %in% c("Sherburne", "Chisago")) %>%
+    summarize(mt_co2e = sum(mt_co2e), .by = emissions_year),
   ctu_wastewater_emissions %>%
-    group_by(inventory_year) %>%
-    summarize(mt_co2e = sum(mt_co2e, na.rm = TRUE)),
+    summarize(mt_co2e = sum(mt_co2e), .by = emissions_year),
+  tolerance = 0.02,
   max_diffs = 20
 )
-### values are very close except for 2010, which appears to have an error for county
 
 ctu_wastewater_emissions_meta <-
   tibble::tribble(
     ~"Column", ~"Class", ~"Description",
-    "inventory_year", class(ctu_wastewater_emissions$inventory_year), "Year of survey",
-    "geoid", class(ctu_wastewater_emissions$geoid), "GEOID tag for MN county",
+    "emissions_year", class(ctu_wastewater_emissions$emissions_year), "Emissions estimation year",
+    "geoid", class(ctu_wastewater_emissions$geoid), "5-digit FIPS county code",
     "ctuid", class(ctu_wastewater_emissions$ctuid), "CTU census tag",
     "ctu_name", class(ctu_wastewater_emissions$ctu_name), "CTU name",
-    "ctu_class", class(ctu_wastewater_emissions$ctu_class), "CTU class (either CITY, TOWNSHIP, or UNORGANIZED TERRITORY",
+    "ctu_class", class(ctu_wastewater_emissions$ctu_class), "CTU class (either CITY, TOWNSHIP, or UNORGANIZED TERRITORY)",
     "sector", class(ctu_wastewater_emissions$sector), "Emissions sector. One of Transportation, Energy, Waste, Nature, Agriculture",
     "category", class(ctu_wastewater_emissions$category), "Category of emissions within given sector",
     "source", class(ctu_wastewater_emissions$source), "Source of emissions. Most detailed sub-category in this table",
