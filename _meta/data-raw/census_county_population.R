@@ -3,7 +3,7 @@
 # US Census products available vary by year and geography
 # For years 2000, 2010, and 2020, we will use the Decennial Census
 # For years 2001-2009 and 2011-2019, we will use Intercensal year estimates
-# For years 2021-2022 (and onward), we will use ACS 5-year estimates
+# For years 2021 onward, we will use Census Population Estimates (Vintage 2025)
 
 source("R/_load_pkgs.R")
 source("R/download_read_table.R")
@@ -170,7 +170,7 @@ fetch_combine_decennial <- function(state_name) {
     geography = "county",
     state = state_name,
     year = 2010,
-    variables = c(total_pop = "P010001")
+    variables = c(total_pop = "P001001")
   ) %>%
     mutate(
       population_year = "2010",
@@ -207,55 +207,38 @@ county_pop_decennial <- bind_rows(
   clean_names()
 
 
-# 2021, 2022, onward -----
-# ACS 5-year estimates
+# 2021 onward -----
+# Census Population Estimates Program, Vintage 2025 (July 1 estimates)
 
-county_pop_acs <- purrr::map_dfr(
-  c(2021:2022),
-  # for each year and state, fetch the population table
-  function(x) {
-    tidycensus::get_acs(
-      survey = "acs5",
-      year = x,
-      state = "MN",
-      geography = "county",
-      variables = c(total_pop = "DP05_0001E")
-    ) %>%
-      mutate(
-        population_year = as.character(x),
-        state_name = "Minnesota",
-        population = estimate
-      )
-  }
+county_pop_pep <- download_read_table(
+  url = "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+  exdir = "_meta/data-raw/population/",
+  col_types = cols(.default = "c"),
+  locale = locale(encoding = "latin1")
 ) %>%
-  bind_rows(
-    purrr::map_dfr(
-      c(2021:2022),
-      function(x) {
-        tidycensus::get_acs(
-          survey = "acs5",
-          year = x,
-          state = "WI",
-          geography = "county",
-          variables = c(total_pop = "DP05_0001E")
-        ) %>%
-          mutate(
-            population_year = as.character(x),
-            state_name = "Wisconsin",
-            population = estimate
-          )
-      }
-    )
+  clean_names() %>%
+  filter(
+    sumlev == "050",
+    stname %in% c("Minnesota", "Wisconsin")
+  ) %>%
+  select(state, county, state_name = stname, popestimate2021:popestimate2025) %>%
+  pivot_longer(
+    cols = starts_with("popestimate"),
+    names_to = "population_year",
+    names_prefix = "popestimate",
+    values_to = "population"
   ) %>%
   mutate(
-    population_data_source = "ACS 5-Year Estimates, Table DP05"
+    geoid = paste0(state, county),
+    population = as.numeric(population),
+    population_data_source = "US Census County Population Estimates (CO-EST2025)"
   ) %>%
-  clean_names()
+  select(-state, -county)
 
 
 # combine all datasets -----
 
-names(county_pop_acs)
+names(county_pop_pep)
 names(county_pop_decennial)
 names(county_pop_intercensal)
 
@@ -273,8 +256,8 @@ census_county_population <- county_pop_intercensal %>%
   ungroup() %>%
   filter(!population_year %in% county_pop_decennial$population_year) %>%
   bind_rows(county_pop_decennial) %>%
-  bind_rows(county_pop_acs) %>%
-  select(-name, -namelsad, -estimate, -moe, -variable, -value) %>%
+  bind_rows(county_pop_pep) %>%
+  select(-name, -namelsad, -variable, -value) %>%
   left_join(county_geography %>%
     select(geoid, name, state_name, state_abb, countyfp, namelsad)) %>%
   # add variable discerning whether the county is in our study area
