@@ -118,18 +118,17 @@ ns_gas <- readRDS("_nature/data/nhd_ctu_waterways_emissions_allyrs.RDS") %>%
 
 
 waste_gas <- bind_rows(
-  readRDS("_waste/data/solid_waste_MN_by_gas.RDS"),
-  readRDS("_waste/data/solid_waste_gas_WI_allyrs.RDS")
+  readRDS("_waste/data/solid_waste_mn_by_gas.RDS"),
+  readRDS("_waste/data/solid_waste_by_gas_wi.RDS")
 ) %>%
-  filter(inventory_year == 2022) %>%
-  group_by(geoid, inventory_year, units_emissions) %>%
+  filter(emissions_year == 2022) %>%
+  group_by(geoid, emissions_year, units_emissions) %>%
   summarize(value_emissions = sum(value_emissions)) %>%
   ungroup() %>%
   left_join(cprg_county %>%
     st_drop_geometry() %>%
     select(geoid, county_name)) %>%
   select(-geoid) %>%
-  rename(emissions_year = inventory_year) %>%
   mutate(
     sector = "Waste",
     metric_tons_co2e = case_when(
