@@ -1,7 +1,7 @@
 # calculate emissions from aerobic composting using IPCC equations and MPCA data.
 source("R/_load_pkgs.R")
 if (!exists("mpca_score")) {
-  mpca_score <- readRDS("_waste/data-raw/solid_waste/mpca_score_allyrs.RDS")
+  mpca_score <- readRDS("_waste/data-raw/solid_waste/mpca_score_activity.RDS")
 }
 
 ch4_factor_compost <- 10 / 1000 # aggregate emissions factor for aerobic composting, 10 metric tons CH4/thousand metric tons waste, IPCC default
@@ -32,7 +32,7 @@ organics_emissions_meta <-
     ~"Column", ~"Class", ~"Description",
     "geoid", class(organics_emissions$geoid), "5-digit FIPS code",
     "source", class(organics_emissions$source), "Subcategory-specific source (e.g., Landfill)",
-    "inventory_year", class(organics_emissions$inventory_year), "Emissions estimation year",
+    "emissions_year", class(organics_emissions$emissions_year), "Emissions estimation year",
     "value_activity", class(organics_emissions$value_activity), "Activity data value (from SCORE)",
     "units_activity", class(organics_emissions$units_activity), "Activity data units",
     "value_emissions", class(organics_emissions$value_emissions), "Emissions value",
@@ -40,5 +40,5 @@ organics_emissions_meta <-
   )
 
 # save RDS
-saveRDS(organics_emissions, "_waste/data/organics_MN_allyrs.RDS")
-saveRDS(organics_emissions_meta, "_waste/data/organics_MN_allyrs_meta.RDS")
+saveRDS(organics_emissions, "_waste/data/organics_mn.RDS")
+saveRDS(organics_emissions_meta, "_waste/data/organics_mn_meta.RDS")
