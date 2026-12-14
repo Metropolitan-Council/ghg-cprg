@@ -1,6 +1,6 @@
 source("R/_load_pkgs.R")
-solid_waste_mn <- readRDS(file.path(here::here(), "_waste/data/solid_waste_MN_allyrs.RDS"))
-solid_waste_wi <- readRDS(file.path(here::here(), "_waste/data/solid_waste_WI_allyrs.RDS"))
+solid_waste_mn <- readRDS(file.path(here::here(), "_waste/data/solid_waste_mn.RDS"))
+solid_waste_wi <- readRDS(file.path(here::here(), "_waste/data/solid_waste_wi.RDS"))
 
 # combine data
 final_solid_waste <- solid_waste_mn %>%
@@ -10,7 +10,7 @@ final_solid_waste_meta <-
   tibble::tribble(
     ~"Column", ~"Class", ~"Description",
     "geoid", class(final_solid_waste$geoid), "5-digit FIPS code",
-    "inventory_year", class(final_solid_waste$inventory_year), "Emissions estimation year",
+    "emissions_year", class(final_solid_waste$emissions_year), "Emissions estimation year",
     "sector", class(final_solid_waste$sector), "Emissions sector (e.g., Waste)",
     "category", class(final_solid_waste$category), "Category of emissions within given sector",
     "source", class(final_solid_waste$source), "Subcategory-specific source (e.g., Landfill)",
@@ -22,5 +22,5 @@ final_solid_waste_meta <-
     "units_emissions", class(final_solid_waste$units_emissions), "Emissions units",
   )
 
-saveRDS(final_solid_waste, file.path(here::here(), "_waste/data/final_solid_waste_allyrs.RDS"))
-saveRDS(final_solid_waste_meta, file.path(here::here(), "_waste/data/final_solid_waste_allyrs_meta.RDS"))
+saveRDS(final_solid_waste, file.path(here::here(), "_waste/data/county_solid_waste_emissions.RDS"))
+saveRDS(final_solid_waste_meta, file.path(here::here(), "_waste/data/county_solid_waste_emissions_meta.RDS"))
