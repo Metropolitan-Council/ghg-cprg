@@ -3,9 +3,9 @@ if (!exists("gwp")) {
   source(file.path(here::here(), "R/global_warming_potential.R"))
 }
 
-landfill <- readRDS(file.path(here::here(), "_waste/data/landfill_MN_allyrs.RDS"))
-incineration <- readRDS(file.path(here::here(), "_waste/data/incineration_MN_allyrs.RDS"))
-organics <- readRDS(file.path(here::here(), "_waste/data/organics_MN_allyrs.RDS"))
+landfill <- readRDS(file.path(here::here(), "_waste/data/landfill_mn.RDS"))
+incineration <- readRDS(file.path(here::here(), "_waste/data/incineration_mn.RDS"))
+organics <- readRDS(file.path(here::here(), "_waste/data/organics_mn.RDS"))
 
 solid_waste_mn_by_gas <- landfill %>%
   bind_rows(incineration, organics)
@@ -17,15 +17,15 @@ solid_waste_mn_by_gas_meta <-
     ~"Column", ~"Class", ~"Description",
     "geoid", class(solid_waste_mn_by_gas$geoid), "5-digit FIPS code",
     "source", class(solid_waste_mn_by_gas$source), "Subcategory-specific source (e.g., Landfill)",
-    "inventory_year", class(solid_waste_mn_by_gas$inventory_year), "Emissions estimation year",
+    "emissions_year", class(solid_waste_mn_by_gas$emissions_year), "Emissions estimation year",
     "value_activity", class(solid_waste_mn_by_gas$value_activity), "Activity data value (from SCORE)",
     "units_activity", class(solid_waste_mn_by_gas$units_activity), "Activity data units",
     "value_emissions", class(solid_waste_mn_by_gas$value_emissions), "Emissions value",
     "units_emissions", class(solid_waste_mn_by_gas$units_emissions), "Emissions units",
   )
 # save RDS
-saveRDS(solid_waste_mn_by_gas, "_waste/data/solid_waste_MN_by_gas.RDS")
-saveRDS(solid_waste_mn_by_gas_meta, "_waste/data/solid_waste_MN_by_gas_meta.RDS")
+saveRDS(solid_waste_mn_by_gas, "_waste/data/solid_waste_mn_by_gas.RDS")
+saveRDS(solid_waste_mn_by_gas_meta, "_waste/data/solid_waste_mn_by_gas_meta.RDS")
 
 # multiply by gwp factors and sum to find total co2e emissions
 solid_waste_mn <- solid_waste_mn_by_gas %>%
@@ -49,7 +49,7 @@ solid_waste_mn <- solid_waste_mn_by_gas %>%
   ungroup() %>%
   select(
     geoid,
-    inventory_year,
+    emissions_year,
     sector,
     category,
     source,
@@ -66,7 +66,7 @@ solid_waste_mn_meta <-
   tibble::tribble(
     ~"Column", ~"Class", ~"Description",
     "geoid", class(solid_waste_mn$geoid), "5-digit FIPS code",
-    "inventory_year", class(solid_waste_mn$inventory_year), "Emissions estimation year",
+    "emissions_year", class(solid_waste_mn$emissions_year), "Emissions estimation year",
     "sector", class(solid_waste_mn$sector), "Emissions sector (e.g., Waste)",
     "category", class(solid_waste_mn$category), "Category of emissions within given sector",
     "source", class(solid_waste_mn$source), "Subcategory-specific source (e.g., Landfill)",
@@ -79,5 +79,5 @@ solid_waste_mn_meta <-
   )
 
 # save RDS
-saveRDS(solid_waste_mn, "_waste/data/solid_waste_MN_allyrs.RDS")
-saveRDS(solid_waste_mn_meta, "_waste/data/solid_waste_MN_allyrs_meta.RDS")
+saveRDS(solid_waste_mn, "_waste/data/solid_waste_mn.RDS")
+saveRDS(solid_waste_mn_meta, "_waste/data/solid_waste_mn_meta.RDS")
