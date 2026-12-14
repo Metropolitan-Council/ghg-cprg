@@ -1,7 +1,7 @@
 source("R/_load_pkgs.R")
 cprg_county <- readRDS("_meta/data/cprg_county.RDS")
 ## MPCA SCORE ----
-# Updated summary data up to 2023 collected from:
+# Updated summary data up to 2024 collected from:
 # https://www.pca.state.mn.us/air-water-land-climate/understanding-solid-waste
 
 score_summary <- readr::read_csv(file.path(here::here(), "_waste/data-raw/solid_waste/score_summary.csv"))

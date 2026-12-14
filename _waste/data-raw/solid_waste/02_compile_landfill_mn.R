@@ -75,7 +75,7 @@ landfill_emissions_meta <-
     ~"Column", ~"Class", ~"Description",
     "geoid", class(landfill_emissions$geoid), "5-digit FIPS code",
     "source", class(landfill_emissions$source), "Subcategory-specific source (e.g., Landfill)",
-    "inventory_year", class(landfill_emissions$inventory_year), "Emissions estimation year",
+    "emissions_year", class(landfill_emissions$emissions_year), "Emissions estimation year",
     "value_activity", class(landfill_emissions$value_activity), "Activity data value (from SCORE)",
     "units_activity", class(landfill_emissions$units_activity), "Activity data units",
     "value_emissions", class(landfill_emissions$value_emissions), "Emissions value",
