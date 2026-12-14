@@ -83,5 +83,5 @@ landfill_emissions_meta <-
   )
 
 # save RDS
-saveRDS(landfill_emissions, "_waste/data/landfill_MN_allyrs.RDS")
-saveRDS(landfill_emissions_meta, "_waste/data/landfill_MN_allyrs_meta.RDS")
+saveRDS(landfill_emissions, "_waste/data/landfill_mn.RDS")
+saveRDS(landfill_emissions_meta, "_waste/data/landfill_mn_meta.RDS")
