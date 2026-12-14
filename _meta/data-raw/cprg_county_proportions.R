@@ -14,9 +14,7 @@ cprg_county_proportions <- census_county_population %>%
     by = c("state_name", "population_year", "population_data_source")
   ) %>%
   mutate(
-    population_year,
-    county_proportion_of_state_pop = county_population / state_population %>% round(digits = 6),
-    county_name = county_name
+    county_proportion_of_state_pop = round(county_population / state_population, digits = 6)
   ) %>%
   select(
     state_name, geoid, county_name, population_year, county_population,
@@ -24,6 +22,12 @@ cprg_county_proportions <- census_county_population %>%
     population_data_source
   )
 
+
+stopifnot(
+  "Missing county proportions" = !anyNA(cprg_county_proportions$county_proportion_of_state_pop),
+  "Each county should appear once per year" =
+    !anyDuplicated(cprg_county_proportions[c("geoid", "population_year")])
+)
 
 cprg_county_proportions_meta <- bind_rows(
   cprg_county_meta,
