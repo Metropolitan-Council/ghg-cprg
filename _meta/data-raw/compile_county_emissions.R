@@ -67,25 +67,24 @@ aviation_emissions <- readRDS("_transportation/data/aviation_emissions.RDS") %>%
 
 # waste -----
 ## wastewater ----
-ww_emissions <- readRDS("_waste/data/final_wastewater_allyrs.RDS") %>%
+ww_emissions <- readRDS("_waste/data/county_wastewater_emissions.rds") %>%
   mutate(
     geog_level = "county",
     factor_source = data_source,
     value_emissions = mt_co2e,
     unit_emissions = "Metric tons CO2e",
-    emissions_year = as.numeric(inventory_year)
+    emissions_year = as.numeric(emissions_year)
   ) %>%
   ungroup() %>%
   select(names(transportation_emissions))
 
 
 ## solid waste -----
-solid_waste <- readRDS("_waste/data/final_solid_waste_allyrs.RDS") %>%
+solid_waste <- readRDS("_waste/data/county_solid_waste_emissions.RDS") %>%
   left_join(cprg_county %>% select(county_name, geoid), by = c("geoid")) %>%
   ungroup() %>%
   mutate(
     geog_level = "county",
-    emissions_year = as.numeric(inventory_year),
     unit_emissions = "Metric tons CO2e"
   ) %>%
   ungroup() %>%
