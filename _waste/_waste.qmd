@@ -52,7 +52,7 @@ waste_percentages <- county_emissions_summary %>%
 # solid waste ----
 solid_waste_emissions <- readRDS(file.path(
   here::here(),
-  "_waste/data/final_solid_waste_allyrs.RDS"
+  "_waste/data/county_solid_waste_emissions.RDS"
 ))
 
 solid_waste_named <- solid_waste_emissions %>%
@@ -60,7 +60,7 @@ solid_waste_named <- solid_waste_emissions %>%
     by = join_by(geoid)
   ) %>%
   select(
-    inventory_year,
+    emissions_year,
     sector,
     category,
     source,
@@ -71,7 +71,7 @@ solid_waste_named <- solid_waste_emissions %>%
 
 
 sw_county_summary <- solid_waste_named %>%
-  group_by(inventory_year, county_name) %>%
+  group_by(emissions_year, county_name) %>%
   summarize(
     value_emissions = sum(value_emissions),
     .groups = "keep"
@@ -80,27 +80,27 @@ sw_county_summary <- solid_waste_named %>%
   mutate(rounded_tons = round_emissions_metric_tons_co2e(value_emissions))
 
 solid_waste_max_year <- solid_waste_emissions %>%
-  filter(inventory_year == max(inventory_year)) %>%
-  extract2("inventory_year") %>%
+  filter(emissions_year == max(emissions_year)) %>%
+  extract2("emissions_year") %>%
   unique()
 
 
 solid_waste_min_year <- solid_waste_emissions %>%
-  filter(inventory_year == min(inventory_year)) %>%
-  extract2("inventory_year") %>%
+  filter(emissions_year == min(emissions_year)) %>%
+  extract2("emissions_year") %>%
   unique()
 
 # gas emissions ----
-solid_waste_gas <- readRDS(file.path(here::here(), "_waste/data/solid_waste_MN_by_gas.RDS")) %>%
+solid_waste_gas <- readRDS(file.path(here::here(), "_waste/data/solid_waste_mn_by_gas.RDS")) %>%
   left_join(cprg_county %>% st_drop_geometry() %>%
     select(geoid, county_name)) %>%
   select(
     -c(value_activity, units_activity)
   )
 
-wastewater_gas <- readRDS(file.path(here::here(), "_waste/data/final_wastewater_allyrs.RDS"))
+wastewater_gas <- readRDS(file.path(here::here(), "_waste/data/county_wastewater_emissions.rds"))
 
-solid_waste_gas_wi <- readRDS(file.path(here::here(), "_waste/data/solid_waste_gas_WI_allyrs.RDS")) %>%
+solid_waste_gas_wi <- readRDS(file.path(here::here(), "_waste/data/solid_waste_by_gas_wi.RDS")) %>%
   left_join(cprg_county %>% st_drop_geometry() %>%
     select(geoid, county_name)) %>%
   select(names(solid_waste_gas))
@@ -108,13 +108,13 @@ solid_waste_gas_wi <- readRDS(file.path(here::here(), "_waste/data/solid_waste_g
 
 county_gas_type <- bind_rows(
   wastewater_gas %>%
-    group_by(inventory_year, county_name, units_emissions) %>%
+    group_by(emissions_year, county_name, units_emissions) %>%
     summarize(value_emissions = sum(value_emissions)),
   solid_waste_gas %>%
-    group_by(inventory_year, county_name, units_emissions) %>%
+    group_by(emissions_year, county_name, units_emissions) %>%
     summarize(value_emissions = sum(value_emissions)),
   solid_waste_gas_wi %>%
-    group_by(inventory_year, county_name, units_emissions) %>%
+    group_by(emissions_year, county_name, units_emissions) %>%
     summarize(value_emissions = sum(value_emissions))
 ) %>%
   ungroup() %>%
@@ -124,25 +124,25 @@ county_gas_type <- bind_rows(
     units_emissions == "Metric tons CO2" ~ value_emissions * gwp$co2
   ))
 
-co2_2021 <- county_gas_type %>%
+co2_2024 <- county_gas_type %>%
   filter(
-    inventory_year == 2021,
+    emissions_year == 2024,
     units_emissions == "Metric tons CO2"
   ) %>%
   pull(co2e) %>%
   sum()
 
-methane_2021 <- county_gas_type %>%
+methane_2024 <- county_gas_type %>%
   filter(
-    inventory_year == 2021,
+    emissions_year == 2024,
     units_emissions == "Metric tons CH4"
   ) %>%
   pull(co2e) %>%
   sum()
 
-n2o_2021 <- county_gas_type %>%
+n2o_2024 <- county_gas_type %>%
   filter(
-    inventory_year == 2021,
+    emissions_year == 2024,
     units_emissions == "Metric tons N2O"
   ) %>%
   pull(co2e) %>%
@@ -154,12 +154,12 @@ hookaddcap()
 ## Introduction
 
 ```{r calc-emissions-totals}
-emissions_2021 <- county_emissions %>%
-  filter(emissions_year == 2021) %>%
+emissions_2024 <- county_emissions %>%
+  filter(emissions_year == 2024) %>%
   pull(value_emissions) %>%
   sum()
-waste_emissions_2021 <- county_emissions %>%
-  filter(emissions_year == 2021, sector == "Waste") %>%
+waste_emissions_2024 <- county_emissions %>%
+  filter(emissions_year == 2024, sector == "Waste") %>%
   pull(value_emissions) %>%
   sum()
 waste_emissions_2005 <- county_emissions %>%
@@ -169,7 +169,7 @@ waste_emissions_2005 <- county_emissions %>%
 ```
 
 
-In 2021, waste activities over the entire United States generated emissions of 169.2 MMTCO~2~e, or 2.7 percent of total U.S. greenhouse gas emissions [@usepaInventoryGreenhouseGas2023]. In the 11-county Twin Cities MSA region, municipal waste produced `r round(waste_emissions_2021)/1000000` MMTCO~2~e, or `r 100*round(waste_emissions_2021/emissions_2021, digits = 3)`% of the regional total. 
+In 2021, waste activities over the entire United States generated emissions of 169.2 MMTCO~2~e, or 2.7 percent of total U.S. greenhouse gas emissions [@usepaInventoryGreenhouseGas2023]. In 2024, municipal waste in the 11-county Twin Cities MSA region produced `r round(waste_emissions_2024)/1000000` MMTCO~2~e, or `r 100*round(waste_emissions_2024/emissions_2024, digits = 3)`% of the regional total. 
 
 Municipal waste can broadly be divided into biogenic wastewater emissions and solid waste emissions. Our inventory accounts for industrial waste emission point sources in the industrial sector and wastewater processing emissions such as electricity and transportation in their respective sectors. Note that the Metropolitan Council Climate Action Work Plan accounts for holistic operational inventory emissions from wastewater processing.
 
@@ -177,10 +177,10 @@ Municipal waste can broadly be divided into biogenic wastewater emissions and so
 
 ### Baseline emissions
 
-Regional waste emissions have increased by `r round(100 * ((waste_emissions_2021/waste_emissions_2005) - 1), digits = 2)`% since 2005, likely tied to population growth despite successful measures to reduce emissions per capita.
+Regional waste emissions have increased by `r round(100 * ((waste_emissions_2024/waste_emissions_2005) - 1), digits = 2)`% since 2005, likely tied to population growth despite successful measures to reduce emissions per capita.
 
 ```{r fig-waste-baseline-emissions}
-#| fig-cap: "Baseline agricultural emissions"
+#| fig-cap: "Baseline waste emissions"
 #| out-width: "95%"
 #| fig.height: 4  # Set height in inches
 #| fig.width: 8   # Set width in inches
@@ -190,7 +190,7 @@ fig_waste_baseline <- plot_ly(
   data = county_emissions %>%
     filter(
       sector == "Waste",
-      emissions_year <= 2021
+      emissions_year <= 2024
     ) %>%
     group_by(emissions_year, category) %>%
     summarise(value_emissions = sum(value_emissions)),
@@ -231,21 +231,21 @@ fig_waste_baseline
 ### Emissions by gas type
 
 The majority of waste emissions by weight are CO<sub>2</sub>, but when accounting for the increased warming potential of methane, CO<sub>2</sub>e, methane contributes the most to global warming. 
-CO<sub>2</sub>: `r 100 * round(co2_2021/waste_emissions_2021, digits = 3)`% 
-CH<sub>4</sub>: `r 100 * round(methane_2021/waste_emissions_2021, digits = 3)`% 
-N<sub>2</sub>O: `r 100 * round(n2o_2021/waste_emissions_2021, digits = 3)`%
+CO<sub>2</sub>: `r 100 * round(co2_2024/waste_emissions_2024, digits = 3)`% 
+CH<sub>4</sub>: `r 100 * round(methane_2024/waste_emissions_2024, digits = 3)`% 
+N<sub>2</sub>O: `r 100 * round(n2o_2024/waste_emissions_2024, digits = 3)`%
 
 
 
 ```{r fig-waste-county-emissions-by-gas-type}
-#| fig-cap: "2021 county waste emissions by gas type"
+#| fig-cap: "2024 county waste emissions by gas type"
 #| out-width: "95%"
 
 fig_waste_gas_type <- plot_ly(
   type = "bar",
   source = "fig-waste-county-emissions-by-gas-type",
   data = county_gas_type %>%
-    filter(inventory_year == 2021),
+    filter(emissions_year == 2024),
   y = ~ reorder(county_name, value_emissions),
   x = ~value_emissions,
   color = ~units_emissions,
@@ -257,7 +257,7 @@ fig_waste_gas_type <- plot_ly(
   )
 ) %>%
   plotly_layout(
-    main_title = "2021 county waste emissions by gas type",
+    main_title = "2024 county waste emissions by gas type",
     x_title = "Metric tons of gas emitted",
     subtitle = ""
   ) %>%
@@ -276,14 +276,14 @@ fig_waste_gas_type <- plot_ly(
 fig_waste_gas_type
 ```
 ```{r fig-waste-county-emissions-by-gas-type-co2e}
-#| fig-cap: "2021 county waste emissions by gas type - CO2e"
+#| fig-cap: "2024 county waste emissions by gas type - CO2e"
 #| out-width: "95%"
 
 fig_waste_gas_type_co2e <- plot_ly(
   type = "bar",
   source = "fig-waste-county-emissions-by-gas-type-co2e",
   data = county_gas_type %>%
-    filter(inventory_year == 2021),
+    filter(emissions_year == 2024),
   y = ~ reorder(county_name, co2e),
   x = ~co2e,
   color = ~units_emissions,
@@ -295,7 +295,7 @@ fig_waste_gas_type_co2e <- plot_ly(
   )
 ) %>%
   plotly_layout(
-    main_title = "2021 county waste emissions by gas type in CO2e",
+    main_title = "2024 county waste emissions by gas type in CO2e",
     x_title = "Metric tons of CO2e",
     subtitle = ""
   ) %>%
@@ -316,11 +316,11 @@ fig_waste_gas_type_co2e
 
 ### Solid waste
 
-#### 2021 emissions
+#### 2024 emissions
 
 ```{r solid-waste-percentages, include=FALSE}
 solid_waste_percentages <- solid_waste_emissions %>%
-  filter(inventory_year == 2021) %>%
+  filter(emissions_year == 2024) %>%
   group_by(category, source) %>%
   summarize(value_emissions = sum(value_emissions)) %>%
   arrange(-value_emissions) %>%
@@ -330,15 +330,15 @@ solid_waste_percentages <- solid_waste_emissions %>%
 total_solid_waste <-
   solid_waste_emissions %>%
   ungroup() %>%
-  filter(inventory_year == 2021) %>%
+  filter(emissions_year == 2024) %>%
   summarise(value_emissions = sum(value_emissions)) %>%
   extract2("value_emissions")
 ```
 
-Solid waste generated `r round(total_solid_waste/1000000, digits = 2)` MMtCO~2~e of emissions in the Twin Cities MSA in 2021. Of that total, `r scales::percent(solid_waste_percentages$value_emissions[1], accuracy = 0.1)` of emissions came from `r str_to_lower(solid_waste_percentages$source[1])`, `r scales::percent(solid_waste_percentages$value_emissions[2], accuracy = 0.1)` from `r str_to_lower(solid_waste_percentages$source[2])` facilities, and the remaining `r scales::percent(sum(solid_waste_percentages$value_emissions[3:4]), accuracy = 0.1)` from `r str_to_lower(solid_waste_percentages$source[3])` and `r str_to_lower(solid_waste_percentages$source[4])`.  
+Solid waste generated `r round(total_solid_waste/1000000, digits = 2)` MMtCO~2~e of emissions in the Twin Cities MSA in 2024. Of that total, `r scales::percent(solid_waste_percentages$value_emissions[1], accuracy = 0.1)` of emissions came from `r str_to_lower(solid_waste_percentages$source[1])`, `r scales::percent(solid_waste_percentages$value_emissions[2], accuracy = 0.1)` from `r str_to_lower(solid_waste_percentages$source[2])` facilities, and the remaining `r scales::percent(sum(solid_waste_percentages$value_emissions[3:4]), accuracy = 0.1)` from `r str_to_lower(solid_waste_percentages$source[3])` and `r str_to_lower(solid_waste_percentages$source[4])`.  
 
 ```{r fig-solid-waste-emissions}
-#| fig-cap: "2021 solid waste emissions"
+#| fig-cap: "2024 solid waste emissions"
 #| out-width: "95%"
 fig_solid_waste_emissions <-
   plot_ly(
@@ -347,7 +347,7 @@ fig_solid_waste_emissions <-
     data = solid_waste_named %>%
       filter(
         category == "Solid waste",
-        inventory_year == 2021
+        emissions_year == 2024
       ),
     y = ~ reorder(county_name, value_emissions),
     x = ~value_emissions,
@@ -366,7 +366,7 @@ fig_solid_waste_emissions <-
     )
   ) %>%
   plotly_layout(
-    main_title = "2021 solid waste emissions",
+    main_title = "2024 solid waste emissions",
     subtitle = "",
     y_title = "County",
     x_title = "Metric tons CO<sub>2</sub>e",
@@ -385,7 +385,7 @@ fig_solid_waste_emissions
 Greenhouse gas emissions from solid waste are dominated by the landfill sector. In Hennepin, Ramsey, and Washington counties, municipal centers where a significant portion of waste is incinerated, waste-to-energy or incineration makes up a large fraction of emissions as well. 
 
 ```{r fig-solid-waste-sector-emissions-by-category}
-#| fig-cap: "2021 solid waste emissions by category"
+#| fig-cap: "2024 solid waste emissions by category"
 #| out-width: "95%"
 
 fig_solid_waste_sector_emissions_by_category <-
@@ -395,7 +395,7 @@ fig_solid_waste_sector_emissions_by_category <-
     data = solid_waste_named %>%
       filter(
         category == "Solid waste",
-        inventory_year == 2021,
+        emissions_year == 2024,
         source != "Onsite"
       ),
     y = ~ reorder(county_name, value_emissions),
@@ -410,7 +410,7 @@ fig_solid_waste_sector_emissions_by_category <-
     )
   ) %>%
   plotly_layout(
-    main_title = "2021 solid waste emissions by category",
+    main_title = "2024 solid waste emissions by category",
     subtitle = "",
     y_title = "County",
     x_title = "Metric tons CO<sub>2</sub>e",
@@ -431,17 +431,17 @@ fig_solid_waste_sector_emissions_by_category
 
 #### Historical emissions
 
-The variation of solid waste emissions over the past 16 years is mainly due to variations in amount of waste collected. It does not take into account changes in methane capture and removal technology or adoption.
+The variation of solid waste emissions from 2005 to 2024 is mainly due to variations in amount of waste collected. It does not take into account changes in methane capture and removal technology or adoption.
 
 ```{r fig-solid-waste-times-series-county}
-#| fig-cap: "Solid waste emissions by county, 2005-2021"
+#| fig-cap: "Solid waste emissions by county, 2005-2024"
 #| out-width: "95%"
 
 fig_solid_waste_time_series_county <- sw_county_summary %>%
   group_by(county_name) %>%
   plot_ly(
     source = "fig-solid-waste-time-series-county",
-    x = ~inventory_year,
+    x = ~emissions_year,
     y = ~value_emissions,
     color = ~county_name,
     colors = "Dark2",
@@ -450,7 +450,7 @@ fig_solid_waste_time_series_county <- sw_county_summary %>%
     marker = list(size = 10),
     hoverinfo = "text",
     hovertext = ~ paste0(
-      county_name, "County, ", inventory_year, " ", "<br>",
+      county_name, "County, ", emissions_year, " ", "<br>",
       rounded_tons
     )
   ) %>%
@@ -466,11 +466,11 @@ fig_solid_waste_time_series_county
 ```
 
 ```{r fig-solid-waste-time-series-source}
-#| fig-cap: "Solid waste emissions by source, 2005-2021"
+#| fig-cap: "Solid waste emissions by source, 2005-2024"
 #| out-width: "95%"
 #|
 sw_source_summary <- solid_waste_named %>%
-  group_by(inventory_year, source) %>%
+  group_by(emissions_year, source) %>%
   filter(source != "Onsite") %>%
   summarize(
     value_emissions = sum(value_emissions),
@@ -483,7 +483,7 @@ fig_solid_waste_time_series_source <- sw_source_summary %>%
   filter(source == "Landfill") %>%
   plot_ly(
     source = "fig-solid-waste-time-series-source",
-    x = ~inventory_year,
+    x = ~emissions_year,
     y = ~value_emissions,
     name = "Landfill",
     fillcolor = source_colors$Landfill,
@@ -492,7 +492,7 @@ fig_solid_waste_time_series_source <- sw_source_summary %>%
     stackgroup = "one",
     hoverinfo = "text",
     hovertext = ~ paste0(
-      source, " emissions, ", inventory_year, " ", "<br>",
+      source, " emissions, ", emissions_year, " ", "<br>",
       rounded_tons
     )
   ) %>%

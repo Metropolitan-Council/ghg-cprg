@@ -19,25 +19,32 @@ source(file.path(here::here(), "R/_quarto_helpers.R"))
 source(file.path(here::here(), "R/_load_pkgs.R"))
 source(file.path(here::here(), "R/_plotting_helpers.R"))
 cprg_population <- readRDS(file.path(here::here(), "_meta/data/cprg_population.RDS"))
+county_population_2024 <- readRDS(file.path(here::here(), "_meta/data/census_county_population.RDS")) %>%
+  filter(cprg_area, population_year == "2024") %>%
+  select(geoid, county_name, population)
 
 solid_waste_emissions <- readRDS(file.path(
   here::here(),
-  "_waste/data/final_solid_waste_allyrs.RDS"
+  "_waste/data/county_solid_waste_emissions.RDS"
 ))
 
 solidwaste_totals <- solid_waste_emissions %>%
-  filter(inventory_year == 2022) %>%
+  filter(emissions_year == 2024) %>%
   group_by(geoid) %>%
   summarise(
     value_emissions = sum(value_emissions)
   )
 
-solidwaste_population <- left_join(solidwaste_totals, cprg_population,
+solidwaste_population <- left_join(solidwaste_totals, county_population_2024,
   by = join_by(geoid)
 )
 
 # EPA comparison ----
-epa_inventory <- readRDS(file.path(here::here(), "_waste/data-raw/compare_epa_inventory.RDS"))
+epa_inventory <- readRDS(file.path(here::here(), "_waste/data-raw/compare_epa_inventory.RDS")) %>%
+  mutate(emissions_year = as.double(inventory_year), .keep = "unused", .after = geoid)
+
+# compare inventories in the same year (the US GHG Inventory file covers one year)
+comparison_year <- unique(epa_inventory$emissions_year)
 
 federal_totals <- epa_inventory %>%
   filter(source == "Total") %>%
@@ -58,11 +65,10 @@ waste_federal <- solidwaste_totals %>%
 
 metc_epa_comp_solid <- epa_inventory %>%
   filter(source != "Total") %>%
-  mutate(inventory_year = as.double(inventory_year)) %>%
   bind_rows(solid_waste_emissions %>%
     select(names(epa_inventory)) %>%
     mutate(data_source = "Met Council") %>%
-    filter(inventory_year == 2022)) %>%
+    filter(emissions_year == comparison_year)) %>%
   mutate(
     source_unified = case_when(
       # source == "Anaerobic digestion" ~ "Waste to energy",
@@ -95,7 +101,7 @@ solidwaste_totals_prev <- waste_emissions_old %>%
   )
 
 solidwaste_totals_new <- solid_waste_emissions %>%
-  filter(inventory_year == 2022) %>%
+  filter(emissions_year == comparison_year) %>%
   group_by(geoid) %>%
   summarise(
     value_emissions = sum(value_emissions)
@@ -166,7 +172,7 @@ fig_emissions_population_solidwaste <- plot_ly(
 ) %>%
   plotly_layout(
     main_title = "County population and solid waste emissions",
-    subtitle = "2022 ACS 5-year population estimates. Strong positive correlation",
+    subtitle = "2024 Census population estimates. Strong positive correlation",
     x_title = "Total population",
     y_title = "Metric tons CO<sub>2</sub>e",
     legend_title = "",
