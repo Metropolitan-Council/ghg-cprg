@@ -3,7 +3,7 @@ source(file.path(here::here(), "R/global_warming_potential.R"))
 
 solid_waste_wi <- readRDS(file.path(
   here::here(),
-  "_waste/data/solid_waste_WI_allyrs.RDS"
+  "_waste/data/solid_waste_wi.RDS"
 ))
 
 # incineration factors ----
@@ -48,7 +48,7 @@ solid_waste_gas_wi_meta <-
   tibble::tribble(
     ~"Column", ~"Class", ~"Description",
     "geoid", class(solid_waste_gas_wi$geoid), "5-digit FIPS code",
-    "inventory_year", class(solid_waste_gas_wi$inventory_year), "Emissions estimation year",
+    "emissions_year", class(solid_waste_gas_wi$emissions_year), "Emissions estimation year",
     "sector", class(solid_waste_gas_wi$sector), "Emissions sector (e.g., Waste)",
     "category", class(solid_waste_gas_wi$category), "Category of emissions within given sector",
     "source", class(solid_waste_gas_wi$source), "Subcategory-specific source (e.g., Landfill)",
@@ -58,8 +58,8 @@ solid_waste_gas_wi_meta <-
     "units_emissions", class(solid_waste_gas_wi$units_emissions), "Emissions units"
   )
 
-saveRDS(solid_waste_gas_wi, paste0("_waste/data/solid_waste_gas_WI_allyrs.RDS"))
-saveRDS(solid_waste_gas_wi_meta, paste0("_waste/data/solid_waste_gas_WI_allyrs_meta.RDS"))
+saveRDS(solid_waste_gas_wi, paste0("_waste/data/solid_waste_by_gas_wi.RDS"))
+saveRDS(solid_waste_gas_wi_meta, paste0("_waste/data/solid_waste_by_gas_wi_meta.RDS"))
 
 
 # previous attempt ----
