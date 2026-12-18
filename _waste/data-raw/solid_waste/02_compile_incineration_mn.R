@@ -40,15 +40,17 @@ incineration_emissions <- mpca_score %>%
 
 # write meta
 incineration_emissions_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "geoid", class(incineration_emissions$geoid), "5-digit FIPS code",
-    "source", class(incineration_emissions$source), "Subcategory-specific source (e.g., Landfill)",
-    "emissions_year", class(incineration_emissions$emissions_year), "Emissions estimation year",
-    "value_activity", class(incineration_emissions$value_activity), "Activity data value (from SCORE)",
-    "units_activity", class(incineration_emissions$units_activity), "Activity data units",
-    "value_emissions", class(incineration_emissions$value_emissions), "Emissions value",
-    "units_emissions", class(incineration_emissions$units_emissions), "Emissions units",
+  bind_rows(
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "source", class(incineration_emissions$source), "Subcategory-specific source (e.g., Landfill)",
+      "emissions_year", class(incineration_emissions$emissions_year), "Emissions estimation year",
+      "value_activity", class(incineration_emissions$value_activity), "Activity data value (from SCORE)",
+      "units_activity", class(incineration_emissions$units_activity), "Activity data units",
+      "value_emissions", class(incineration_emissions$value_emissions), "Emissions value",
+      "units_emissions", class(incineration_emissions$units_emissions), "Emissions units",
+    )
   )
 
 # save RDS

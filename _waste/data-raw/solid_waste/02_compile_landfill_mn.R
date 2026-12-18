@@ -71,15 +71,17 @@ landfill_emissions <- mpca_score %>%
 
 # write meta
 landfill_emissions_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "geoid", class(landfill_emissions$geoid), "5-digit FIPS code",
-    "source", class(landfill_emissions$source), "Subcategory-specific source (e.g., Landfill)",
-    "emissions_year", class(landfill_emissions$emissions_year), "Emissions estimation year",
-    "value_activity", class(landfill_emissions$value_activity), "Activity data value (from SCORE)",
-    "units_activity", class(landfill_emissions$units_activity), "Activity data units",
-    "value_emissions", class(landfill_emissions$value_emissions), "Emissions value",
-    "units_emissions", class(landfill_emissions$units_emissions), "Emissions units",
+  bind_rows(
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "source", class(landfill_emissions$source), "Subcategory-specific source (e.g., Landfill)",
+      "emissions_year", class(landfill_emissions$emissions_year), "Emissions estimation year",
+      "value_activity", class(landfill_emissions$value_activity), "Activity data value (from SCORE)",
+      "units_activity", class(landfill_emissions$units_activity), "Activity data units",
+      "value_emissions", class(landfill_emissions$value_emissions), "Emissions value",
+      "units_emissions", class(landfill_emissions$units_emissions), "Emissions units",
+    )
   )
 
 # save RDS

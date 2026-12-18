@@ -61,20 +61,25 @@ county_wastewater_emissions <- readRDS("_meta/data/census_county_population.RDS"
   arrange(state, county_name, emissions_year, source)
 
 county_wastewater_emissions_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "emissions_year", class(county_wastewater_emissions$emissions_year), "Emissions estimation year",
-    "geoid", class(county_wastewater_emissions$geoid), "5-digit FIPS county code",
-    "county_name", class(county_wastewater_emissions$county_name), "County name",
-    "state_name", class(county_wastewater_emissions$state_name), "State name",
-    "state", class(county_wastewater_emissions$state), "State name (abbreviated)",
-    "sector", class(county_wastewater_emissions$sector), "Emissions sector. One of Transportation, Energy, Waste, Nature, Agriculture",
-    "category", class(county_wastewater_emissions$category), "Category of emissions within given sector",
-    "source", class(county_wastewater_emissions$source), "Source of emissions. Most detailed sub-category in this table",
-    "data_source", class(county_wastewater_emissions$data_source), "Activity data source",
-    "value_emissions", class(county_wastewater_emissions$value_emissions), "Numerical value of emissions",
-    "units_emissions", class(county_wastewater_emissions$units_emissions), "Units and gas type of emissions",
-    "mt_co2e", class(county_wastewater_emissions$mt_co2e), "Metric tons of gas in CO2 equivalency"
+  bind_rows(
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "emissions_year", class(county_wastewater_emissions$emissions_year), "Emissions estimation year"
+    ),
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "county_name", class(county_wastewater_emissions$county_name), "County name",
+      "state_name", class(county_wastewater_emissions$state_name), "State name",
+      "state", class(county_wastewater_emissions$state), "State name (abbreviated)",
+      "sector", class(county_wastewater_emissions$sector), "Emissions sector. One of Transportation, Energy, Waste, Nature, Agriculture",
+      "category", class(county_wastewater_emissions$category), "Category of emissions within given sector",
+      "source", class(county_wastewater_emissions$source), "Source of emissions. Most detailed sub-category in this table",
+      "data_source", class(county_wastewater_emissions$data_source), "Activity data source",
+      "value_emissions", class(county_wastewater_emissions$value_emissions), "Numerical value of emissions",
+      "units_emissions", class(county_wastewater_emissions$units_emissions), "Units and gas type of emissions",
+      "mt_co2e", class(county_wastewater_emissions$mt_co2e), "Metric tons of gas in CO2 equivalency"
+    )
   )
 
 saveRDS(county_wastewater_emissions, "./_waste/data/county_wastewater_emissions.rds")
@@ -117,20 +122,25 @@ waldo::compare(
 )
 
 ctu_wastewater_emissions_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "emissions_year", class(ctu_wastewater_emissions$emissions_year), "Emissions estimation year",
-    "geoid", class(ctu_wastewater_emissions$geoid), "5-digit FIPS county code",
-    "ctuid", class(ctu_wastewater_emissions$ctuid), "CTU census tag",
-    "ctu_name", class(ctu_wastewater_emissions$ctu_name), "CTU name",
-    "ctu_class", class(ctu_wastewater_emissions$ctu_class), "CTU class (either CITY, TOWNSHIP, or UNORGANIZED TERRITORY)",
-    "sector", class(ctu_wastewater_emissions$sector), "Emissions sector. One of Transportation, Energy, Waste, Nature, Agriculture",
-    "category", class(ctu_wastewater_emissions$category), "Category of emissions within given sector",
-    "source", class(ctu_wastewater_emissions$source), "Source of emissions. Most detailed sub-category in this table",
-    "data_source", class(ctu_wastewater_emissions$data_source), "Activity data source",
-    "value_emissions", class(ctu_wastewater_emissions$value_emissions), "Numerical value of emissions",
-    "units_emissions", class(ctu_wastewater_emissions$units_emissions), "Units and gas type of emissions",
-    "mt_co2e", class(ctu_wastewater_emissions$mt_co2e), "Metric tons of gas in CO2 equivalency"
+  bind_rows(
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "emissions_year", class(ctu_wastewater_emissions$emissions_year), "Emissions estimation year"
+    ),
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "ctuid", class(ctu_wastewater_emissions$ctuid), "CTU census tag",
+      "ctu_name", class(ctu_wastewater_emissions$ctu_name), "CTU name",
+      "ctu_class", class(ctu_wastewater_emissions$ctu_class), "CTU class (either CITY, TOWNSHIP, or UNORGANIZED TERRITORY)",
+      "sector", class(ctu_wastewater_emissions$sector), "Emissions sector. One of Transportation, Energy, Waste, Nature, Agriculture",
+      "category", class(ctu_wastewater_emissions$category), "Category of emissions within given sector",
+      "source", class(ctu_wastewater_emissions$source), "Source of emissions. Most detailed sub-category in this table",
+      "data_source", class(ctu_wastewater_emissions$data_source), "Activity data source",
+      "value_emissions", class(ctu_wastewater_emissions$value_emissions), "Numerical value of emissions",
+      "units_emissions", class(ctu_wastewater_emissions$units_emissions), "Units and gas type of emissions",
+      "mt_co2e", class(ctu_wastewater_emissions$mt_co2e), "Metric tons of gas in CO2 equivalency"
+    )
   )
 
 saveRDS(ctu_wastewater_emissions, "./_waste/data/ctu_wastewater_emissions.rds")
