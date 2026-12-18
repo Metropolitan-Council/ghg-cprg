@@ -73,12 +73,13 @@ cprg_county_meta <-
 
 # Cities ------
 
-# fetch cities from MN Geospatial Commons
-# mn_ctu <- arcgislayers::arc_open("https://arcgis.metc.state.mn.us/data1/rest/services/boundary/Counties_CTUs/FeatureServer/0") %>%
-# arcgislayers::arc_select() %>%
-
-mn_ctu <- councilR::import_from_gpkg("https://resources.gisdata.mn.gov/pub/gdrs/data/pub/us_mn_state_dot/bdry_mn_city_township_unorg/gpkg_bdry_mn_city_township_unorg.zip") %>%
-  filter(COUNTY_NAME %in% c(cprg_county$county_name)) %>%
+# MnDOT statewide city, township, and unorganized territory boundaries
+mn_ctu <- arcgislayers::arc_open("https://webgis.dot.state.mn.us/65agsf1/rest/services/sdw_govnt/CITY_TOWNSHIP_UNORG_TERR/FeatureServer/0") %>%
+  arcgislayers::arc_select(
+    fields = c("FEATURE_NAME", "CTU_CLASS", "COUNTY_NAME", "GNIS_FEATURE_ID"),
+    where = paste0("COUNTY_NAME IN ('", paste(cprg_county$county_name, collapse = "', '"), "')")
+  ) %>%
+  sf::st_transform(4326) %>%
   mutate(
     STATEFP = "27",
     STATE = "Minnesota",
@@ -95,8 +96,7 @@ mn_ctu <- councilR::import_from_gpkg("https://resources.gisdata.mn.gov/pub/gdrs/
     STATEFP,
     STATE,
     STATE_ABB,
-    GNIS_FEATURE_ID,
-    geometry = SHAPE
+    GNIS_FEATURE_ID
   ) %>%
   arrange(CTU_NAME) %>%
   clean_names() %>%
@@ -108,10 +108,14 @@ mn_ctu <- councilR::import_from_gpkg("https://resources.gisdata.mn.gov/pub/gdrs/
     gnis_feature_id
   )) %>%
   left_join(
+    # current-year codes only, so CTUs that changed FIPS (e.g. Empire,
+    # Credit River township -> city) match one row and aren't duplicated
     ctu_population %>%
+      filter(inventory_year == max(inventory_year)) %>%
       select(geoid, coctu_id_fips, coctu_id_gnis, ctuid) %>%
       unique(),
-    join_by(geoid, coctu_id_gnis)
+    join_by(geoid, coctu_id_gnis),
+    relationship = "many-to-one"
   )
 
 
@@ -126,6 +130,7 @@ if (file.exists("_meta/data-raw/WI_Cities%2C_Towns_and_Villages_(July_2023)/CTV_
 # downloaded from https://gis-ltsb.hub.arcgis.com/pages/download-data
 wi_ctu <- sf::read_sf("_meta/data-raw/WI_Cities%2C_Towns_and_Villages_(July_2023)/CTV_July_2023.shp") %>%
   filter(CNTY_NAME %in% c("Pierce", "St. Croix")) %>%
+  sf::st_transform(4326) %>%
   select(CNTY_NAME, COUSUBFP, CNTY_FIPS, GEOID, MCD_NAME, MCD_FIPS, CTV) %>%
   mutate(
     CTU_CLASS = case_when(
@@ -162,38 +167,46 @@ wi_ctu <- sf::read_sf("_meta/data-raw/WI_Cities%2C_Towns_and_Villages_(July_2023
 #   distinct(ctu_id, comdesname) %>%
 #   rename(thrive_designation = comdesname)
 
-thrive <- councilR::import_from_gpkg("https://resources.gisdata.mn.gov/pub/gdrs/data/pub/us_mn_state_metc/society_thrive_msp2040_com_des/gpkg_society_thrive_msp2040_com_des.zip") %>%
-  st_drop_geometry() %>%
-  separate(COCTU_DESC, sep = " [(]", into = c("ctu", "cty"), fill = "right") %>%
+thrive <- arcgislayers::arc_open("https://arcgis.metc.state.mn.us/data1/rest/services/planning/Thrive_2040/FeatureServer/0") %>%
+  arcgislayers::arc_select(
+    fields = c("COCTU_ID", "COMDESNAME"),
+    geometry = FALSE
+  ) %>%
   mutate(
-    GNIS_FEATURE_ID = stringr::str_pad(as.character(CTU_ID),
-      width = 8, side = "left",
-      pad = "0"
-    ),
+    COCTU_ID_GNIS = COCTU_ID,
+    GNIS_FEATURE_ID = stringr::str_sub(COCTU_ID_GNIS, -8, -1),
     COMDESNAME = factor(COMDESNAME,
-      levels = c(
-        "Urban Center",
-        "Urban",
-        "Suburban",
-        "Suburban Edge",
-        "Emerging Suburban Edge",
-        "Rural Center",
-        "Diversified Rural",
-        "Rural Residential",
-        "Agricultural",
-        "Non-Council Area",
-        "Non-Council Community"
-      ),
-      ordered = T
+                        levels = c(
+                          "Urban Center",
+                          "Urban",
+                          "Suburban",
+                          "Suburban Edge",
+                          "Emerging Suburban Edge",
+                          "Rural Center",
+                          "Diversified Rural",
+                          "Rural Residential",
+                          "Agricultural",
+                          "Non-Council Community"
+                        ),
+                        ordered = T
     ),
-    URB_RURAL = stringr::str_sub(URB_RURAL, 1, 5),
     URB_SUB_RURAL = case_when(
+      COMDESNAME %in% c(
+        "Urban Center",
+        "Urban Edge",
+        "Urban"
+      ) ~ "Urban",
       COMDESNAME %in% c(
         "Suburban",
         "Suburban Edge",
         "Emerging Suburban Edge"
       ) ~ "Suburban",
-      TRUE ~ URB_RURAL
+      COMDESNAME %in% c(
+        "Diversified Rural",
+        "Rural Residential",
+        "Rural Center",
+        "Agricultural"
+      ) ~ "Rural"
     ) %>%
       factor(levels = c(
         "Urban",
@@ -201,20 +214,22 @@ thrive <- councilR::import_from_gpkg("https://resources.gisdata.mn.gov/pub/gdrs/
         "Rural"
       ), ordered = T)
   ) %>%
-  group_by(CTU_ID, COMDESNAME, GNIS_FEATURE_ID) %>%
+  group_by(COMDESNAME, GNIS_FEATURE_ID) %>%
   count() %>%
-  group_by(CTU_ID, GNIS_FEATURE_ID) %>%
+  group_by(GNIS_FEATURE_ID) %>%
   filter(as.integer(COMDESNAME) == max(as.integer(COMDESNAME))) %>%
   ungroup() %>%
   select(
-    ctu_id = CTU_ID,
     GNIS_FEATURE_ID,
     thrive_designation = COMDESNAME
   )
 
 
-imagine <- import_from_gpkg("https://resources.gisdata.mn.gov/pub/gdrs/data/pub/us_mn_state_metc/plan_imagine2050_comdes/gpkg_plan_imagine2050_comdes.zip") %>%
-  st_drop_geometry() %>%
+imagine <- arcgislayers::arc_open("https://arcgis.metc.state.mn.us/data1/rest/services/planning/IMG2050/FeatureServer/0") %>%
+  arcgislayers::arc_select(
+    fields = c("COCTU_ID", "COMDESNAME"),
+    geometry = FALSE
+  ) %>%
   mutate(
     COCTU_ID_GNIS = COCTU_ID,
     GNIS_FEATURE_ID = stringr::str_sub(COCTU_ID_GNIS, -8, -1),
@@ -364,8 +379,8 @@ geogs_list <- bind_rows(
   )
 )
 # there are different CRS for geometries between CTU/CO; removed geometries above, geogs_list is a simple table
-
-
+# 
+# waldo::compare(cprg_county, readRDS("_meta/data/cprg_county.RDS"))
 # waldo::compare(cprg_ctu, readRDS("_meta/data/cprg_ctu.RDS"))
 
 
