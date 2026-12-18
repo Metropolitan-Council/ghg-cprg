@@ -18,7 +18,7 @@ source("_waste/data-raw/wastewater/02_compile_ww_municipal_n2o_direct.R")
 ## no default data for this percentage."
 
 epa_wastewater_constants <- readRDS("_waste/data-raw/wastewater/epa/epa_wastewater_constants.rds")
-epa_protein_consumption <- readRDS("_waste/data-raw/wastewater/epa/epa_protein_consumption.RDS")
+epa_protein_consumption <- readRDS("_waste/data-raw/wastewater/epa/epa_protein_consumption.rds")
 
 
 # vectorized over population and year
