@@ -238,9 +238,9 @@ county_pop_pep <- download_read_table(
 
 # combine all datasets -----
 
-names(county_pop_pep)
-names(county_pop_decennial)
-names(county_pop_intercensal)
+# names(county_pop_pep)
+# names(county_pop_decennial)
+# names(county_pop_intercensal)
 
 
 # check that the decennial census data we pulled using tidycensus
@@ -285,12 +285,12 @@ census_county_population <- county_pop_intercensal %>%
 
 census_county_population %>%
   group_by(state_name, population_year) %>%
-  summarize(population = sum(population)) %>%
+  summarize(population = sum(population), .groups = "drop") %>%
   filter(population_year == 2000)
 
 # create metadata and save!  -----
-names(census_county_population)
-names(cprg_county)
+# names(census_county_population)
+# names(cprg_county)
 
 census_county_population_meta <- bind_rows(
   cprg_county_meta,
