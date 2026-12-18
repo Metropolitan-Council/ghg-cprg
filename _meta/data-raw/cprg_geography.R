@@ -74,6 +74,9 @@ cprg_county_meta <-
 # Cities ------
 
 # fetch cities from MN Geospatial Commons
+# mn_ctu <- arcgislayers::arc_open("https://arcgis.metc.state.mn.us/data1/rest/services/boundary/Counties_CTUs/FeatureServer/0") %>%
+# arcgislayers::arc_select() %>%
+
 mn_ctu <- councilR::import_from_gpkg("https://resources.gisdata.mn.gov/pub/gdrs/data/pub/us_mn_state_dot/bdry_mn_city_township_unorg/gpkg_bdry_mn_city_township_unorg.zip") %>%
   filter(COUNTY_NAME %in% c(cprg_county$county_name)) %>%
   mutate(
