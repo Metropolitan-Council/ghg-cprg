@@ -22,7 +22,7 @@ transportation_gas <- readRDS("_transportation/data/epa_onroad_emissions_compile
   ) %>%
   filter(!is.na(value_emissions)) %>%
   group_by(emissions_year, county_name, units_emissions) %>%
-  summarize(value_emissions = sum(value_emissions)) %>%
+  summarize(value_emissions = sum(value_emissions), .groups = "keep") %>%
   ungroup() %>%
   mutate(
     sector = "Transportation",
@@ -85,7 +85,7 @@ aviation_gas <- aviation_2022 %>%
 agriculture_gas <- readRDS("_agriculture/data/agricultural_emissions_county.rds") %>%
   filter(inventory_year == 2022) %>%
   group_by(geoid, inventory_year, units_emissions) %>%
-  summarize(value_emissions = sum(value_emissions)) %>%
+  summarize(value_emissions = sum(value_emissions), .groups = "keep") %>%
   ungroup() %>%
   left_join(cprg_county %>%
     st_drop_geometry() %>%
@@ -105,7 +105,7 @@ agriculture_gas <- readRDS("_agriculture/data/agricultural_emissions_county.rds"
 ns_gas <- readRDS("_nature/data/nhd_ctu_waterways_emissions_allyrs.RDS") %>%
   filter(inventory_year == 2022) %>%
   group_by(county_name, inventory_year, units_emissions) %>%
-  summarize(value_emissions = sum(value_emissions)) %>%
+  summarize(value_emissions = sum(value_emissions), .groups = "keep") %>%
   ungroup() %>%
   rename(emissions_year = inventory_year) %>%
   mutate(
@@ -124,7 +124,7 @@ waste_gas <- bind_rows(
 ) %>%
   filter(emissions_year == 2022) %>%
   group_by(geoid, emissions_year, units_emissions) %>%
-  summarize(value_emissions = sum(value_emissions)) %>%
+  summarize(value_emissions = sum(value_emissions), .groups = "keep") %>%
   ungroup() %>%
   left_join(cprg_county %>%
     st_drop_geometry() %>%
@@ -142,7 +142,7 @@ waste_gas <- bind_rows(
 wastewater_gas <- readRDS("_waste/data/county_wastewater_emissions.RDS") %>%
   filter(emissions_year == 2022) %>%
   group_by(county_name, emissions_year, units_emissions) %>%
-  summarize(value_emissions = sum(value_emissions)) %>%
+  summarize(value_emissions = sum(value_emissions), .groups = "keep") %>%
   ungroup() %>%
   mutate(
     sector = "Waste",
@@ -215,8 +215,10 @@ industrial_gas <- readRDS("_industrial/data/industrial_emissions_by_gas.RDS") %>
   group_by(inventory_year, county_name, units_emissions) %>%
   summarize(
     value_emissions = sum(mt_gas),
-    metric_tons_co2e = sum(metric_tons_co2e)
+    metric_tons_co2e = sum(metric_tons_co2e),
+    .groups = "keep"
   ) %>%
+  ungroup() %>%
   mutate(sector = "Industrial") %>%
   select(
     emissions_year = inventory_year,
