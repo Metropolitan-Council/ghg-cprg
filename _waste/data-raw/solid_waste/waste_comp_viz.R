@@ -1,5 +1,5 @@
 source("R/_load_pkgs.R")
-waste_comp <- readRDS(file.path(here::here(), "_waste/data-raw/solid_waste/mpca_waste_composition.RDS"))
+waste_comp <- readRDS(file.path(here::here(), "_waste/data-raw/solid_waste/mpca_waste_composition.rds"))
 
 waste_comp <- waste_comp %>%
   mutate(

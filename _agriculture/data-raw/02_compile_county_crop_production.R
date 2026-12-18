@@ -131,14 +131,19 @@ usda_survey_formatted %>%
 
 # create metadata
 crop_production_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "inventory_year", class(usda_survey_formatted$inventory_year), "Year of survey",
-    "geoid", class(usda_survey_formatted$geoid), "County GEOID",
-    "county_name", class(usda_survey_formatted$county_name), "County name",
-    "crop_type ", class(usda_survey_formatted$crop_type), "Crop type",
-    "metric_tons", class(usda_survey_formatted$metric_tons), "Metric tons of crop produced",
-    "interpolated", class(usda_survey_formatted$interpolated), "TRUE if value was missing from USDA survey and linearly interpolated from bounding years"
+  bind_rows(
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "inventory_year", class(usda_survey_formatted$inventory_year), "Year of survey"
+    ),
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "county_name", class(usda_survey_formatted$county_name), "County name",
+      "crop_type ", class(usda_survey_formatted$crop_type), "Crop type",
+      "metric_tons", class(usda_survey_formatted$metric_tons), "Metric tons of crop produced",
+      "interpolated", class(usda_survey_formatted$interpolated), "TRUE if value was missing from USDA survey and linearly interpolated from bounding years"
+    )
   )
 
 saveRDS(usda_survey_formatted, "./_agriculture/data/county_crop_production.rds")

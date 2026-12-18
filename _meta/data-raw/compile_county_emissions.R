@@ -67,25 +67,24 @@ aviation_emissions <- readRDS("_transportation/data/aviation_emissions.RDS") %>%
 
 # waste -----
 ## wastewater ----
-ww_emissions <- readRDS("_waste/data/final_wastewater_allyrs.RDS") %>%
+ww_emissions <- readRDS("_waste/data/county_wastewater_emissions.rds") %>%
   mutate(
     geog_level = "county",
     factor_source = data_source,
     value_emissions = mt_co2e,
     unit_emissions = "Metric tons CO2e",
-    emissions_year = as.numeric(inventory_year)
+    emissions_year = as.numeric(emissions_year)
   ) %>%
   ungroup() %>%
   select(names(transportation_emissions))
 
 
 ## solid waste -----
-solid_waste <- readRDS("_waste/data/final_solid_waste_allyrs.RDS") %>%
+solid_waste <- readRDS("_waste/data/county_solid_waste_emissions.rds") %>%
   left_join(cprg_county %>% select(county_name, geoid), by = c("geoid")) %>%
   ungroup() %>%
   mutate(
     geog_level = "county",
-    emissions_year = as.numeric(inventory_year),
     unit_emissions = "Metric tons CO2e"
   ) %>%
   ungroup() %>%
@@ -305,24 +304,31 @@ emissions_all <- bind_rows(
   select(emissions_year, geog_level, geoid, county_name, everything()) %>%
   ungroup()
 
-emissions_all_meta <- tibble::tribble(
-  ~"Column", ~"Class", ~"Description",
-  "emissions_year", class(emissions_all$emissions_year), "Emissions estimation year",
-  "geog_level", class(emissions_all$geog_level), "Geography level; city or county",
-  "geoid", class(emissions_all$geoid), "FIPS code",
-  "county_name", class(emissions_all$emissions_year), "Name of geographic area",
-  "sector", class(emissions_all$sector), paste0(
-    "Emissions sector. One of ",
-    paste0(unique(emissions_all$sector), collapse = ", ")
-  ),
-  "category", class(emissions_all$category), "Category of emissions within given sector",
-  "source", class(emissions_all$source), "Source of emissions. Most detailed sub-category in this table",
-  "value_emissions", class(emissions_all$value_emissions), "Annual total metric tons CO~2~ and CO~2~ equivalent attributed to the given geography for given year",
-  "data_source", class(emissions_all$data_source), "Activity data source",
-  "factor_source", class(emissions_all$factor_source), "Emissions factor data source",
-  "county_total_population", class(emissions_all$county_total_population), "Total geography population",
-  "population_data_source", class(emissions_all$population_data_source), "Population data source",
-  "emissions_per_capita", class(emissions_all$emissions_per_capita), "Metric tons CO~2~e per person living in given county for given sector and category"
+emissions_all_meta <- bind_rows(
+  tibble::tribble(
+    ~"Column", ~"Class", ~"Description",
+    "emissions_year", class(emissions_all$emissions_year), "Emissions estimation year",
+    "geog_level", class(emissions_all$geog_level), "Geography level; city or county"
+  ) %>% mutate(Class = as.list(Class)),
+  readRDS("_meta/data/cprg_county_meta.RDS") %>%
+    filter(Column == "geoid") %>%
+    mutate(Class = as.list(Class)),
+  tibble::tribble(
+    ~"Column", ~"Class", ~"Description",
+    "county_name", class(emissions_all$emissions_year), "Name of geographic area",
+    "sector", class(emissions_all$sector), paste0(
+      "Emissions sector. One of ",
+      paste0(unique(emissions_all$sector), collapse = ", ")
+    ),
+    "category", class(emissions_all$category), "Category of emissions within given sector",
+    "source", class(emissions_all$source), "Source of emissions. Most detailed sub-category in this table",
+    "value_emissions", class(emissions_all$value_emissions), "Annual total metric tons CO~2~ and CO~2~ equivalent attributed to the given geography for given year",
+    "data_source", class(emissions_all$data_source), "Activity data source",
+    "factor_source", class(emissions_all$factor_source), "Emissions factor data source",
+    "county_total_population", class(emissions_all$county_total_population), "Total geography population",
+    "population_data_source", class(emissions_all$population_data_source), "Population data source",
+    "emissions_per_capita", class(emissions_all$emissions_per_capita), "Metric tons CO~2~e per person living in given county for given sector and category"
+  ) %>% mutate(Class = as.list(Class))
 )
 
 
