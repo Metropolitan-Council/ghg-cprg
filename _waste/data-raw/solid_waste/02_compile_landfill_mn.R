@@ -2,9 +2,9 @@
 # Data from MPCA Score
 source("R/_load_pkgs.R")
 if (!exists("mpca_score")) {
-  mpca_score <- readRDS("_waste/data-raw/solid_waste/mpca_score_activity.RDS")
+  mpca_score <- readRDS("_waste/data-raw/solid_waste/mpca_score_activity.rds")
 }
-mpca_waste_composition <- readRDS(file.path(here::here(), "_waste/data-raw/solid_waste/mpca_waste_composition.RDS"))
+mpca_waste_composition <- readRDS(file.path(here::here(), "_waste/data-raw/solid_waste/mpca_waste_composition.rds"))
 # methane_recovery_mn <- readRDS("_waste/data-raw/epa_mn_methane_recovery.RDS")
 
 ## Methane Commitment model ----
@@ -85,5 +85,5 @@ landfill_emissions_meta <-
   )
 
 # save RDS
-saveRDS(landfill_emissions, "_waste/data/landfill_mn.RDS")
-saveRDS(landfill_emissions_meta, "_waste/data/landfill_mn_meta.RDS")
+saveRDS(landfill_emissions, "_waste/data/landfill_mn.rds")
+saveRDS(landfill_emissions_meta, "_waste/data/landfill_mn_meta.rds")

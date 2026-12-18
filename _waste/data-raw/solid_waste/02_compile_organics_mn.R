@@ -1,7 +1,7 @@
 # calculate emissions from aerobic composting using IPCC equations and MPCA data.
 source("R/_load_pkgs.R")
 if (!exists("mpca_score")) {
-  mpca_score <- readRDS("_waste/data-raw/solid_waste/mpca_score_activity.RDS")
+  mpca_score <- readRDS("_waste/data-raw/solid_waste/mpca_score_activity.rds")
 }
 
 ch4_factor_compost <- 10 / 1000 # aggregate emissions factor for aerobic composting, 10 metric tons CH4/thousand metric tons waste, IPCC default
@@ -42,5 +42,5 @@ organics_emissions_meta <-
   )
 
 # save RDS
-saveRDS(organics_emissions, "_waste/data/organics_mn.RDS")
-saveRDS(organics_emissions_meta, "_waste/data/organics_mn_meta.RDS")
+saveRDS(organics_emissions, "_waste/data/organics_mn.rds")
+saveRDS(organics_emissions_meta, "_waste/data/organics_mn_meta.rds")

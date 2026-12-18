@@ -3,7 +3,7 @@ source(file.path(here::here(), "R/global_warming_potential.R"))
 
 solid_waste_wi <- readRDS(file.path(
   here::here(),
-  "_waste/data/solid_waste_wi.RDS"
+  "_waste/data/solid_waste_wi.rds"
 ))
 
 # incineration factors ----
@@ -60,8 +60,8 @@ solid_waste_gas_wi_meta <-
     )
   )
 
-saveRDS(solid_waste_gas_wi, paste0("_waste/data/solid_waste_by_gas_wi.RDS"))
-saveRDS(solid_waste_gas_wi_meta, paste0("_waste/data/solid_waste_by_gas_wi_meta.RDS"))
+saveRDS(solid_waste_gas_wi, paste0("_waste/data/solid_waste_by_gas_wi.rds"))
+saveRDS(solid_waste_gas_wi_meta, paste0("_waste/data/solid_waste_by_gas_wi_meta.rds"))
 
 
 # previous attempt ----

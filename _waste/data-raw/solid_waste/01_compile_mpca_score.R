@@ -37,4 +37,4 @@ score_filtered <- score_summary %>%
     state_total
   )
 
-saveRDS(score_filtered, paste0("_waste/data-raw/solid_waste/mpca_score_activity.RDS"))
+saveRDS(score_filtered, paste0("_waste/data-raw/solid_waste/mpca_score_activity.rds"))

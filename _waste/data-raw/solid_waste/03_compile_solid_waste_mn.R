@@ -3,9 +3,9 @@ if (!exists("gwp")) {
   source(file.path(here::here(), "R/global_warming_potential.R"))
 }
 
-landfill <- readRDS(file.path(here::here(), "_waste/data/landfill_mn.RDS"))
-incineration <- readRDS(file.path(here::here(), "_waste/data/incineration_mn.RDS"))
-organics <- readRDS(file.path(here::here(), "_waste/data/organics_mn.RDS"))
+landfill <- readRDS(file.path(here::here(), "_waste/data/landfill_mn.rds"))
+incineration <- readRDS(file.path(here::here(), "_waste/data/incineration_mn.rds"))
+organics <- readRDS(file.path(here::here(), "_waste/data/organics_mn.rds"))
 
 solid_waste_mn_by_gas <- landfill %>%
   bind_rows(incineration, organics)
@@ -26,8 +26,8 @@ solid_waste_mn_by_gas_meta <-
     )
   )
 # save RDS
-saveRDS(solid_waste_mn_by_gas, "_waste/data/solid_waste_mn_by_gas.RDS")
-saveRDS(solid_waste_mn_by_gas_meta, "_waste/data/solid_waste_mn_by_gas_meta.RDS")
+saveRDS(solid_waste_mn_by_gas, "_waste/data/solid_waste_mn_by_gas.rds")
+saveRDS(solid_waste_mn_by_gas_meta, "_waste/data/solid_waste_mn_by_gas_meta.rds")
 
 # multiply by gwp factors and sum to find total co2e emissions
 solid_waste_mn <- solid_waste_mn_by_gas %>%
@@ -83,5 +83,5 @@ solid_waste_mn_meta <-
   )
 
 # save RDS
-saveRDS(solid_waste_mn, "_waste/data/solid_waste_mn.RDS")
-saveRDS(solid_waste_mn_meta, "_waste/data/solid_waste_mn_meta.RDS")
+saveRDS(solid_waste_mn, "_waste/data/solid_waste_mn.rds")
+saveRDS(solid_waste_mn_meta, "_waste/data/solid_waste_mn_meta.rds")

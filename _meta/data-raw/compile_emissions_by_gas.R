@@ -119,8 +119,8 @@ ns_gas <- readRDS("_nature/data/nhd_ctu_waterways_emissions_allyrs.RDS") %>%
 
 
 waste_gas <- bind_rows(
-  readRDS("_waste/data/solid_waste_mn_by_gas.RDS"),
-  readRDS("_waste/data/solid_waste_by_gas_wi.RDS")
+  readRDS("_waste/data/solid_waste_mn_by_gas.rds"),
+  readRDS("_waste/data/solid_waste_by_gas_wi.rds")
 ) %>%
   filter(emissions_year == 2022) %>%
   group_by(geoid, emissions_year, units_emissions) %>%
@@ -139,7 +139,7 @@ waste_gas <- bind_rows(
     )
   )
 
-wastewater_gas <- readRDS("_waste/data/county_wastewater_emissions.RDS") %>%
+wastewater_gas <- readRDS("_waste/data/county_wastewater_emissions.rds") %>%
   filter(emissions_year == 2022) %>%
   group_by(county_name, emissions_year, units_emissions) %>%
   summarize(value_emissions = sum(value_emissions), .groups = "keep") %>%

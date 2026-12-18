@@ -80,7 +80,7 @@ ww_emissions <- readRDS("_waste/data/county_wastewater_emissions.rds") %>%
 
 
 ## solid waste -----
-solid_waste <- readRDS("_waste/data/county_solid_waste_emissions.RDS") %>%
+solid_waste <- readRDS("_waste/data/county_solid_waste_emissions.rds") %>%
   left_join(cprg_county %>% select(county_name, geoid), by = c("geoid")) %>%
   ungroup() %>%
   mutate(

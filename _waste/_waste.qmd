@@ -52,7 +52,7 @@ waste_percentages <- county_emissions_summary %>%
 # solid waste ----
 solid_waste_emissions <- readRDS(file.path(
   here::here(),
-  "_waste/data/county_solid_waste_emissions.RDS"
+  "_waste/data/county_solid_waste_emissions.rds"
 ))
 
 solid_waste_named <- solid_waste_emissions %>%
@@ -91,7 +91,7 @@ solid_waste_min_year <- solid_waste_emissions %>%
   unique()
 
 # gas emissions ----
-solid_waste_gas <- readRDS(file.path(here::here(), "_waste/data/solid_waste_mn_by_gas.RDS")) %>%
+solid_waste_gas <- readRDS(file.path(here::here(), "_waste/data/solid_waste_mn_by_gas.rds")) %>%
   left_join(cprg_county %>% st_drop_geometry() %>%
     select(geoid, county_name)) %>%
   select(
@@ -100,7 +100,7 @@ solid_waste_gas <- readRDS(file.path(here::here(), "_waste/data/solid_waste_mn_b
 
 wastewater_gas <- readRDS(file.path(here::here(), "_waste/data/county_wastewater_emissions.rds"))
 
-solid_waste_gas_wi <- readRDS(file.path(here::here(), "_waste/data/solid_waste_by_gas_wi.RDS")) %>%
+solid_waste_gas_wi <- readRDS(file.path(here::here(), "_waste/data/solid_waste_by_gas_wi.rds")) %>%
   left_join(cprg_county %>% st_drop_geometry() %>%
     select(geoid, county_name)) %>%
   select(names(solid_waste_gas))

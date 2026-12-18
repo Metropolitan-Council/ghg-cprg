@@ -1,7 +1,7 @@
 # calculate emissions from WTE and onsite burning using IPCC equations and MPCA data
 source("R/_load_pkgs.R")
 if (!exists("mpca_score")) {
-  mpca_score <- readRDS("_waste/data-raw/solid_waste/mpca_score_activity.RDS")
+  mpca_score <- readRDS("_waste/data-raw/solid_waste/mpca_score_activity.rds")
 }
 
 # assign factors
@@ -54,5 +54,5 @@ incineration_emissions_meta <-
   )
 
 # save RDS
-saveRDS(incineration_emissions, "_waste/data/incineration_mn.RDS")
-saveRDS(incineration_emissions_meta, "_waste/data/incineration_mn_meta.RDS")
+saveRDS(incineration_emissions, "_waste/data/incineration_mn.rds")
+saveRDS(incineration_emissions_meta, "_waste/data/incineration_mn_meta.rds")

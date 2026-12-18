@@ -1,7 +1,7 @@
 source("R/_load_pkgs.R")
 
 # pull in final RDS
-solid_waste <- readRDS(file.path(here::here(), "_waste/data/county_solid_waste_emissions.RDS"))
+solid_waste <- readRDS(file.path(here::here(), "_waste/data/county_solid_waste_emissions.rds"))
 # pull in population proportion timeseries
 
 ctu_population <- readRDS(file.path(here::here(), "_meta/data/ctu_population.RDS"))
@@ -50,5 +50,5 @@ solid_waste_ctu_meta <- bind_rows(
   )
 )
 
-saveRDS(solid_waste_ctu, file.path(here::here(), "_waste/data/ctu_solid_waste_emissions.RDS"))
-saveRDS(solid_waste_ctu_meta, file.path(here::here(), "_waste/data/ctu_solid_waste_emissions_meta.RDS"))
+saveRDS(solid_waste_ctu, file.path(here::here(), "_waste/data/ctu_solid_waste_emissions.rds"))
+saveRDS(solid_waste_ctu_meta, file.path(here::here(), "_waste/data/ctu_solid_waste_emissions_meta.rds"))

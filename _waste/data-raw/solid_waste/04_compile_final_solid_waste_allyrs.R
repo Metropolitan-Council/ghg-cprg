@@ -1,6 +1,6 @@
 source("R/_load_pkgs.R")
-solid_waste_mn <- readRDS(file.path(here::here(), "_waste/data/solid_waste_mn.RDS"))
-solid_waste_wi <- readRDS(file.path(here::here(), "_waste/data/solid_waste_wi.RDS"))
+solid_waste_mn <- readRDS(file.path(here::here(), "_waste/data/solid_waste_mn.rds"))
+solid_waste_wi <- readRDS(file.path(here::here(), "_waste/data/solid_waste_wi.rds"))
 
 # combine data
 final_solid_waste <- solid_waste_mn %>%
@@ -24,5 +24,5 @@ final_solid_waste_meta <-
     )
   )
 
-saveRDS(final_solid_waste, file.path(here::here(), "_waste/data/county_solid_waste_emissions.RDS"))
-saveRDS(final_solid_waste_meta, file.path(here::here(), "_waste/data/county_solid_waste_emissions_meta.RDS"))
+saveRDS(final_solid_waste, file.path(here::here(), "_waste/data/county_solid_waste_emissions.rds"))
+saveRDS(final_solid_waste_meta, file.path(here::here(), "_waste/data/county_solid_waste_emissions_meta.rds"))

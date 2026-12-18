@@ -3,9 +3,9 @@
 # row counts, or emissions values. Tests check structure, internal
 # consistency, and direction/magnitude rather than exact numbers.
 
-county_sw <- readRDS(file.path(here::here(), "_waste/data/county_solid_waste_emissions.RDS"))
-ctu_sw <- readRDS(file.path(here::here(), "_waste/data/ctu_solid_waste_emissions.RDS"))
-mn_sw_gas <- readRDS(file.path(here::here(), "_waste/data/solid_waste_mn_by_gas.RDS"))
+county_sw <- readRDS(file.path(here::here(), "_waste/data/county_solid_waste_emissions.rds"))
+ctu_sw <- readRDS(file.path(here::here(), "_waste/data/ctu_solid_waste_emissions.rds"))
+mn_sw_gas <- readRDS(file.path(here::here(), "_waste/data/solid_waste_mn_by_gas.rds"))
 
 mn_sw <- county_sw %>% filter(stringr::str_starts(geoid, "27"))
 collar_counties <- c("27025", "27141") # Chisago, Sherburne
@@ -82,7 +82,7 @@ testthat::test_that("MN gas breakdown adds up to MN totals", {
 testthat::test_that("WI gas breakdown adds up", {
   wi_emissions <- readRDS(file.path(
     here::here(),
-    "_waste/data/solid_waste_wi.RDS"
+    "_waste/data/solid_waste_wi.rds"
   )) %>%
     group_by(
       geoid,
@@ -94,7 +94,7 @@ testthat::test_that("WI gas breakdown adds up", {
 
   wi_emissions_gas <- readRDS(file.path(
     here::here(),
-    "_waste/data/solid_waste_by_gas_wi.RDS"
+    "_waste/data/solid_waste_by_gas_wi.rds"
   )) %>%
     to_co2e() %>%
     group_by(
