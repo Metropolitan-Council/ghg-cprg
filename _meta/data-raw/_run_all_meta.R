@@ -1,6 +1,6 @@
 # Build the core geography and population inputs.
 source("_meta/data-raw/ctu_population.R")
-# source("_meta/data-raw/cprg_geography.R")
+source("_meta/data-raw/cprg_geography.R")
 source("_meta/data-raw/census_county_population.R")
 # source("_meta/data-raw/state_demographer_population.R")
 source("_meta/data-raw/state_population.R")
