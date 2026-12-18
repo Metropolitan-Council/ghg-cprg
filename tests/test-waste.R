@@ -1,11 +1,11 @@
 testthat::test_that("WI gas breakdown adds up", {
   wi_emissions <- readRDS(file.path(
     here::here(),
-    "_waste/data/solid_waste_WI_allyrs.RDS"
+    "_waste/data/solid_waste_wi.RDS"
   )) %>%
     group_by(
       geoid,
-      inventory_year
+      emissions_year
     ) %>%
     summarize(
       value_emissions = sum(value_emissions)
@@ -13,7 +13,7 @@ testthat::test_that("WI gas breakdown adds up", {
 
   wi_emissions_gas <- readRDS(file.path(
     here::here(),
-    "_waste/data/solid_waste_gas_WI_allyrs.RDS"
+    "_waste/data/solid_waste_by_gas_wi.RDS"
   )) %>%
     mutate(
       value_emissions = case_when(
@@ -24,7 +24,7 @@ testthat::test_that("WI gas breakdown adds up", {
     ) %>%
     group_by(
       geoid,
-      inventory_year
+      emissions_year
     ) %>%
     summarize(
       value_emissions = sum(value_emissions)

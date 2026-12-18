@@ -138,12 +138,11 @@ waste_gas <- bind_rows(
     )
   )
 
-wastewater_gas <- readRDS("_waste/data/final_wastewater_allyrs.RDS") %>%
-  filter(inventory_year == 2022) %>%
-  group_by(county_name, inventory_year, units_emissions) %>%
+wastewater_gas <- readRDS("_waste/data/county_wastewater_emissions.RDS") %>%
+  filter(emissions_year == 2022) %>%
+  group_by(county_name, emissions_year, units_emissions) %>%
   summarize(value_emissions = sum(value_emissions)) %>%
   ungroup() %>%
-  rename(emissions_year = inventory_year) %>%
   mutate(
     sector = "Waste",
     metric_tons_co2e = case_when(
