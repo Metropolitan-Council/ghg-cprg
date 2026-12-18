@@ -1483,3 +1483,9 @@ _energy/data-raw/ctu_utility_reports/
 _energy/data-raw/eia_860/
 
 _energy/data-raw/eia_923/
+
+_waste/data-raw/solid_waste/SCORE_Summary_2021update_SCORE_Summary.csv
+
+_waste/data-raw/solid_waste/solid-waste-module-flaring.csv
+
+_waste/data-raw/solid_waste/solid-waste-module-lfgte.csv
