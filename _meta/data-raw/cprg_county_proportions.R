@@ -8,8 +8,10 @@ census_county_population_meta <- readRDS("_meta/data/census_county_population_me
 
 cprg_county_proportions <- census_county_population %>%
   filter(cprg_area == TRUE) %>%
-  mutate(county_population = population,
-         population_year = as.numeric(population_year)) %>%
+  mutate(
+    county_population = population,
+    population_year = as.numeric(population_year)
+  ) %>%
   left_join(state_population,
     by = c("state_name", "population_year", "population_data_source")
   ) %>%
