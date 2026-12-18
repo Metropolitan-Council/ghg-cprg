@@ -225,57 +225,19 @@ thrive <- arcgislayers::arc_open("https://arcgis.metc.state.mn.us/data1/rest/ser
   )
 
 
+# Imagine 2050 designations: one per CTU, the designation covering the
+# largest area (the service has small pieces that shouldn't set a whole
+# city's label)
 imagine <- arcgislayers::arc_open("https://arcgis.metc.state.mn.us/data1/rest/services/planning/IMG2050/FeatureServer/0") %>%
-  arcgislayers::arc_select(
-    fields = c("COCTU_ID", "COMDESNAME"),
-    geometry = FALSE
-  ) %>%
+  arcgislayers::arc_select(fields = c("COCTU_ID", "COMDESNAME")) %>%
+  sf::st_make_valid() %>%
   mutate(
-    COCTU_ID_GNIS = COCTU_ID,
-    GNIS_FEATURE_ID = stringr::str_sub(COCTU_ID_GNIS, -8, -1),
-    COMDESNAME = factor(COMDESNAME,
-      levels = c(
-        "Urban",
-        "Urban Edge",
-        "Suburban",
-        "Suburban Edge",
-        "Rural Center",
-        "Diversified Rural",
-        "Rural Residential",
-        "Agricultural",
-        "Non-Council Community"
-      ),
-      ordered = T
-    ),
-    URB_SUB_RURAL = case_when(
-      COMDESNAME %in% c(
-        "Urban Center",
-        "Urban Edge",
-        "Urban"
-      ) ~ "Urban",
-      COMDESNAME %in% c(
-        "Suburban",
-        "Suburban Edge",
-        "Emerging Suburban Edge"
-      ) ~ "Suburban",
-      COMDESNAME %in% c(
-        "Diversified Rural",
-        "Rural Residential",
-        "Rural Center",
-        "Agricultural"
-      ) ~ "Rural"
-    ) %>%
-      factor(levels = c(
-        "Urban",
-        "Suburban",
-        "Rural"
-      ), ordered = T)
+    GNIS_FEATURE_ID = stringr::str_sub(COCTU_ID, -8, -1),
+    area = as.numeric(sf::st_area(.))
   ) %>%
-  group_by(COMDESNAME, GNIS_FEATURE_ID) %>%
-  count() %>%
-  group_by(GNIS_FEATURE_ID) %>%
-  filter(as.integer(COMDESNAME) == max(as.integer(COMDESNAME))) %>%
-  ungroup() %>%
+  sf::st_drop_geometry() %>%
+  summarize(area = sum(area), .by = c(GNIS_FEATURE_ID, COMDESNAME)) %>%
+  slice_max(area, n = 1, with_ties = FALSE, by = GNIS_FEATURE_ID) %>%
   select(
     GNIS_FEATURE_ID,
     imagine_designation = COMDESNAME
@@ -292,6 +254,8 @@ cprg_ctu <- bind_rows(mn_ctu, wi_ctu) %>%
     cprg_area,
     geometry
   ) %>%
+  # Met Council numeric CTU id (GNIS as integer), used by downstream CTU joins
+  mutate(ctu_id = as.integer(gnis)) %>%
   left_join(thrive,
     by = c("gnis" = "GNIS_FEATURE_ID")
   ) %>%
