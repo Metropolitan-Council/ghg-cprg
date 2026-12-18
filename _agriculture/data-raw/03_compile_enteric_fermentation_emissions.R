@@ -64,18 +64,23 @@ animal_burps_out <- animal_burps %>%
   )
 
 animal_burps_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "inventory_year", class(animal_burps_out$inventory_year), "Year of survey",
-    "geoid", class(animal_burps_out$geoid), "County GEOID",
-    "sector", class(animal_burps_out$sector), "Emissions sector. One of Transportation, Energy, Waste, Nature, Agriculture",
-    "category", class(animal_burps_out$category), "Category of emissions within given sector",
-    "source", class(animal_burps_out$source), "Source of emissions. Most detailed sub-category in this table",
-    "data_source", class(animal_burps_out$data_source), "Activity data source",
-    "factor_source", class(animal_burps_out$factor_source), "Emissions factor data source",
-    "value_emissions", class(animal_burps_out$value_emissions), "Numerical value of emissions",
-    "units_emissions", class(animal_burps_out$units_emissions), "Units and gas type of emissions",
-    "mt_co2e", class(animal_burps_out$mt_co2e), "Metric tons of gas in CO2 equivalency"
+  bind_rows(
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "inventory_year", class(animal_burps_out$inventory_year), "Year of survey"
+    ),
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "sector", class(animal_burps_out$sector), "Emissions sector. One of Transportation, Energy, Waste, Nature, Agriculture",
+      "category", class(animal_burps_out$category), "Category of emissions within given sector",
+      "source", class(animal_burps_out$source), "Source of emissions. Most detailed sub-category in this table",
+      "data_source", class(animal_burps_out$data_source), "Activity data source",
+      "factor_source", class(animal_burps_out$factor_source), "Emissions factor data source",
+      "value_emissions", class(animal_burps_out$value_emissions), "Numerical value of emissions",
+      "units_emissions", class(animal_burps_out$units_emissions), "Units and gas type of emissions",
+      "mt_co2e", class(animal_burps_out$mt_co2e), "Metric tons of gas in CO2 equivalency"
+    )
   )
 
 saveRDS(animal_burps_out, "./_agriculture/data/enteric_fermentation_emissions.rds")

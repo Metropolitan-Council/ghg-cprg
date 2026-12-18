@@ -81,17 +81,19 @@ solid_waste_wi <- wi_pop %>%
   )
 
 solid_waste_wi_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "geoid", class(solid_waste_wi$geoid), "5-digit FIPS code",
-    "emissions_year", class(solid_waste_wi$emissions_year), "Emissions estimation year",
-    "sector", class(solid_waste_wi$sector), "Emissions sector (e.g., Waste)",
-    "category", class(solid_waste_wi$category), "Category of emissions within given sector",
-    "source", class(solid_waste_wi$source), "Subcategory-specific source (e.g., Landfill)",
-    "data_source", class(solid_waste_wi$data_source), "Activity data source",
-    "factor_source", class(solid_waste_wi$factor_source), "Emissions factor data source",
-    "value_emissions", class(solid_waste_wi$value_emissions), "Emissions value",
-    "units_emissions", class(solid_waste_wi$units_emissions), "Emissions units"
+  bind_rows(
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "emissions_year", class(solid_waste_wi$emissions_year), "Emissions estimation year",
+      "sector", class(solid_waste_wi$sector), "Emissions sector (e.g., Waste)",
+      "category", class(solid_waste_wi$category), "Category of emissions within given sector",
+      "source", class(solid_waste_wi$source), "Subcategory-specific source (e.g., Landfill)",
+      "data_source", class(solid_waste_wi$data_source), "Activity data source",
+      "factor_source", class(solid_waste_wi$factor_source), "Emissions factor data source",
+      "value_emissions", class(solid_waste_wi$value_emissions), "Emissions value",
+      "units_emissions", class(solid_waste_wi$units_emissions), "Emissions units"
+    )
   )
 
 saveRDS(solid_waste_wi, paste0("_waste/data/solid_waste_wi.RDS"))

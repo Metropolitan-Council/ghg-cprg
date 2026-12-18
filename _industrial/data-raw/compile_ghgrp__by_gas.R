@@ -321,16 +321,21 @@ county_emissions %>%
 # additionally, some gases are not ID'ed so they are not able to be translated our of CO2e and are lost in the gas analysis
 
 industrial_gas_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "inventory_year", class(industrial_gas$inventory_year), "Year of survey",
-    "facility_id", class(industrial_gas$geoid), "Facility ID - EPA",
-    "geoid", class(industrial_gas$geoid), "County GEOID",
-    "county_name", class(industrial_gas$county_name), "County name",
-    "emission_source", class(industrial_gas$emission_source), "Industrial source of emissions",
-    "mt_gas ", class(industrial_gas$mt_gas), "Numerical value of emissions in metric tons",
-    "units_emissions", class(industrial_gas$units_emissions), "Units and gas type of emissions",
-    "metric_tons_co2e", class(industrial_gas$metric_tons_co2e), "Metric tons of gas in CO2 equivalency"
+  bind_rows(
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "inventory_year", class(industrial_gas$inventory_year), "Year of survey",
+      "facility_id", class(industrial_gas$geoid), "Facility ID - EPA"
+    ),
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "county_name", class(industrial_gas$county_name), "County name",
+      "emission_source", class(industrial_gas$emission_source), "Industrial source of emissions",
+      "mt_gas ", class(industrial_gas$mt_gas), "Numerical value of emissions in metric tons",
+      "units_emissions", class(industrial_gas$units_emissions), "Units and gas type of emissions",
+      "metric_tons_co2e", class(industrial_gas$metric_tons_co2e), "Metric tons of gas in CO2 equivalency"
+    )
   )
 
 saveRDS(industrial_gas, "./_industrial/data/industrial_emissions_by_gas.rds")

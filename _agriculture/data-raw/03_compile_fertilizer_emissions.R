@@ -173,18 +173,20 @@ fertilizer_emissions <- bind_rows(
   )
 
 fertilizer_emissions_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "geoid", class(fertilizer_emissions$geoid), "County GEOID",
-    "inventory_year", class(fertilizer_emissions$inventory_year), "Year of survey",
-    "sector", class(fertilizer_emissions$sector), "Emissions sector. One of Transportation, Energy, Waste, Nature, Agriculture",
-    "category", class(fertilizer_emissions$category), "Category of emissions within given sector",
-    "source", class(fertilizer_emissions$source), "Source of emissions. Most detailed sub-category in this table",
-    "data_source", class(fertilizer_emissions$data_source), "Activity data source",
-    "factor_source", class(fertilizer_emissions$factor_source), "Emissions factor data source",
-    "value_emissions", class(fertilizer_emissions$value_emissions), "Numerical value of emissions",
-    "units_emissions", class(fertilizer_emissions$units_emissions), "Units and gas type of emissions",
-    "mt_co2e", class(fertilizer_emissions$mt_co2e), "Metric tons of gas in CO2 equivalency"
+  bind_rows(
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "inventory_year", class(fertilizer_emissions$inventory_year), "Year of survey",
+      "sector", class(fertilizer_emissions$sector), "Emissions sector. One of Transportation, Energy, Waste, Nature, Agriculture",
+      "category", class(fertilizer_emissions$category), "Category of emissions within given sector",
+      "source", class(fertilizer_emissions$source), "Source of emissions. Most detailed sub-category in this table",
+      "data_source", class(fertilizer_emissions$data_source), "Activity data source",
+      "factor_source", class(fertilizer_emissions$factor_source), "Emissions factor data source",
+      "value_emissions", class(fertilizer_emissions$value_emissions), "Numerical value of emissions",
+      "units_emissions", class(fertilizer_emissions$units_emissions), "Units and gas type of emissions",
+      "mt_co2e", class(fertilizer_emissions$mt_co2e), "Metric tons of gas in CO2 equivalency"
+    )
   )
 
 saveRDS(fertilizer_emissions, "./_agriculture/data/fertilizer_emissions.rds")
