@@ -3,6 +3,7 @@ source("R/_load_pkgs.R")
 source("R/global_warming_potential.R")
 
 cprg_county <- readRDS("_meta/data/cprg_county.RDS")
+cprg_county_meta <- readRDS("_meta/data/cprg_county_meta.RDS")
 ef_hub <- readRDS("_meta/data/epa_ghg_factor_hub.RDS")
 
 transportation_gas <- readRDS("_transportation/data/epa_onroad_emissions_compile.rds") %>%
@@ -173,18 +174,18 @@ ng_emissions <- ef_hub$stationary_combustion %>%
   select(fuel_category, per_unit, mt_gas, units_emissions)
 
 
-building_gas <- readRDS("_energy/data/county_natgas_activity.RDS") %>%
-  filter(year == 2022) %>%
+building_gas <- readRDS("_energy/data/county_natgas_activity_by_sector.RDS") %>%
+  filter(emissions_year == 2022) %>%
   cross_join(ng_emissions) %>%
   mutate(
-    value_emissions = activity * 1000 * mt_gas,
+    value_emissions = value_activity * 1000 * mt_gas,
     metric_tons_co2e = case_when(
       grepl("CH4", units_emissions) ~ value_emissions * gwp$ch4,
       grepl("N2O", units_emissions) ~ value_emissions * gwp$n2o,
       grepl("CO2", units_emissions) ~ value_emissions * gwp$co2
     )
   ) %>% # converts mcf to scf which is per unit
-  select(emissions_year = year, county_name, sector, value_emissions, units_emissions, metric_tons_co2e)
+  select(emissions_year, county_name, sector, value_emissions, units_emissions, metric_tons_co2e)
 
 elec_emissions <- ef_hub$egridTimeSeries %>%
   filter(Year == 2022) %>%
@@ -196,18 +197,18 @@ elec_emissions <- ef_hub$egridTimeSeries %>%
   ) %>%
   select(per_unit, mt_gas, units_emissions)
 
-electricity_gas <- readRDS("_energy/data/county_elec_activity.RDS") %>%
-  filter(year == 2022) %>%
+electricity_gas <- readRDS("_energy/data/county_elec_activity_by_sector.RDS") %>%
+  filter(emissions_year == 2022) %>%
   cross_join(elec_emissions) %>%
   mutate(
-    value_emissions = activity * mt_gas,
+    value_emissions = value_activity * mt_gas,
     metric_tons_co2e = case_when(
       grepl("CH4", units_emissions) ~ value_emissions * gwp$ch4,
       grepl("N2O", units_emissions) ~ value_emissions * gwp$n2o,
       grepl("CO2", units_emissions) ~ value_emissions * gwp$co2
     )
   ) %>%
-  select(emissions_year = year, county_name, sector, value_emissions, units_emissions, metric_tons_co2e)
+  select(emissions_year, county_name, sector, value_emissions, units_emissions, metric_tons_co2e)
 
 industrial_gas <- readRDS("_industrial/data/industrial_emissions_by_gas.RDS") %>%
   filter(inventory_year == 2022) %>%
@@ -258,15 +259,20 @@ county_emissions %>%
 # slight difference due to documented issues in industrial sector
 
 county_emissions_by_gas_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "emissions_year ", class(gas_by_county$emissions_year), "Year of survey",
-    "geoid", class(gas_by_county$geoid), "County GEOID",
-    "county_name", class(gas_by_county$county_name), "County name",
-    "sector", class(gas_by_county$sector), "Economic sector",
-    "value_emissions", class(gas_by_county$value_emissions), "Numerical value of emissions in metric tons",
-    "units_emissions", class(gas_by_county$units_emissions), "Units and gas type of emissions",
-    "metric_tons_co2e", class(gas_by_county$metric_tons_co2e), "Metric tons of gas in CO2 equivalency"
+  bind_rows(
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "emissions_year ", class(gas_by_county$emissions_year), "Year of survey"
+    ),
+    cprg_county_meta %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "county_name", class(gas_by_county$county_name), "County name",
+      "sector", class(gas_by_county$sector), "Economic sector",
+      "value_emissions", class(gas_by_county$value_emissions), "Numerical value of emissions in metric tons",
+      "units_emissions", class(gas_by_county$units_emissions), "Units and gas type of emissions",
+      "metric_tons_co2e", class(gas_by_county$metric_tons_co2e), "Metric tons of gas in CO2 equivalency"
+    )
   )
 
 saveRDS(gas_by_county, "./_meta/data/county_emissions_by_gas.rds")
