@@ -96,6 +96,7 @@ ctu_estimates_2000 <- ctu_estimates_2000 %>%
 ## 2021 onward ----
 # from Met Council annual estimates; names already lack the city/township
 # suffix, so class and name are cleaned here
+# downloaded here: https://stats.metc.state.mn.us/data_download/DD_start.aspx
 
 ctu_estimates_2021 <- read_csv(
   "_meta/data-raw/population/met_council_population.csv",
