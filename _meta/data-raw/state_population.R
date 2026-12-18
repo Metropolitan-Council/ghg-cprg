@@ -1,6 +1,7 @@
 source("R/_load_pkgs.R")
 cprg_county_meta <- readRDS("_meta/data/cprg_county_meta.RDS")
 
+# run county population first
 census_county_population <- readRDS("_meta/data/census_county_population.RDS")
 
 
