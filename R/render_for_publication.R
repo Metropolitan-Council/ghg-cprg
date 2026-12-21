@@ -5,6 +5,7 @@ source("_meta/data-raw/compile_ctu_emissions.R")
 
 styler::style_dir(include_roxygen_examples = FALSE)
 
+testthat::set_max_fails(Inf)
 testthat::test_dir("tests")
 
 rstudioapi::terminalExecute("quarto render --cache-refresh --to html")

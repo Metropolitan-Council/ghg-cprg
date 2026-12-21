@@ -38,7 +38,7 @@ transportation_emissions <- readRDS("_transportation/data/ctu_transportation_emi
 
 # waste -----
 ## wastewater ----
-ww_emissions <- readRDS("_waste/data/final_wastewater_ctu_allyrs.RDS") %>%
+ww_emissions <- readRDS("_waste/data/ctu_wastewater_emissions.rds") %>%
   ungroup() %>%
   mutate(
     factor_source = data_source,
@@ -46,18 +46,16 @@ ww_emissions <- readRDS("_waste/data/final_wastewater_ctu_allyrs.RDS") %>%
     sector_alt = sector,
     geog_level = "ctu"
   ) %>%
-  rename(emissions_year = inventory_year) %>%
   select(names(transportation_emissions))
 
 
 ## solid waste -----
-solid_waste <- readRDS("_waste/data/final_solid_waste_ctu_allyrs.RDS") %>%
+solid_waste <- readRDS("_waste/data/ctu_solid_waste_emissions.rds") %>%
   left_join(ctu_population %>% distinct(ctu_name, ctu_class, ctuid), by = join_by(ctuid)) %>%
   left_join(cprg_county %>% select(county_name, geoid), by = join_by(geoid)) %>%
   ungroup() %>%
   mutate(
     geog_level = "ctu",
-    emissions_year = as.numeric(inventory_year),
     emissions_metric_tons_co2e = value_emissions,
     sector_alt = sector
   ) %>%
@@ -183,7 +181,7 @@ emissions_all <- bind_rows(
   natural_systems_sequestration,
   freshwater_emissions
 ) %>%
-  filter(emissions_year >= 2005) %>%
+  filter(emissions_year >= 2005 & emissions_year <= 2024) %>%
   # mutate(
   #   category = factor(
   #     category,

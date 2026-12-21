@@ -1,7 +1,7 @@
 # calculate emissions from WTE and onsite burning using IPCC equations and MPCA data
 source("R/_load_pkgs.R")
 if (!exists("mpca_score")) {
-  mpca_score <- readRDS("_waste/data-raw/solid_waste/mpca_score_allyrs.RDS")
+  mpca_score <- readRDS("_waste/data-raw/solid_waste/mpca_score_activity.rds")
 }
 
 # assign factors
@@ -40,17 +40,19 @@ incineration_emissions <- mpca_score %>%
 
 # write meta
 incineration_emissions_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "geoid", class(incineration_emissions$geoid), "5-digit FIPS code",
-    "source", class(incineration_emissions$source), "Subcategory-specific source (e.g., Landfill)",
-    "inventory_year", class(incineration_emissions$inventory_year), "Emissions estimation year",
-    "value_activity", class(incineration_emissions$value_activity), "Activity data value (from SCORE)",
-    "units_activity", class(incineration_emissions$units_activity), "Activity data units",
-    "value_emissions", class(incineration_emissions$value_emissions), "Emissions value",
-    "units_emissions", class(incineration_emissions$units_emissions), "Emissions units",
+  bind_rows(
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "source", class(incineration_emissions$source), "Subcategory-specific source (e.g., Landfill)",
+      "emissions_year", class(incineration_emissions$emissions_year), "Emissions estimation year",
+      "value_activity", class(incineration_emissions$value_activity), "Activity data value (from SCORE)",
+      "units_activity", class(incineration_emissions$units_activity), "Activity data units",
+      "value_emissions", class(incineration_emissions$value_emissions), "Emissions value",
+      "units_emissions", class(incineration_emissions$units_emissions), "Emissions units",
+    )
   )
 
 # save RDS
-saveRDS(incineration_emissions, "_waste/data/incineration_MN_allyrs.RDS")
-saveRDS(incineration_emissions_meta, "_waste/data/incineration_MN_allyrs_meta.RDS")
+saveRDS(incineration_emissions, "_waste/data/incineration_mn.rds")
+saveRDS(incineration_emissions_meta, "_waste/data/incineration_mn_meta.rds")
