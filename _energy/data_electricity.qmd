@@ -33,11 +33,13 @@ County-level electricity deliveries are derived from state regulatory filings in
 
 ### Minnesota
 
-Under Minnesota Administrative Rules Chapter 7610 [@mndocCHAPTER7610ENERGY2005], all electric utilities authorized to do business in Minnesota must file annual reports of county-level energy deliveries in megawatt-hours (MWh). These filings provide the primary source of measured utility-by-county-by-year electricity data.
+Under Minnesota Administrative Rules Chapter 7610 [@mndocCHAPTER7610ENERGY2005], all electric utilities authorized to do business in Minnesota must file annual reports of county-level energy deliveries in megawatt-hours (MWh). These filings provide the primary source of measured utility-by-county-by-year electricity data. Utility names are harmonized through a lookup table to resolve inconsistencies across filing years (e.g., "Northern States Power Company" and "Xcel Energy" map to the same entity).
 
-The ingestion pipeline parses county-level delivery data from the "ITS DELIVERIES TO ULTIMATE CONSUMERS BY COUNTY" section of each utility's annual report workbook using anchor-based detection (locating the COUNTY/MWH header row programmatically rather than relying on fixed cell positions). Utility names are harmonized through a lookup table to resolve inconsistencies across filing years (e.g., "Northern States Power Company" and "Xcel Energy" map to the same entity).
+**Great River Energy and member cooperatives.** Great River Energy (GRE) is a wholesale power cooperative supplying electricity to its member cooperatives. GRE's 7610 filing reports member co-op deliveries by county, and EIA 861 reports each member separately; the EIA 861 members are combined into a single GRE family so both sources cover the same cooperatives.
 
-**Great River Energy and member cooperatives.** Great River Energy (GRE) is a wholesale power cooperative that supplies electricity to 28 member cooperatives. Because GRE's 7610 filing reports all member co-op retail deliveries combined, the individual member cooperatives' filings are excluded to avoid double counting. In Anoka County, where both GRE and Connexus Energy (a GRE member) file independently, GRE's filing is dropped for that county. GRE did not file 7610 reports for 2013–2015, and their 2022–2023 filings were flagged as suspect (implausibly low, likely due to member cooperatives beginning to file independently); these years are filled from EIA 861 data as described below.
+Through 2022, GRE's filing also included Connexus Energy, which files its own 7610 report. To avoid double counting, GRE's filing is dropped in Anoka, Ramsey, and Washington counties, where its load is almost entirely Connexus, and Connexus's own same-year deliveries are subtracted from GRE in Hennepin, Sherburne, and Chisago counties.
+
+From 2023, Minnesota Valley Electric Cooperative (MVEC) and Wright-Hennepin Cooperative appear to no longer be included in GRE's filing. MVEC files its own 7610 report (2023 and 2025); Wright-Hennepin does not have filings on record. For years with an MVEC filing, the GRE family is rebuilt as GRE's filing plus MVEC's filing plus a Wright-Hennepin estimate. The Wright-Hennepin estimate is its EIA 861 total multiplied by a fixed Hennepin County share (about 0.47), derived from the available pre-2023 GRE filings. GRE's 2022 filing (mid-transition) and post-2022 years without an MVEC filing (2024) are treated as suspect and filled from EIA 861 as described below. 7610 reports for GRE were not found in years 2013--2015 or 2019--2020.
 
 **Gap-filling and backcast.** For utility-county-years where 7610 filings are missing (including GRE's gap years and all years prior to the earliest available filing), deliveries are estimated using EIA Form 861 data. The EIA 861 annual report provides statewide electricity sales by utility; county-level estimates are derived by applying each utility's county delivery proportions from the nearest available 7610 filing to the EIA 861 statewide total. Gap-fill and backcast use the same method — a unified fill loop covers all missing years from 2005 through the latest available filing year for each utility.
 
@@ -242,6 +244,8 @@ $$
 
 The eGRID emissions factor is subregion-specific, reflecting the generation mix in the Midwest Reliability Organization West region. It includes CO~2~, CH~4~, and N~2~O components, converted to CO~2~e using IPCC AR5 100-year global warming potentials. Importantly, the eGRID factor changes annually as the grid mix evolves — coal retirements and wind additions reduce the factor over time, which drives much of the observed decline in electricity emissions since 2005.
 
+EPA had not released eGRID2024 as of this inventory update. The 2024 MROW factor is taken from an independent run of EPA's open-source eGRID production code, which reproduces EPA's published eGRID2023 values for 2023. It will be replaced with the official eGRID2024 values when released.
+
 This inventory uses a location-based accounting approach per the GPC protocol: emissions are attributed based on the average grid mix of the subregion where electricity is consumed, without adjusting for renewable energy certificates (RECs) or other market-based instruments.
 
 
@@ -277,6 +281,11 @@ The models are limited to 2010 onward by UrbanSim data availability.
 ## Pre-2010 backcast
 
 For years prior to 2010, CTU electricity consumption is estimated by applying each CTU's earliest three years of sector proportions to the county-level MWh totals. This approach parallels the natural gas backcast and preserves the relative distribution of electricity across CTUs within each county while anchoring to the county-level totals from the 7610/EIA pipeline.
+
+
+## 2024 forecast
+
+CTU-level utility data is not yet available for 2024. Until it is, 2024 CTU electricity is estimated by applying each CTU's average 2021--2023 share of the county total (by sector) to the 2024 county total. Shares are taken of the county total rather than of the sum of CTUs, so each CTU keeps its own level and follows the county trend. These estimates are temporary and will be replaced with utility-provided CTU data.
 
 
 # Validation
@@ -561,7 +570,9 @@ fig_electricity_emissions_population
 
 **Wisconsin county allocation.** Wisconsin county-level estimates rely on customer count or population proportions to allocate utility-wide deliveries to individual counties. This implicitly assumes uniform per-account or per-capita demand within each utility's service area, which may not hold where residential and commercial/industrial mixes differ across counties.
 
-**GRE member cooperative reporting.** The inventory uses GRE's consolidated filing as a substitute for individual member cooperative filings. This may represent a marginal undercount for cooperatives that source small amounts of electricity from non-GRE suppliers. For 2022–2023, GRE's own 7610 filings appeared suspect (likely due to member cooperatives beginning to file independently) and were replaced with EIA 861 estimates.
+**GRE member cooperative reporting.** The inventory uses GRE's consolidated filing in place of individual member cooperative filings. GRE's filing changes over time as members leave it (Connexus through 2022; MVEC and Wright-Hennepin from 2023). The rebuilt GRE family for 2023 onward uses MVEC's own county allocation, which differs from GRE's earlier allocation (Scott County about 9% lower and Carver County about 16% higher at 2023), and an estimated Wright-Hennepin Hennepin County share. Years without an MVEC filing rely on EIA 861 totals and the nearest available county proportions.
+
+**2024 forecast.** 2024 CTU estimates hold each CTU's 2021--2023 share of the county total and do not capture CTU-level growth or new large loads.
 
 
 ```{r echo=FALSE}

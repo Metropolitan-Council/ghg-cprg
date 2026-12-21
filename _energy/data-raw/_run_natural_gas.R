@@ -3,7 +3,8 @@ rm(list = ls())
 # Natural Gas & Propane Pipeline — Compilation Script
 # =============================================================================
 # Builds county- and CTU-level natural gas and propane/fuel oil consumption
-# and emissions estimates for the nine-county Twin Cities metro, 2005–2023.
+# and emissions estimates for the nine-county Twin Cities metro, 2005–2024
+# (2024 CTU values are a county-proportion forecast; see 05_calculate_ctu_fuel_emissions.R).
 
 # 01 — DATA INGESTION ---------------------------------------------------------
 # These scripts compile utility and ACS data. Running them requires downloading
@@ -16,6 +17,11 @@ rm(list = ls())
 # denominators. REQUIRES DATA ON MIRRORED TEAMS FOLDER.
 source("_energy/data-raw/01_compile_minnesota_7610_reporting_natgas.R")
 
+# run ctu ingestion scripts only when new data is received. Xcel in particular is 
+# a heavy run time
+run_ctu_sources <- FALSE
+
+if (run_ctu_sources) {
 # 01_compile_xcel_ctu.R
 # Reads CTU-level electricity and natural gas data from Xcel Community Reports.
 # Produces residential_mcf and business_mcf at CTU-year level (2015–2023).
@@ -39,6 +45,7 @@ source("_energy/data-raw/01_compile_sql_utility_records.R")
 # REQUIRES DATA ON MIRRORED TEAMS FOLDER.
 source("_energy/data-raw/01_compile_rii_ctu_elec_natgas.R")
 
+}
 
 # 01_compile_propane_kerosene_hh.R
 # Queries ACS B25040 (house heating fuel) at CTU and county scales.
@@ -67,6 +74,25 @@ source("_energy/data-raw/02_compile_ctu_natgas.R")
 # Output: county_natgas_activity.RDS
 source("_energy/data-raw/02_compile_minnesota_utility_handbook_natgas.R")
 
+# 01_compile_eia_860.R / 01_compile_eia_923.R
+# Download EIA-860 (plant locations) and EIA-923 (plant fuel use and
+# generation) for MN/WI. Zips already on disk are skipped.
+# Outputs: eia_860/eia860_plants.rds (+ generators), eia_923/eia923_generation_fuel.rds
+source("_energy/data-raw/01_compile_eia_860.R")
+source("_energy/data-raw/01_compile_eia_923.R")
+
+# 02_compile_eia923_powerplant_natgas.R
+# Natural gas burned at MN power plants from EIA-923 (total and electric).
+# Output: powerplant_natgas_plants.rds
+source("_energy/data-raw/02_compile_eia923_powerplant_natgas.R")
+
+# 03_compile_county_buildings_natgas.R
+# County 7610 totals minus power plants (in years their gas is inside 7610)
+# and industrial combustion (GHGRP subpart C + MPCA; held at 2021-2023 share
+# after GHGRP's last year) = county gas to buildings.
+# Output: county_buildings_natgas.rds
+source("_energy/data-raw/03_compile_county_buildings_natgas.R")
+
 # 02_calculate_fueloil_energy.R
 # Downloads EIA SEDS residential consumption (HLRCB, DFRCB, KSRCB) for MN/WI.
 # Disaggregates state totals to CTU and county using ACS household shares.
@@ -77,14 +103,15 @@ source("_energy/data-raw/02_calculate_fueloil_energy.R")
 
 # 03 — MODELING ----------------------------------------------------------------
 
-# 03_model_ctu_natgas_residential.R
-# Random forest model predicting CTU residential natural gas MCF where no utility data exists.
+# 03_predict_ctu_residential_mmbtu.R
+# Random forest model predicting CTU residential heating MMBtu (all fuels)
+# where no utility data exists; natural gas is total minus ACS propane/fuel oil.
 # Requires _meta objects: UrbanSim housing units, NOAA HDD, thrive designation, parcel data.
 # Anchors RF to last known utility data year.
 # Limited to 2010 and onward by UrbanSim data
 # Splits cities across counties as needed
-# Outputs: predicted_coctu_residential_mcf.rds
-source("_energy/data-raw/03_predict_ctu_residential_natgas.R")
+# Outputs: predicted_coctu_residential_mmbtu.rds
+source("_energy/data-raw/03_predict_ctu_residential_mmbtu.R")
 
 # 03_predict_ctu_business_natgas.R
 # Random forest model predicting CTU non-residential natural gas MCF where no utility data exists.
@@ -111,6 +138,8 @@ source("_energy/data-raw/04_combine_ctu_natgas_predictions.R")
 # 05_calculate_ctu_fuel_emissions.R
 # Backcasts pre-2010 nat gas estimates using pre-2010 county data.
 # holds 2010 CTU fueloil activity constant back to 2005
+# forecasts 2024 CTU natural gas from 2021-2023 shares of county buildings gas
+# and holds 2023 fuel oil flat (temporary until utility CTU data is available)
 # calculates emissions for both based on EPA factor hub
 # output: _ctu_natgas_emissions.RDS; _ctu_liquid_emissions.RDS
 source("_energy/data-raw/05_calculate_ctu_fuel_emissions.R")
@@ -120,8 +149,9 @@ source("_energy/data-raw/05_calculate_ctu_fuel_emissions.R")
 #   Residential  — summed CTU-level residential from RF model
 #   Business     — summed CTU-level non-residential from RF model
 #   Industrial   — non-powerplant/refinery combustion from GHGRP Subpart C + MPCA
-#   Powerplant   — GHGRP Subpart D, subtracted from 7610 (except Cottage Grove
-#                  Cogen pre-2018, which wasn't in MER's 7610 filings)
+#                  (from 03_compile_county_buildings_natgas.R)
+#   Powerplant   — EIA-923 gas for electricity (from 03_; Cottage Grove
+#                  pre-2018 excluded since it wasn't in MER's 7610 filings)
 #   Refinery     — Washington County only; residual attributed to Marathon SPP
 #
 # Residual adjustment:

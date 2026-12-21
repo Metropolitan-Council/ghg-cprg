@@ -41,6 +41,7 @@ mpca_emissions_by_gas <- readRDS(file.path(here::here(), "_industrial/data/mpca_
 # calculate some useful summary numbers
 county_emissions <- readRDS(file.path(here::here(), "_meta/data/cprg_county_emissions.RDS"))
 cprg_county <- readRDS(file.path(here::here(), "_meta/data/cprg_county.RDS"))
+cprg_ctu <- readRDS(file.path(here::here(), "_meta/data/cprg_ctu.RDS"))
 
 emissions_2022 <- county_emissions %>%
   filter(emissions_year == 2022) %>%
@@ -288,16 +289,14 @@ As industrial emissions are provided as point sources, scaling to cities is alre
 #| out-height: "500px"
 
 
+# load the county boundaries layer
+
 ind_emissions_ctu_2022 <- baseline_emissions %>%
   filter(inventory_year == 2022) %>%
   group_by(city_name) %>%
   summarize(mt_co2e = sum(value_emissions))
 
-seven_county <- c("Anoka", "Carver", "Dakota", "Hennepin", "Ramsey", "Scott", "Washington")
-
-cprg_ctu <- readRDS(file.path(here::here(), "_meta/data/cprg_ctu.RDS")) %>%
-  filter(county_name %in% seven_county) %>%
-  mutate(geometry = st_make_valid(geometry))
+### map CTU scale agricultural emissions
 
 ctu_ind_map <- left_join(
   cprg_ctu %>%

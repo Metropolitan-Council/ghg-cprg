@@ -99,11 +99,43 @@ coctu_2005_2009_filled <- ctu_sector_props %>%
 
 coctu_2005_2009 <- bind_rows(existing_2005_2009, coctu_2005_2009_filled)
 
+# ── Forecast past the last CTU data year using latest 3 years ────────────────
+# NOTE: temporary until utility-provided CTU data is available for these years.
+# Each CTU's mean share of the county total over the latest 3 years, applied to
+# county data in the forecast years. Shares are of the county total, not of
+# CTU sums, so CTUs keep their own level and follow the county trend.
+
+forecast_share_years <- 2021:2023
+forecast_years <- 2024L
+
+ctu_latest_props <- coctu_elec %>%
+  filter(emissions_year %in% forecast_share_years) %>%
+  group_by(coctu_id_gnis, ctu_name, county_name, emissions_year, sector) %>%
+  summarize(sector_mwh = sum(mwh, na.rm = TRUE), .groups = "drop") %>%
+  left_join(county_mwh, by = c("county_name", "emissions_year")) %>%
+  mutate(sector_prop = sector_mwh / mwh_county) %>%
+  group_by(coctu_id_gnis, ctu_name, county_name, sector) %>%
+  summarize(mean_sector_prop = mean(sector_prop, na.rm = TRUE), .groups = "drop")
+
+coctu_forecast <- ctu_latest_props %>%
+  crossing(emissions_year = forecast_years) %>%
+  left_join(county_mwh, by = c("county_name", "emissions_year")) %>%
+  mutate(
+    mwh = mwh_county * mean_sector_prop,
+    data_source = "County proportion (2021-2023 anchored forecast)"
+  ) %>%
+  filter(!is.na(mwh), mwh > 0) %>%
+  select(
+    coctu_id_gnis, ctu_name, county_name,
+    emissions_year, sector, mwh, data_source
+  )
+
 # ── Combine full series ───────────────────────────────────────────────────────
 
 ctu_elec_full <- bind_rows(
   coctu_2005_2009,
-  coctu_2010_2023
+  coctu_2010_2023,
+  coctu_forecast
 ) %>%
   group_by(
     coctu_id_gnis, ctu_name, ctu_class, county_name,
@@ -157,6 +189,11 @@ ctu_elec_emissions <- ctu_elec_full %>%
       ctu_class
     ), .by = coctu_id_gnis
   )
+
+stopifnot(
+  "Forecast years missing an eGRID emission factor" =
+    all(forecast_years %in% ctu_elec_emissions$emissions_year)
+)
 
 # ── Save ──────────────────────────────────────────────────────────────────────
 

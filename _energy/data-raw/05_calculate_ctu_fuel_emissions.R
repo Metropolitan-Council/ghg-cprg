@@ -153,9 +153,47 @@ coctu_2005_2009_filled <- ctu_sector_props %>%
 coctu_2005_2009 <- bind_rows(existing_2005_2009, coctu_2005_2009_filled)
 
 
+# forecasting past the last CTU data year based on county data
+# NOTE: temporary until utility-provided CTU data is available for these years.
+# Each CTU's mean share of the county buildings total (7610 minus power
+# plants, refineries, industrial; 03_compile_county_buildings_natgas.R) over
+# the latest 3 years, applied to county buildings in the forecast years.
+# Shares are of the county total, not of CTU sums, so CTUs keep their own
+# level and follow the county trend.
+
+forecast_share_years <- 2021:2023
+forecast_years <- 2024L
+
+county_buildings_mcf <- readRDS(here("_energy", "data", "county_buildings_natgas.rds")) %>%
+  select(emissions_year, county_name, mcf_buildings)
+
+ctu_latest_props <- coctu_ng %>%
+  filter(emissions_year %in% forecast_share_years) %>%
+  group_by(coctu_id_gnis, ctu_name, county_name, emissions_year, sector) %>%
+  summarize(sector_mcf = sum(mcf, na.rm = TRUE), .groups = "drop") %>%
+  left_join(county_buildings_mcf, by = c("county_name", "emissions_year")) %>%
+  mutate(sector_prop = sector_mcf / mcf_buildings) %>%
+  group_by(coctu_id_gnis, ctu_name, county_name, sector) %>%
+  summarize(mean_sector_prop = mean(sector_prop, na.rm = TRUE), .groups = "drop")
+
+coctu_forecast <- ctu_latest_props %>%
+  crossing(emissions_year = forecast_years) %>%
+  left_join(county_buildings_mcf, by = c("county_name", "emissions_year")) %>%
+  mutate(
+    mcf = mcf_buildings * mean_sector_prop,
+    data_source = "County buildings proportion (2021-2023 anchored forecast)"
+  ) %>%
+  filter(!is.na(mcf), mcf > 0) %>%
+  select(
+    coctu_id_gnis, ctu_name, county_name,
+    emissions_year, sector, mcf, data_source
+  )
+
+
 ctu_ng_full <- bind_rows(
   coctu_2005_2009,
-  coctu_2010_2023
+  coctu_2010_2023,
+  coctu_forecast
 ) %>%
   group_by(
     coctu_id_gnis, ctu_name, ctu_class, county_name,
@@ -198,9 +236,18 @@ liquid_2005_2009 <- coctu_res_liquid %>%
   crossing(emissions_year = 2005:2009) %>%
   mutate(data_source = "Flat carry (2010 anchor)")
 
+## cast forwards for liquid fuels by holding constant (temporary, as above)
+
+liquid_forecast <- coctu_res_liquid %>%
+  filter(emissions_year == max(forecast_share_years)) %>%
+  select(-emissions_year) %>%
+  crossing(emissions_year = forecast_years) %>%
+  mutate(data_source = "Flat carry (2023 anchored forecast)")
+
 coctu_liquid_full <- bind_rows(
   coctu_res_liquid %>% filter(emissions_year %in% 2010:2023),
-  liquid_2005_2009
+  liquid_2005_2009,
+  liquid_forecast
 ) %>%
   arrange(ctu_name, ctu_class, county_name, emissions_year)
 
