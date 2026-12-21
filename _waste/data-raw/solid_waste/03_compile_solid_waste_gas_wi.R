@@ -3,7 +3,7 @@ source(file.path(here::here(), "R/global_warming_potential.R"))
 
 solid_waste_wi <- readRDS(file.path(
   here::here(),
-  "_waste/data/solid_waste_WI_allyrs.RDS"
+  "_waste/data/solid_waste_wi.rds"
 ))
 
 # incineration factors ----
@@ -45,21 +45,23 @@ solid_waste_gas_wi <- solid_waste_wi %>%
   )
 
 solid_waste_gas_wi_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "geoid", class(solid_waste_gas_wi$geoid), "5-digit FIPS code",
-    "inventory_year", class(solid_waste_gas_wi$inventory_year), "Emissions estimation year",
-    "sector", class(solid_waste_gas_wi$sector), "Emissions sector (e.g., Waste)",
-    "category", class(solid_waste_gas_wi$category), "Category of emissions within given sector",
-    "source", class(solid_waste_gas_wi$source), "Subcategory-specific source (e.g., Landfill)",
-    "data_source", class(solid_waste_gas_wi$data_source), "Activity data source",
-    "factor_source", class(solid_waste_gas_wi$factor_source), "Emissions factor data source",
-    "value_emissions", class(solid_waste_gas_wi$value_emissions), "Emissions value",
-    "units_emissions", class(solid_waste_gas_wi$units_emissions), "Emissions units"
+  bind_rows(
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "emissions_year", class(solid_waste_gas_wi$emissions_year), "Emissions estimation year",
+      "sector", class(solid_waste_gas_wi$sector), "Emissions sector (e.g., Waste)",
+      "category", class(solid_waste_gas_wi$category), "Category of emissions within given sector",
+      "source", class(solid_waste_gas_wi$source), "Subcategory-specific source (e.g., Landfill)",
+      "data_source", class(solid_waste_gas_wi$data_source), "Activity data source",
+      "factor_source", class(solid_waste_gas_wi$factor_source), "Emissions factor data source",
+      "value_emissions", class(solid_waste_gas_wi$value_emissions), "Emissions value",
+      "units_emissions", class(solid_waste_gas_wi$units_emissions), "Emissions units"
+    )
   )
 
-saveRDS(solid_waste_gas_wi, paste0("_waste/data/solid_waste_gas_WI_allyrs.RDS"))
-saveRDS(solid_waste_gas_wi_meta, paste0("_waste/data/solid_waste_gas_WI_allyrs_meta.RDS"))
+saveRDS(solid_waste_gas_wi, paste0("_waste/data/solid_waste_by_gas_wi.rds"))
+saveRDS(solid_waste_gas_wi_meta, paste0("_waste/data/solid_waste_by_gas_wi_meta.rds"))
 
 
 # previous attempt ----

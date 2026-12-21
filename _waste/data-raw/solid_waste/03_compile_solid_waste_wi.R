@@ -20,22 +20,22 @@ wi_inventory <- read.csv(file.path(here::here(), "_waste/data-raw/solid_waste/ta
   ) %>%
   pivot_longer(
     cols = !source,
-    names_to = "inventory_year",
+    names_to = "emissions_year",
     values_to = "value_emissions" # still in mmt co2e
   ) %>%
   mutate(
-    inventory_year = as.numeric(inventory_year),
+    emissions_year = as.numeric(emissions_year),
     value_emissions = as.numeric(value_emissions) * 10^6
   ) %>%
   # add 2022 with values == 2018
   rbind(
     tibble(
       source = c("Landfills", "Waste Combustion"),
-      inventory_year = c(2022, 2022),
+      emissions_year = c(2024, 2024),
       value_emissions = c(2.1, 0.1) * 10^6
     )
   ) %>%
-  complete(source, inventory_year = 2005:2022) %>%
+  complete(source, emissions_year = 2005:2024) %>%
   group_by(source) %>%
   mutate(
     value_emissions = zoo::na.approx(value_emissions, na.rm = FALSE)
@@ -44,7 +44,7 @@ wi_inventory <- read.csv(file.path(here::here(), "_waste/data-raw/solid_waste/ta
 wi_pop <- cprg_county_proportions %>%
   filter(
     state_name == "Wisconsin",
-    population_year %in% 2005:2022
+    population_year %in% 2005:2024
   )
 # names will need to be fixed later
 
@@ -52,7 +52,7 @@ solid_waste_wi <- wi_pop %>%
   mutate(population_year = as.numeric(population_year)) %>%
   left_join(
     wi_inventory,
-    by = join_by(population_year == inventory_year),
+    by = join_by(population_year == emissions_year),
     relationship = "many-to-many"
   ) %>%
   mutate(
@@ -70,7 +70,7 @@ solid_waste_wi <- wi_pop %>%
   ) %>%
   select(
     geoid,
-    inventory_year = population_year,
+    emissions_year = population_year,
     sector,
     category,
     source,
@@ -81,18 +81,20 @@ solid_waste_wi <- wi_pop %>%
   )
 
 solid_waste_wi_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "geoid", class(solid_waste_wi$geoid), "5-digit FIPS code",
-    "inventory_year", class(solid_waste_wi$inventory_year), "Emissions estimation year",
-    "sector", class(solid_waste_wi$sector), "Emissions sector (e.g., Waste)",
-    "category", class(solid_waste_wi$category), "Category of emissions within given sector",
-    "source", class(solid_waste_wi$source), "Subcategory-specific source (e.g., Landfill)",
-    "data_source", class(solid_waste_wi$data_source), "Activity data source",
-    "factor_source", class(solid_waste_wi$factor_source), "Emissions factor data source",
-    "value_emissions", class(solid_waste_wi$value_emissions), "Emissions value",
-    "units_emissions", class(solid_waste_wi$units_emissions), "Emissions units"
+  bind_rows(
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "emissions_year", class(solid_waste_wi$emissions_year), "Emissions estimation year",
+      "sector", class(solid_waste_wi$sector), "Emissions sector (e.g., Waste)",
+      "category", class(solid_waste_wi$category), "Category of emissions within given sector",
+      "source", class(solid_waste_wi$source), "Subcategory-specific source (e.g., Landfill)",
+      "data_source", class(solid_waste_wi$data_source), "Activity data source",
+      "factor_source", class(solid_waste_wi$factor_source), "Emissions factor data source",
+      "value_emissions", class(solid_waste_wi$value_emissions), "Emissions value",
+      "units_emissions", class(solid_waste_wi$units_emissions), "Emissions units"
+    )
   )
 
-saveRDS(solid_waste_wi, paste0("_waste/data/solid_waste_WI_allyrs.RDS"))
-saveRDS(solid_waste_wi_meta, paste0("_waste/data/solid_waste_WI_allyrs_meta.RDS"))
+saveRDS(solid_waste_wi, paste0("_waste/data/solid_waste_wi.rds"))
+saveRDS(solid_waste_wi_meta, paste0("_waste/data/solid_waste_wi_meta.rds"))

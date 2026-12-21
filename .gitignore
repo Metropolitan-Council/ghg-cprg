@@ -1467,3 +1467,26 @@ _transportation/data-raw/epa/lggit/
 _transportation/data-raw/epa/nei/2023NEI/2023NEI_onroad_activity_final_20251010/
 
 _transportation/data-raw/epa/nei/2023NEI/
+
+.Renviron
+
+_energy/data-raw/Electric_Utility_Service_Areas%2C_Minnesota%2C_January_2026.zip
+
+_energy/data-raw/nrel_slope/energy_consumption_expenditure_business_as_usual (1).zip
+
+_energy/data-raw/nrel_slope/NLR_CITATION.txt
+
+_energy/data-raw/nrel_slope/NLR_DISCLAIMER.txt
+
+_energy/data-raw/ctu_utility_reports/
+
+_energy/data-raw/eia_860/
+
+_energy/data-raw/eia_923/
+
+_waste/data-raw/solid_waste/SCORE_Summary_2021update_SCORE_Summary.csv
+
+_waste/data-raw/solid_waste/solid-waste-module-flaring.csv
+
+_waste/data-raw/solid_waste/solid-waste-module-lfgte.csv
+_waste/data-raw/solid_waste/w-sw1-39.xlsx

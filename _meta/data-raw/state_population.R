@@ -1,8 +1,8 @@
 source("R/_load_pkgs.R")
 cprg_county_meta <- readRDS("_meta/data/cprg_county_meta.RDS")
 
+# run county population first
 census_county_population <- readRDS("_meta/data/census_county_population.RDS")
-demographer_state_population <- readRDS("_meta/data/state_population_demographer.RDS")
 
 
 state_population <- census_county_population %>%
@@ -12,19 +12,11 @@ state_population <- census_county_population %>%
     .groups = "keep"
   ) %>%
   clean_names() %>%
-  mutate(population_year = as.numeric(population_year)) %>%
-  # use state demography office for 2021 on state ests
-  filter(population_year < 2021) %>%
-  bind_rows(
-    .,
-    demographer_state_population %>%
-      filter(inventory_year >= 2021) %>%
-      select(-households) %>%
-      rename(
-        state_population = population,
-        population_year = inventory_year
-      )
-  )
+  ungroup() %>%
+  mutate(population_year = as.numeric(population_year))
+# state totals are summed from the same Census county series used everywhere
+# else, so county/state proportions share one source in every year.
+# State demographer totals remain in state_population_demographer.RDS
 
 # create metadata
 state_population_meta <-

@@ -44,5 +44,5 @@ waste_breakdown_bind <- bind_rows(wb_list) %>%
 #   "Category", class(waste_breakdown_bind$Category), "Category of waste materials type"
 # )
 
-saveRDS(waste_breakdown_bind, paste0("_waste/data-raw/solid_waste/mpca_waste_composition.RDS"))
+saveRDS(waste_breakdown_bind, paste0("_waste/data-raw/solid_waste/mpca_waste_composition.rds"))
 # saveRDS(waste_comp_meta, paste0("_waste/data/mn_waste_composition_meta.RDS"))

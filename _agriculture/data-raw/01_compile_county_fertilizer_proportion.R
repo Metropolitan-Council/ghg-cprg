@@ -83,13 +83,18 @@ fert_prop_interpolated <- left_join( # this creates an empty grid of all year co
 
 # create metadata
 fertilizer_proportion_meta <-
-  tibble::tribble(
-    ~"Column", ~"Class", ~"Description",
-    "inventory_year", class(fert_prop_interpolated$inventory_year), "Year of survey",
-    "geoid", class(fert_prop_interpolated$geoid), "County GEOID",
-    "county_name", class(fert_prop_interpolated$county_name), "County name",
-    "fertilizer_proportion", class(fert_prop_interpolated$fertilizer_proportion), "County proportion of state fertilizer sales",
-    "data_type", class(fert_prop_interpolated$data_type), "Data source: interpolated is linear interpolation between census years"
+  bind_rows(
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "inventory_year", class(fert_prop_interpolated$inventory_year), "Year of survey"
+    ),
+    readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+    tibble::tribble(
+      ~"Column", ~"Class", ~"Description",
+      "county_name", class(fert_prop_interpolated$county_name), "County name",
+      "fertilizer_proportion", class(fert_prop_interpolated$fertilizer_proportion), "County proportion of state fertilizer sales",
+      "data_type", class(fert_prop_interpolated$data_type), "Data source: interpolated is linear interpolation between census years"
+    )
   )
 
 saveRDS(fert_prop_interpolated, "./_agriculture/data/county_fertilizer_proportion.rds")
