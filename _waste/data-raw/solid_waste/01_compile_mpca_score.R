@@ -9,7 +9,7 @@ cprg_county <- readRDS("_meta/data/cprg_county.RDS")
 score_summary <- download_read_table(
   url = "https://www.pca.state.mn.us/sites/default/files/w-sw1-39.xlsx",
   exdir = "_waste/data-raw/solid_waste/",
-  force_download = FALSE,
+  force_download = TRUE,
   sheet = "SCORE Summary", 
   skip = 0
 )
