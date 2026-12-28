@@ -78,7 +78,7 @@ fert_prop_interpolated <- left_join( # this creates an empty grid of all year co
     str_to_sentence(county_name)
   )) %>%
   left_join(., cprg_county %>% select(county_name, geoid)) %>%
-  select(inventory_year = year, geoid, county_name, fertilizer_proportion = fert_prop, data_type)
+  select(emissions_year = year, geoid, county_name, fertilizer_proportion = fert_prop, data_type)
 
 
 # create metadata
@@ -86,7 +86,7 @@ fertilizer_proportion_meta <-
   bind_rows(
     tibble::tribble(
       ~"Column", ~"Class", ~"Description",
-      "inventory_year", class(fert_prop_interpolated$inventory_year), "Year of survey"
+      "emissions_year", class(fert_prop_interpolated$emissions_year), "Year of survey"
     ),
     readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
     tibble::tribble(
@@ -107,14 +107,14 @@ ctu_fertilizer <- left_join(ctu_ag_proportion,
   fert_prop_interpolated,
   by = c(
     "county_name",
-    "inventory_year"
+    "emissions_year"
   )
 ) %>%
   mutate(ctu_fertilizer_proportion = proportion_ag_land * fertilizer_proportion) %>%
   filter(!is.na(ctu_fertilizer_proportion)) %>%
   select(
     ctu_id, ctu_name, ctu_class, county_name, state_name,
-    inventory_year, ctu_fertilizer_proportion, data_type
+    emissions_year, ctu_fertilizer_proportion, data_type
   )
 
 saveRDS(ctu_fertilizer, "./_agriculture/data/ctu_fertilizer_proportion.rds")

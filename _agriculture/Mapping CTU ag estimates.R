@@ -14,9 +14,9 @@ agricultural_emissions_2019 <- left_join(ctu_ag_proportion,
   by = "county_name"
 ) %>%
   left_join(., agricultural_emissions %>%
-    group_by(inventory_year, geoid) %>%
+    group_by(emissions_year, geoid) %>%
     summarize(mt_co2e = sum(mt_co2e)),
-  by = c("year" = "inventory_year", "geoid")
+  by = c("year" = "emissions_year", "geoid")
   ) %>%
   filter(year == 2019) %>%
   mutate(ctu_emissions = proportion_ag_land * mt_co2e)

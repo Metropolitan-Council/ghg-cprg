@@ -72,7 +72,7 @@ soil_residue_emissions <- crops %>%
     )
   ) %>%
   filter(!is.na(MT_N_fixation)) %>%
-  group_by(geoid, inventory_year) %>%
+  group_by(geoid, emissions_year) %>%
   summarize(mt_n_soils = sum(MT_N_to_soil + MT_N_fixation)) %>%
   mutate(
     # clarify how this is being converted
@@ -90,7 +90,7 @@ soil_residue_emissions <- crops %>%
     factor_source = "EPA SIT"
   ) %>%
   select(
-    geoid, inventory_year, sector, category, source,
+    geoid, emissions_year, sector, category, source,
     data_source, factor_source, value_emissions, units_emissions, mt_co2e
   )
 
@@ -98,7 +98,7 @@ soil_residue_emissions_meta <-
   bind_rows(
     tibble::tribble(
       ~"Column", ~"Class", ~"Description",
-      "inventory_year", class(soil_residue_emissions$inventory_year), "Year of survey"
+      "emissions_year", class(soil_residue_emissions$emissions_year), "Year of survey"
     ),
     readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
     tibble::tribble(
@@ -136,7 +136,7 @@ ctu_soil_residue_emissions <- ctu_crops %>%
     )
   ) %>%
   filter(!is.na(MT_N_fixation)) %>%
-  group_by(ctu_id, ctu_name, ctu_class, county_name, inventory_year) %>%
+  group_by(ctu_id, ctu_name, ctu_class, county_name, emissions_year) %>%
   summarize(mt_n_soils = sum(MT_N_to_soil + MT_N_fixation)) %>%
   mutate(
     # clarify how this is being converted
@@ -154,7 +154,7 @@ ctu_soil_residue_emissions <- ctu_crops %>%
     factor_source = "EPA SIT"
   ) %>%
   select(
-    ctu_id, ctu_name, ctu_class, county_name, inventory_year, sector, category, source,
+    ctu_id, ctu_name, ctu_class, county_name, emissions_year, sector, category, source,
     data_source, factor_source, value_emissions, units_emissions, mt_co2e
   )
 

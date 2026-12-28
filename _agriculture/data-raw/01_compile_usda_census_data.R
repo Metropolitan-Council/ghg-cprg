@@ -206,7 +206,7 @@ rural_ag_proportion <- ctu_ag_proportion %>%
     "Agricultural",
     "Rural Residential"
   )) %>% # no townships in Hennepin, making minimum ag area for now
-  group_by(county_name, inventory_year) %>%
+  group_by(county_name, emissions_year) %>%
   mutate(
     total_rural_ag_area = sum(ctu_ag_area, na.rm = TRUE),
     proportion_ag_land = ctu_ag_area / total_rural_ag_area
@@ -217,14 +217,14 @@ rural_ag_proportion <- ctu_ag_proportion %>%
 livestock_ctu <- left_join(rural_ag_proportion,
   livestock_interpolated,
   by = c("county_name",
-    "inventory_year" = "year"
+    "emissions_year" = "year"
   )
 ) %>%
   mutate(ctu_head_count = proportion_ag_land * head_count) %>%
   filter(!is.na(ctu_head_count)) %>%
   select(
     ctu_id, ctu_name, ctu_class, county_name, state_name,
-    inventory_year, livestock_type, ctu_head_count, data_type
+    emissions_year, livestock_type, ctu_head_count, data_type
   )
 
 

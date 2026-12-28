@@ -41,7 +41,7 @@ animal_burps_out <- animal_burps %>%
     by = c("county_name")
   ) %>%
   rename(
-    inventory_year = year,
+    emissions_year = year,
     value_emissions = mt_gas,
     units_emissions = gas_type
   ) %>%
@@ -59,7 +59,7 @@ animal_burps_out <- animal_burps %>%
   ) %>%
   ungroup() %>%
   select(
-    geoid, inventory_year, sector, category, source,
+    geoid, emissions_year, sector, category, source,
     data_source, factor_source, value_emissions, units_emissions, mt_co2e
   )
 
@@ -67,7 +67,7 @@ animal_burps_meta <-
   bind_rows(
     tibble::tribble(
       ~"Column", ~"Class", ~"Description",
-      "inventory_year", class(animal_burps_out$inventory_year), "Year of survey"
+      "emissions_year", class(animal_burps_out$emissions_year), "Year of survey"
     ),
     readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
     tibble::tribble(
@@ -89,9 +89,9 @@ saveRDS(animal_burps_meta, "./_agriculture/data/enteric_fermentation_emissions_m
 ### repeat for ctu
 
 animal_burps_ctu <- left_join(
-  ctu_livestock %>% filter(inventory_year >= 2005),
+  ctu_livestock %>% filter(emissions_year >= 2005),
   enteric_ef,
-  by = c("inventory_year" = "year", "livestock_type", "state_name" = "state")
+  by = c("emissions_year" = "year", "livestock_type", "state_name" = "state")
 ) %>%
   filter(!is.na(mt_ch4_head_yr)) %>% # poultry do not contribute to enteric fermentation
   mutate(
@@ -99,9 +99,9 @@ animal_burps_ctu <- left_join(
     mt_gas = mt_ch4_head_yr * ctu_head_count,
     mt_co2e = mt_gas * gwp$ch4,
   ) %>%
-  group_by(inventory_year, ctu_id, ctu_name, ctu_class, county_name, gas_type) %>%
+  group_by(emissions_year, ctu_id, ctu_name, ctu_class, county_name, gas_type) %>%
   summarize(mt_gas = sum(mt_gas), mt_co2e = sum(mt_co2e)) %>%
-  select(inventory_year, ctu_name, ctu_class, county_name,
+  select(emissions_year, ctu_name, ctu_class, county_name,
     units_emissions = gas_type,
     value_emissions = mt_gas, mt_co2e
   ) %>%
@@ -119,7 +119,7 @@ animal_burps_ctu <- left_join(
   ) %>%
   ungroup() %>%
   select(
-    ctu_id, ctu_name, ctu_class, county_name, inventory_year, sector, category, source,
+    ctu_id, ctu_name, ctu_class, county_name, emissions_year, sector, category, source,
     data_source, factor_source, value_emissions, units_emissions, mt_co2e
   )
 

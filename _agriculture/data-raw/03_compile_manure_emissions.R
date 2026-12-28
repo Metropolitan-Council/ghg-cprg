@@ -302,7 +302,7 @@ manure_emissions_out <- manure_emissions %>%
     by = c("county_name")
   ) %>%
   rename(
-    inventory_year = year,
+    emissions_year = year,
     value_emissions = mt_gas,
     units_emissions = gas_type
   ) %>%
@@ -319,7 +319,7 @@ manure_emissions_out <- manure_emissions %>%
     factor_source = "EPA SIT"
   ) %>%
   select(
-    geoid, inventory_year, sector, category, source,
+    geoid, emissions_year, sector, category, source,
     data_source, factor_source, value_emissions, units_emissions, mt_co2e
   )
 
@@ -327,7 +327,7 @@ manure_emissions_meta <-
   bind_rows(
     tibble::tribble(
       ~"Column", ~"Class", ~"Description",
-      "inventory_year", class(manure_emissions_out$inventory_year), "Year of survey"
+      "emissions_year", class(manure_emissions_out$emissions_year), "Year of survey"
     ),
     readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
     tibble::tribble(
@@ -354,28 +354,28 @@ saveRDS(manure_emissions_meta, "./_agriculture/data/manure_emissions_meta.rds")
 ctu_manure_ch4 <- left_join(ctu_livestock,
   vs,
   by = c(
-    "inventory_year" = "year",
+    "emissions_year" = "year",
     "livestock_type" = "livestock_type",
     "state_name" = "state"
   )
 ) %>%
-  filter(inventory_year >= 2005) %>%
+  filter(emissions_year >= 2005) %>%
   left_join(., Bo) %>%
   left_join(., mcf,
-    by = c("inventory_year" = "year", "state_name" = "state", "livestock_type" = "livestock_type")
+    by = c("emissions_year" = "year", "state_name" = "state", "livestock_type" = "livestock_type")
   ) %>%
   mutate(
     mt_ch4 = ctu_head_count * mt_vs_head_yr * Bo * mcf_percent * ag_constants_vec["kg_m3"],
     mt_co2e = mt_ch4 * gwp$ch4
   ) %>%
-  group_by(inventory_year, ctu_id, ctu_name, ctu_class, county_name) %>%
+  group_by(emissions_year, ctu_id, ctu_name, ctu_class, county_name) %>%
   summarize(mt_ch4 = sum(mt_ch4), mt_co2e = sum(mt_co2e))
 
 # manure n2o
 
 ctu_manure_n2o <- left_join(
   ctu_livestock %>%
-    filter(inventory_year >= 2005),
+    filter(emissions_year >= 2005),
   nex %>%
     filter(year >= 2005) %>%
     mutate(state = if_else(state == "MN",
@@ -383,16 +383,16 @@ ctu_manure_n2o <- left_join(
       "Wisconsin"
     )),
   by = c(
-    "state_name" = "state", "inventory_year" = "year",
+    "state_name" = "state", "emissions_year" = "year",
     "livestock_type" = "livestock_type"
   )
 ) %>%
   left_join(., lagoon, by = c(
-    "state_name" = "state", "inventory_year" = "year",
+    "state_name" = "state", "emissions_year" = "year",
     "livestock_type" = "livestock_type"
   )) %>%
   left_join(., solids, by = c(
-    "state_name" = "state", "inventory_year" = "year",
+    "state_name" = "state", "emissions_year" = "year",
     "livestock_type" = "livestock_type"
   )) %>%
   replace(is.na(.), 0) %>%
@@ -418,7 +418,7 @@ ctu_manure_n2o <- left_join(
 ### calculating 'Total K-Nitrogen excreted' for ag-soils-animals calculation
 
 ctu_KN_excretion_runoff <- left_join(
-  ctu_livestock %>% filter(inventory_year >= 2005),
+  ctu_livestock %>% filter(emissions_year >= 2005),
   nex %>%
     filter(year >= 2005) %>%
     mutate(state = if_else(state == "MN",
@@ -428,13 +428,13 @@ ctu_KN_excretion_runoff <- left_join(
   by = c(
     "state_name" = "state",
     "livestock_type" = "livestock_type",
-    "inventory_year" = "year"
+    "emissions_year" = "year"
   )
 ) %>%
   mutate(total_kn_excretion_kg = ctu_head_count * kg_nex_head_yr)
 
 ctu_nex_runoff_emissions <- ctu_KN_excretion_runoff %>%
-  group_by(inventory_year, ctu_id, ctu_name, ctu_class, county_name, data_type) %>%
+  group_by(emissions_year, ctu_id, ctu_name, ctu_class, county_name, data_type) %>%
   summarize(mt_total_kn_excretion = sum(total_kn_excretion_kg / 1000)) %>%
   mutate(
     # multiply total k-n excretion by volatization percent and then leaching EF
@@ -450,7 +450,7 @@ ctu_manure_soils <- left_join(ctu_KN_excretion_runoff,
     dplyr::select(-management_type) %>%
     rename(percent_managed = percentage),
   by = c(
-    "inventory_year" = "year",
+    "emissions_year" = "year",
     "livestock_type" = "livestock_type",
     "state_name" = "state"
   )
@@ -459,7 +459,7 @@ ctu_manure_soils <- left_join(ctu_KN_excretion_runoff,
     dplyr::select(-management_type) %>%
     rename(percent_daily_spread = percentage),
   by = c(
-    "inventory_year" = "year",
+    "emissions_year" = "year",
     "livestock_type" = "livestock_type",
     "state_name" = "state"
   )
@@ -468,7 +468,7 @@ ctu_manure_soils <- left_join(ctu_KN_excretion_runoff,
     dplyr::select(-management_type) %>%
     rename(percent_pasture = percentage),
   by = c(
-    "inventory_year" = "year",
+    "emissions_year" = "year",
     "livestock_type" = "livestock_type",
     "state_name" = "state"
   )
@@ -512,11 +512,11 @@ ctu_manure_soils_emissions <- ctu_manure_soils %>%
 
 manure_soils_emissions_ctu <- ctu_manure_soils_emissions %>%
   mutate(co2e_combined = MT_co2e_manure_application + MT_co2e_pasture) %>%
-  group_by(inventory_year, ctu_id, ctu_name, ctu_class, county_name) %>%
+  group_by(emissions_year, ctu_id, ctu_name, ctu_class, county_name) %>%
   summarize(co2e = sum(co2e_combined))
 
 manure_soils_emissions_ctu %>%
-  filter(inventory_year == 2022) %>%
+  filter(emissions_year == 2022) %>%
   pull(co2e) %>%
   sum()
 # 69983.24
@@ -525,13 +525,13 @@ manure_soils_emissions_ctu %>%
 ### compile all emissions for export
 
 ctu_manure_emissions <- bind_rows(
-  ctu_manure_ch4 %>% group_by(inventory_year, ctu_id, ctu_name, ctu_class, county_name) %>%
+  ctu_manure_ch4 %>% group_by(emissions_year, ctu_id, ctu_name, ctu_class, county_name) %>%
     summarize(mt_co2e = sum(mt_co2e), mt_gas = sum(mt_ch4)) %>%
     mutate(category = "livestock", source = "manure_management", gas_type = "ch4"),
-  ctu_manure_n2o %>% group_by(inventory_year, ctu_id, ctu_name, ctu_class, county_name) %>%
+  ctu_manure_n2o %>% group_by(emissions_year, ctu_id, ctu_name, ctu_class, county_name) %>%
     summarize(mt_co2e = sum(mt_co2e), mt_gas = sum(mt_n2o)) %>%
     mutate(category = "livestock", source = "manure_management", gas_type = "n2o"),
-  ctu_manure_soils_emissions %>% group_by(inventory_year, ctu_id, ctu_name, ctu_class, county_name) %>%
+  ctu_manure_soils_emissions %>% group_by(emissions_year, ctu_id, ctu_name, ctu_class, county_name) %>%
     summarize(
       mt_co2e = sum(MT_co2e_manure_application + MT_co2e_pasture),
       mt_gas = sum(MT_n2o_manure_application + MT_n2o_pasture)
@@ -542,7 +542,7 @@ ctu_manure_emissions <- bind_rows(
       gas_type = "n2o"
     ),
   ctu_nex_runoff_emissions %>%
-    group_by(inventory_year, ctu_id, ctu_name, ctu_class, county_name) %>% summarize(
+    group_by(emissions_year, ctu_id, ctu_name, ctu_class, county_name) %>% summarize(
       mt_co2e = sum(mt_co2e),
       mt_gas = sum(mt_n2o)
     ) %>%
@@ -570,7 +570,7 @@ ctu_manure_emissions_out <- ctu_manure_emissions %>%
     factor_source = "EPA SIT"
   ) %>%
   select(
-    ctu_id, , ctu_name, ctu_class, county_name, inventory_year, sector, category, source,
+    ctu_id, , ctu_name, ctu_class, county_name, emissions_year, sector, category, source,
     data_source, factor_source, value_emissions, units_emissions, mt_co2e
   )
 
@@ -585,12 +585,12 @@ border_geoid <- cprg_county %>%
 
 waldo::compare(
   manure_emissions_out %>%
-    filter(inventory_year == 2022,
+    filter(emissions_year == 2022,
            !geoid %in% border_geoid) %>%
     pull(mt_co2e) %>%
     sum(),
   ctu_manure_emissions_out %>%
-    filter(inventory_year == 2022) %>%
+    filter(emissions_year == 2022) %>%
     pull(mt_co2e) %>%
     sum()
 ) # checks out

@@ -44,7 +44,7 @@ rural_ag_2022 <- county_emissions %>%
 
 methane_2022 <- ag_emissions %>%
   filter(
-    inventory_year == 2022,
+    emissions_year == 2022,
     units_emissions == "Metric tons CH4"
   ) %>%
   pull(mt_co2e) %>%
@@ -52,7 +52,7 @@ methane_2022 <- ag_emissions %>%
 
 n2o_2022 <- ag_emissions %>%
   filter(
-    inventory_year == 2022,
+    emissions_year == 2022,
     units_emissions == "Metric tons N2O"
   ) %>%
   pull(mt_co2e) %>%
@@ -188,7 +188,7 @@ fig_ag_county_emissions_by_gas_type_co2e <- plot_ly(
   source = "fig-ag-county-emissions-by-gas-type-co2e",
   data = ag_emissions %>%
     left_join(., cprg_county) %>%
-    filter(inventory_year == 2022),
+    filter(emissions_year == 2022),
   y = ~ reorder(county_name, mt_co2e),
   x = ~mt_co2e,
   color = ~units_emissions,
@@ -234,7 +234,7 @@ Agricultural emissions are apportioned to cities and townships in two ways. Firs
 ctu_ag_emissions <- readRDS(file.path(here::here(), "./_agriculture/data/agricultural_emissions_ctu.rds"))
 
 agricultural_emissions_2022 <- ctu_ag_emissions %>%
-  filter(inventory_year == 2022) %>%
+  filter(emissions_year == 2022) %>%
   group_by(ctu_name, ctu_class) %>%
   summarize(mt_co2e = sum(mt_co2e, na.rm = TRUE))
 

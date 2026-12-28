@@ -88,7 +88,7 @@ usda_survey_formatted <- usda_survey %>%
   )) %>%
   # bring back geoid from cprg_county
   left_join(., cprg_county %>% select(county_name, geoid)) %>%
-  select(inventory_year = year, geoid, county_name, crop_type, metric_tons)
+  select(emissions_year = year, geoid, county_name, crop_type, metric_tons)
 
 ### infill survey gaps ----
 # USDA survey data occasionally drops a county-crop for one or more years
@@ -98,22 +98,22 @@ usda_survey_formatted <- usda_survey %>%
 # flagged and linearly interpolated within its county-crop series. Gaps at the
 # start or end of a series are left missing (no extrapolation).
 usda_survey_formatted <- usda_survey_formatted %>%
-  mutate(inventory_year = as.numeric(inventory_year)) %>%
+  mutate(emissions_year = as.numeric(emissions_year)) %>%
   # make implicit gaps (dropped rows) explicit
   complete(
     nesting(geoid, county_name, crop_type),
-    inventory_year = full_seq(inventory_year, 1)
+    emissions_year = full_seq(emissions_year, 1)
   ) %>%
   group_by(geoid, county_name, crop_type) %>%
-  arrange(inventory_year, .by_group = TRUE) %>%
+  arrange(emissions_year, .by_group = TRUE) %>%
   mutate(
-    first_reported = suppressWarnings(min(inventory_year[!is.na(metric_tons)])),
-    last_reported = suppressWarnings(max(inventory_year[!is.na(metric_tons)])),
+    first_reported = suppressWarnings(min(emissions_year[!is.na(metric_tons)])),
+    last_reported = suppressWarnings(max(emissions_year[!is.na(metric_tons)])),
     interpolated = is.na(metric_tons) &
-      inventory_year > first_reported &
-      inventory_year < last_reported,
+      emissions_year > first_reported &
+      emissions_year < last_reported,
     metric_tons = if (sum(!is.na(metric_tons)) >= 2) {
-      zoo::na.approx(metric_tons, x = inventory_year, na.rm = FALSE)
+      zoo::na.approx(metric_tons, x = emissions_year, na.rm = FALSE)
     } else {
       metric_tons
     }
@@ -121,12 +121,12 @@ usda_survey_formatted <- usda_survey_formatted %>%
   ungroup() %>%
   # drop unbounded (leading/trailing) gaps
   filter(!is.na(metric_tons)) %>%
-  select(inventory_year, geoid, county_name, crop_type, metric_tons, interpolated)
+  select(emissions_year, geoid, county_name, crop_type, metric_tons, interpolated)
 
 # review what was infilled
 usda_survey_formatted %>%
   filter(interpolated) %>%
-  arrange(county_name, crop_type, inventory_year) %>%
+  arrange(county_name, crop_type, emissions_year) %>%
   print(n = Inf)
 
 # create metadata
@@ -134,7 +134,7 @@ crop_production_meta <-
   bind_rows(
     tibble::tribble(
       ~"Column", ~"Class", ~"Description",
-      "inventory_year", class(usda_survey_formatted$inventory_year), "Year of survey"
+      "emissions_year", class(usda_survey_formatted$emissions_year), "Year of survey"
     ),
     readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
     tibble::tribble(
@@ -155,14 +155,14 @@ ctu_crop <- left_join(ctu_ag_proportion,
   usda_survey_formatted,
   by = c(
     "county_name",
-    "inventory_year"
+    "emissions_year"
   )
 ) %>%
   mutate(ctu_metric_tons = proportion_ag_land * metric_tons) %>%
   filter(!is.na(ctu_metric_tons)) %>%
   select(
     ctu_id, ctu_name, ctu_class, county_name, state_name,
-    inventory_year, crop_type, ctu_metric_tons
+    emissions_year, crop_type, ctu_metric_tons
   )
 
 saveRDS(ctu_crop, "./_agriculture/data/ctu_usda_crop_data.rds")

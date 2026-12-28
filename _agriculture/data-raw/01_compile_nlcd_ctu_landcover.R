@@ -24,11 +24,15 @@ ctu_ag_proportion <- left_join(
   ungroup() %>%
   left_join(cprg_ctu %>%
     st_drop_geometry() %>%
-    select(ctu_name, ctu_class, county_name, imagine_designation))
+    select(ctu_name, ctu_class, county_name, imagine_designation)) %>%
+  rename(emissions_year = inventory_year) %>%
+  # CTU inventory is scoped to the seven-county region; border counties
+  # stay county-level only. Dropping whole counties keeps shares summing to 1
+  filter(!county_name %in% c("Chisago", "Sherburne", "Pierce", "St. Croix"))
 
 # make sure proportions add to 100
 ctu_ag_proportion %>%
-  group_by(inventory_year, county_name) %>%
+  group_by(emissions_year, county_name) %>%
   summarize(total_prop = sum(proportion_ag_land)) %>%
   ungroup() %>%
   distinct(total_prop) # all 1, great
@@ -38,7 +42,7 @@ ctu_ag_proportion %>%
 ctu_ag_proportion_meta <-
   tibble::tribble(
     ~"Column", ~"Class", ~"Description",
-    "inventory_year", class(ctu_ag_proportion$inventory_year), "Year",
+    "emissions_year", class(ctu_ag_proportion$emissions_year), "Year",
     "ctu_id", class(ctu_ag_proportion$ctu_id), "Unique ID",
     "ctu_name", class(ctu_ag_proportion$ctu_name), "City, township, or unorganized territory name",
     "ctu_class", class(ctu_ag_proportion$ctu_class), "City, township, or unorganized territory",

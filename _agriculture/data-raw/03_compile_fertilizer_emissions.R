@@ -65,9 +65,9 @@ county_fertilizer_emissions <- left_join(fert_prop, cprg_county %>%
   select(geoid, state_abb)) %>%
   left_join(.,
     state_fertilizer,
-    by = c("state_abb" = "state", "inventory_year" = "year")
+    by = c("state_abb" = "state", "emissions_year" = "year")
   ) %>%
-  filter(inventory_year >= 2005) %>%
+  filter(emissions_year >= 2005) %>%
   mutate(
     mt_n_synthetic_cty = fertilizer_proportion * mt_n_synthetic,
     mt_n_organic_cty = fertilizer_proportion * mt_n_organic
@@ -91,7 +91,7 @@ county_fertilizer_emissions <- left_join(fert_prop, cprg_county %>%
     mt_co2e = mt_n2o * gwp$n2o
   ) %>%
   select(
-    inventory_year, geoid, county_name, data_type, mt_n_synthetic_cty, mt_n_organic_cty,
+    emissions_year, geoid, county_name, data_type, mt_n_synthetic_cty, mt_n_organic_cty,
     n2o_direct, n2o_indirect, # KS retain these
     mt_n2o, mt_co2e
   )
@@ -114,14 +114,14 @@ saveRDS(county_fertilizer_activity, "./_agriculture/data/county_fertilizer_activ
 ### check
 ggplot(
   county_fertilizer_emissions %>%
-    group_by(inventory_year, county_name) %>%
+    group_by(emissions_year, county_name) %>%
     summarize(CO2e = sum(mt_co2e)),
-  aes(x = inventory_year, y = CO2e, col = county_name)
+  aes(x = emissions_year, y = CO2e, col = county_name)
 ) +
   geom_line(size = 1.5) +
   theme_bw()
 county_fertilizer_emissions %>%
-  filter(inventory_year == 2021, !county_name %in% c("SHERBURNE", "CHISAGO", "PIERCE", "ST CROIX")) %>%
+  filter(emissions_year == 2021, !county_name %in% c("SHERBURNE", "CHISAGO", "PIERCE", "ST CROIX")) %>%
   pull(mt_co2e) %>%
   sum()
 
@@ -130,7 +130,7 @@ county_fertilizer_emissions %>%
 ### we should seek out additional documentation to better described these direct and indirect emissions,
 ### but language seems to imply fertilizer that stays on field vs that transported (into waterways, off cropland vegetation) perhaps
 county_fertilizer_runoff_emissions <- county_fertilizer_emissions %>%
-  select(inventory_year, geoid, county_name, data_type, mt_n_synthetic_cty, mt_n_organic_cty) %>%
+  select(emissions_year, geoid, county_name, data_type, mt_n_synthetic_cty, mt_n_organic_cty) %>%
   ## KS: Minor correction
   ## the Ag_Soils-Animals worksheet uses the estimates of unvolatized synthetic
   ## and organic fertilizer, not the total fertilizer use of each kind
@@ -154,10 +154,10 @@ county_fertilizer_runoff_emissions <- county_fertilizer_emissions %>%
 
 fertilizer_emissions <- bind_rows(
   county_fertilizer_emissions %>% ungroup() %>%
-    select(inventory_year, geoid, value_emissions = mt_n2o, mt_co2e) %>%
+    select(emissions_year, geoid, value_emissions = mt_n2o, mt_co2e) %>%
     mutate(category = "cropland", source = "Onsite_fertilizer_emissions", units_emissions = "Metric tons N2O"),
   county_fertilizer_runoff_emissions %>% ungroup() %>%
-    select(inventory_year, geoid, value_emissions = mt_n2o, mt_co2e) %>%
+    select(emissions_year, geoid, value_emissions = mt_n2o, mt_co2e) %>%
     mutate(category = "cropland", source = "Runoff_fertilizer_emissions", units_emissions = "Metric tons N2O")
 ) %>%
   mutate(
@@ -168,7 +168,7 @@ fertilizer_emissions <- bind_rows(
     factor_source = "EPA SIT"
   ) %>%
   select(
-    geoid, inventory_year, sector, category, source,
+    geoid, emissions_year, sector, category, source,
     data_source, factor_source, value_emissions, units_emissions, mt_co2e
   )
 
@@ -177,7 +177,7 @@ fertilizer_emissions_meta <-
     readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
     tibble::tribble(
       ~"Column", ~"Class", ~"Description",
-      "inventory_year", class(fertilizer_emissions$inventory_year), "Year of survey",
+      "emissions_year", class(fertilizer_emissions$emissions_year), "Year of survey",
       "sector", class(fertilizer_emissions$sector), "Emissions sector. One of Transportation, Energy, Waste, Nature, Agriculture",
       "category", class(fertilizer_emissions$category), "Category of emissions within given sector",
       "source", class(fertilizer_emissions$source), "Source of emissions. Most detailed sub-category in this table",
@@ -201,9 +201,9 @@ ctu_fertilizer_emissions <- left_join(
       "WI"
     )),
   state_fertilizer,
-  by = c("state", "inventory_year" = "year")
+  by = c("state", "emissions_year" = "year")
 ) %>%
-  filter(inventory_year >= 2005) %>%
+  filter(emissions_year >= 2005) %>%
   mutate(
     mt_n_synthetic_cty = ctu_fertilizer_proportion * mt_n_synthetic,
     mt_n_organic_cty = ctu_fertilizer_proportion * mt_n_organic
@@ -227,7 +227,7 @@ ctu_fertilizer_emissions <- left_join(
     mt_co2e = mt_n2o * gwp$n2o
   ) %>%
   select(
-    inventory_year, ctu_id, ctu_name, ctu_class, county_name, data_type, mt_n_synthetic_cty, mt_n_organic_cty,
+    emissions_year, ctu_id, ctu_name, ctu_class, county_name, data_type, mt_n_synthetic_cty, mt_n_organic_cty,
     n2o_direct, n2o_indirect,
     mt_n2o, mt_co2e
   )
@@ -249,7 +249,7 @@ saveRDS(ctu_fertilizer_activity, "./_agriculture/data/ctu_fertilizer_activity.rd
 
 
 ctu_fertilizer_runoff_emissions <- ctu_fertilizer_emissions %>%
-  select(inventory_year, ctu_id, ctu_name, ctu_class, county_name, data_type, mt_n_synthetic_cty, mt_n_organic_cty) %>%
+  select(emissions_year, ctu_id, ctu_name, ctu_class, county_name, data_type, mt_n_synthetic_cty, mt_n_organic_cty) %>%
   ## KS: Minor correction
   ## the Ag_Soils-Animals worksheet uses the estimates of unvolatized synthetic
   ## and organic fertilizer, not the total fertilizer use of each kind
@@ -266,10 +266,10 @@ ctu_fertilizer_runoff_emissions <- ctu_fertilizer_emissions %>%
 
 ctu_total_fertilizer_emissions <- bind_rows(
   ctu_fertilizer_emissions %>% ungroup() %>%
-    select(inventory_year, ctu_id, ctu_name, ctu_class, county_name, value_emissions = mt_n2o, mt_co2e) %>%
+    select(emissions_year, ctu_id, ctu_name, ctu_class, county_name, value_emissions = mt_n2o, mt_co2e) %>%
     mutate(category = "cropland", source = "Onsite_fertilizer_emissions", units_emissions = "Metric tons N2O"),
   ctu_fertilizer_runoff_emissions %>% ungroup() %>%
-    select(inventory_year, ctu_id, ctu_name, ctu_class, county_name, value_emissions = mt_n2o, mt_co2e) %>%
+    select(emissions_year, ctu_id, ctu_name, ctu_class, county_name, value_emissions = mt_n2o, mt_co2e) %>%
     mutate(category = "cropland", source = "Runoff_fertilizer_emissions", units_emissions = "Metric tons N2O")
 ) %>%
   mutate(
@@ -280,7 +280,7 @@ ctu_total_fertilizer_emissions <- bind_rows(
     factor_source = "EPA SIT"
   ) %>%
   select(
-    ctu_id, ctu_name, ctu_class, county_name, inventory_year, sector, category, source,
+    ctu_id, ctu_name, ctu_class, county_name, emissions_year, sector, category, source,
     data_source, factor_source, value_emissions, units_emissions, mt_co2e
   )
 
