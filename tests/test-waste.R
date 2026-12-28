@@ -147,12 +147,12 @@ testthat::test_that("CTU totals add back to 7-county totals", {
   # CTUs split county totals by population share, so sums should match exactly
   county_total <- mn_sw %>%
     filter(!geoid %in% collar_counties) %>%
-    summarize(county = sum(value_emissions), .by = c(geoid, emissions_year))
+    summarize(county = sum(value_emissions), .by = emissions_year)
 
   ctu_total <- ctu_sw %>%
-    summarize(ctu = sum(value_emissions), .by = c(geoid, emissions_year))
+    summarize(ctu = sum(value_emissions), .by = c(emissions_year))
 
-  compare <- full_join(county_total, ctu_total, by = c("geoid", "emissions_year"))
+  compare <- full_join(county_total, ctu_total, by = c("emissions_year"))
 
   testthat::expect_false(anyNA(compare))
   testthat::expect_equal(compare$ctu, compare$county, tolerance = 1e-6)
@@ -171,3 +171,4 @@ testthat::test_that("compiled county emissions match the solid waste output", {
   testthat::expect_setequal(compiled$emissions_year, source_total$emissions_year)
   testthat::expect_equal(compare$compiled, compare$source, tolerance = 1e-6)
 })
+

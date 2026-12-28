@@ -17,8 +17,8 @@ solid_waste_ctu <- solid_waste %>%
     ctu_value_activity = value_activity * ctu_proportion_of_county_pop,
     ctu_value_emissions = value_emissions * ctu_proportion_of_county_pop
   ) %>%
-  select(
-    geoid,
+  group_by(
+    gnis,
     ctuid,
     emissions_year,
     sector,
@@ -26,16 +26,17 @@ solid_waste_ctu <- solid_waste %>%
     source,
     data_source,
     factor_source,
-    value_activity = ctu_value_activity,
     units_activity,
-    value_emissions = ctu_value_emissions,
     units_emissions
-  )
+  ) %>% 
+  summarize(value_activity = sum(ctu_value_activity),
+            value_emissions = sum(ctu_value_emissions)) %>% 
+  ungroup()
 
-solid_waste_ctu_meta <- bind_rows(
-  readRDS("_meta/data/cprg_county_meta.RDS") %>% filter(Column == "geoid"),
+solid_waste_ctu_meta <- 
   tibble::tribble(
     ~"Column", ~"Class", ~"Description",
+    "gnis", class(solid_waste_ctu$gnis), "8-digit CTU code",
     "ctuid", class(solid_waste_ctu$ctuid), "5-digit CTU code",
     "emissions_year", class(solid_waste_ctu$emissions_year), "Emissions estimation year",
     "sector", class(solid_waste_ctu$sector), "Emissions sector (e.g., Waste)",
@@ -48,7 +49,6 @@ solid_waste_ctu_meta <- bind_rows(
     "value_emissions", class(solid_waste_ctu$value_emissions), "Emissions value",
     "units_emissions", class(solid_waste_ctu$units_emissions), "Emissions units",
   )
-)
 
 saveRDS(solid_waste_ctu, file.path(here::here(), "_waste/data/ctu_solid_waste_emissions.rds"))
 saveRDS(solid_waste_ctu_meta, file.path(here::here(), "_waste/data/ctu_solid_waste_emissions_meta.rds"))
