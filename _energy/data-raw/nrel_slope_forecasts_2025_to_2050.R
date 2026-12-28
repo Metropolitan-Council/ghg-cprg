@@ -4,7 +4,7 @@ cprg_county <- readRDS("_meta/data/cprg_county.RDS")
 
 
 # download county file from NREL directly
-download.file("https://gds-files.nrel.gov/slope/energy_consumption_expenditure_business_as_usual.zip",
+download.file("https://mapfiles.nlr.gov/slope/energy_consumption_expenditure_business_as_usual.zip",
   destfile = "_energy/data-raw/nrel_slope/energy_consumption_expenditure_business_as_usual_county.zip"
 )
 unzip("_energy/data-raw/nrel_slope/energy_consumption_expenditure_business_as_usual.zip",
