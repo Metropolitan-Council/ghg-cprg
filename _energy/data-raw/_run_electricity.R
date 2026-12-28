@@ -39,30 +39,30 @@ if (run_setup) {
 # Outputs: county_elec_7610.rds, county_elec_7610_known_gaps.rds
 source("_energy/data-raw/01_compile_minnesota_7610_reporting_electricity.R")
 
-# run ctu ingestion scripts only when new data is received. Xcel in particular is 
+# run ctu ingestion scripts only when new data is received. Xcel in particular is
 # a heavy run time
 run_ctu_sources <- FALSE
 
 if (run_ctu_sources) {
-# Utility data requests
-# Outputs: connexus_electric_activity.RDS, connexus_electric_county_activity.RDS,
-#          dakota_electric_activity.RDS
-source("_energy/data-raw/01_compile_connexus_electricity_activity.R")
-source("_energy/data-raw/01_compile_dakota_electric_activity.R")
+  # Utility data requests
+  # Outputs: connexus_electric_activity.RDS, connexus_electric_county_activity.RDS,
+  #          dakota_electric_activity.RDS
+  source("_energy/data-raw/01_compile_connexus_electricity_activity.R")
+  source("_energy/data-raw/01_compile_dakota_electric_activity.R")
 
-# CTU sources shared with the natural gas pipeline. Already run by
-# _run_natural_gas.R; set to TRUE when running electricity on its own.
-# 01_compile_xcel_ctu.R is slow.
-run_shared_ctu_sources <- FALSE
+  # CTU sources shared with the natural gas pipeline. Already run by
+  # _run_natural_gas.R; set to TRUE when running electricity on its own.
+  # 01_compile_xcel_ctu.R is slow.
+  run_shared_ctu_sources <- FALSE
 
-if (run_shared_ctu_sources) {
-  # Outputs: Xcel_elecNG_activityData_2015_2023.RDS,
-  #          ctu_electricity_emissions_2015_2018.rds (SQL records),
-  #          rii_electricity_2007_2023.RDS
-  source("_energy/data-raw/01_compile_xcel_ctu.R")
-  source("_energy/data-raw/01_compile_sql_utility_records.R")
-  source("_energy/data-raw/01_compile_rii_ctu_elec_natgas.R")
-}
+  if (run_shared_ctu_sources) {
+    # Outputs: Xcel_elecNG_activityData_2015_2023.RDS,
+    #          ctu_electricity_emissions_2015_2018.rds (SQL records),
+    #          rii_electricity_2007_2023.RDS
+    source("_energy/data-raw/01_compile_xcel_ctu.R")
+    source("_energy/data-raw/01_compile_sql_utility_records.R")
+    source("_energy/data-raw/01_compile_rii_ctu_elec_natgas.R")
+  }
 }
 
 # 02 — COUNTY AND CTU COMPILATION ---------------------------------------------
