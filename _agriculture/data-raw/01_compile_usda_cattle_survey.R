@@ -27,7 +27,7 @@ usda_survey <- tidyUSDA::getQuickstat(
   program = "SURVEY",
   data_item = NULL,
   geographic_level = "COUNTY",
-  year = as.character(2005:2022),
+  year = as.character(2005:2025),
   state = c("MINNESOTA", "WISCONSIN"),
   geometry = TRUE,
   lower48 = TRUE,
@@ -38,6 +38,7 @@ usda_survey <- tidyUSDA::getQuickstat(
 ### pull out usable data
 usda_cattle <- usda_survey %>%
   filter(
+    !state_name == "WISCONSIN" & county_name == "WASHINGTON",
     # exclude missing values, this omits Ramsey county
     # (the UofM has some cattle, but this is low importance)
     !is.na(Value),
