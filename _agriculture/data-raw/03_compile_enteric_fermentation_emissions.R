@@ -7,7 +7,7 @@ cprg_county <- readRDS("_meta/data/cprg_county.RDS")
 enteric_ef <- read_rds("_agriculture/data/enteric_fermentation_emission_factors.rds")
 
 # formatted files
-ag_constants <- readRDS("_agriculture/data/ag_constants_formatted.rds")
+ag_constants <- readRDS("_agriculture/data/ag_constants.rds")
 
 ## convert to named vector for easier indexing
 ag_constants_vec <- ag_constants %>%
@@ -18,7 +18,7 @@ ag_constants_vec <- ag_constants %>%
 usda_livestock <- readRDS("_agriculture/data/usda_census_data.rds") %>%
   mutate(state = if_else(county_name %in% c("St. Croix", "Pierce"), "Wisconsin", "Minnesota"))
 
-township_livestock <- readRDS("_agriculture/data/township_usda_census_data.rds")
+ctu_livestock <- readRDS("_agriculture/data/ctu_usda_census_data.rds")
 
 ## merge livestock data with enteric emission factors, multiply and convert to co2e
 animal_burps <- left_join(
@@ -86,17 +86,17 @@ animal_burps_meta <-
 saveRDS(animal_burps_out, "./_agriculture/data/enteric_fermentation_emissions.rds")
 saveRDS(animal_burps_meta, "./_agriculture/data/enteric_fermentation_emissions_meta.rds")
 
-### repeat for township
+### repeat for ctu
 
-animal_burps_township <- left_join(
-  township_livestock %>% filter(inventory_year >= 2005),
+animal_burps_ctu <- left_join(
+  ctu_livestock %>% filter(inventory_year >= 2005),
   enteric_ef,
   by = c("inventory_year" = "year", "livestock_type", "state_name" = "state")
 ) %>%
   filter(!is.na(mt_ch4_head_yr)) %>% # poultry do not contribute to enteric fermentation
   mutate(
     gas_type = "ch4",
-    mt_gas = mt_ch4_head_yr * township_head_count,
+    mt_gas = mt_ch4_head_yr * ctu_head_count,
     mt_co2e = mt_gas * gwp$ch4,
   ) %>%
   group_by(inventory_year, ctu_id, ctu_name, ctu_class, county_name, gas_type) %>%
@@ -123,4 +123,4 @@ animal_burps_township <- left_join(
     data_source, factor_source, value_emissions, units_emissions, mt_co2e
   )
 
-saveRDS(animal_burps_township, "./_agriculture/data/ctu_enteric_fermentation_emissions.rds")
+saveRDS(animal_burps_ctu, "./_agriculture/data/ctu_enteric_fermentation_emissions.rds")
