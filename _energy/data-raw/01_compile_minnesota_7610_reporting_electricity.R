@@ -47,12 +47,12 @@ utility_name_lookup <- c(
   # Chaska capitalization inconsistency in 2020 filing
   "CITY OF CHASKA" = "City of Chaska",
 
-  #Remove Commission
+  # Remove Commission
   "Shakopee Public Utilities Commission" = "Shakopee Public Utilities",
-  
-  #Consistent naming
+
+  # Consistent naming
   "City of North Saint Paul" = "City of North St Paul",
-  
+
   # North Branch has appeared under three names
   "North Branch Municipal Water & Light" = "City of North Branch",
   "North Branch Water & Light" = "City of North Branch",

@@ -28,17 +28,17 @@ ghgrp_hhv_mmbtu_per_mcf <- 1.026
 # ── Plant crosswalk (GHGRP facility name -> EIA plant id) ───────────────────
 
 plant_xwalk <- tribble(
-  ~plant_label,          ~ghgrp_facility_name,           ~eia_plant_id, ~county_name,
-  "High Bridge",         "High Bridge",                  1912L,         "Ramsey",
-  "Riverside",           "Riverside (1927)",             1927L,         "Hennepin",
-  "Black Dog",           "Black Dog",                    1904L,         "Dakota",
-  "Cottage Grove",       "Cottage Grove Cogeneration",   55010L,        "Washington",
-  "Blue Lake",           "Blue Lake Generating Plant",   8027L,         "Scott",
-  "Inver Hills",         "Inver Hills Generating Plant", 1913L,         "Dakota",
-  "Elk River",           "Elk River",                    2039L,         "Sherburne",
-  "Allen S King",        "Allen S King",                 1915L,         "Washington",
-  "Sherburne County",    "Sherburne County",             6090L,         "Sherburne",
-  "Shakopee Energy Park", NA_character_,                 60647L,        "Scott"
+  ~plant_label, ~ghgrp_facility_name, ~eia_plant_id, ~county_name,
+  "High Bridge", "High Bridge", 1912L, "Ramsey",
+  "Riverside", "Riverside (1927)", 1927L, "Hennepin",
+  "Black Dog", "Black Dog", 1904L, "Dakota",
+  "Cottage Grove", "Cottage Grove Cogeneration", 55010L, "Washington",
+  "Blue Lake", "Blue Lake Generating Plant", 8027L, "Scott",
+  "Inver Hills", "Inver Hills Generating Plant", 1913L, "Dakota",
+  "Elk River", "Elk River", 2039L, "Sherburne",
+  "Allen S King", "Allen S King", 1915L, "Washington",
+  "Sherburne County", "Sherburne County", 6090L, "Sherburne",
+  "Shakopee Energy Park", NA_character_, 60647L, "Scott"
 )
 
 # ── GHGRP ────────────────────────────────────────────────────────────────────

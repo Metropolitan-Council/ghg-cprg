@@ -315,7 +315,6 @@ ggplot(
   )
 
 
-
 # ── County buildings total ───────────────────────────────────────────────────
 
 county_buildings <- county_mcf %>%
@@ -341,8 +340,10 @@ industrial_share <- county_buildings %>%
     .groups = "drop"
   )
 
-message("\nIndustrial and refinery shares of (7610 - power plants), ",
-  min(industrial_share_years), "-", max(industrial_share_years), ":")
+message(
+  "\nIndustrial and refinery shares of (7610 - power plants), ",
+  min(industrial_share_years), "-", max(industrial_share_years), ":"
+)
 print(industrial_share)
 
 county_buildings <- county_buildings %>%

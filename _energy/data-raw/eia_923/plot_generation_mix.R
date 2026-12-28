@@ -93,8 +93,8 @@ fuel_colors <- c(
 
 total_twh <- generation_mix %>%
   group_by(geography, emissions_year) %>%
-  summarise(twh_2025 = sum(net_gen_mwh) / 1e6 ) %>%
-  filter(emissions_year == 2025) %>% 
+  summarise(twh_2025 = sum(net_gen_mwh) / 1e6) %>%
+  filter(emissions_year == 2025) %>%
   mutate(label = sprintf("%s\n(%.f TWh in 2025)", geography, twh_2025))
 
 p_generation_mix <- generation_mix %>%

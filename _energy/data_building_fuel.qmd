@@ -238,7 +238,7 @@ ctu_stack_colors <- c(
   "Business (CTU model)"    = "#f47230", # orange
   "Industrial combustion"   = "#00b894", # aqua
   "Refinery emissions"      = "#f2a600", # amber
-  "Power plant generation"  = "#6a4ce2"  # violet
+  "Power plant generation"  = "#6a4ce2" # violet
 )
 
 ref_line_data <- county_ng %>%

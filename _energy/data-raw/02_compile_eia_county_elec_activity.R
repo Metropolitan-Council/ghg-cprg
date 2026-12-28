@@ -592,7 +592,7 @@ earliest_proportions <- county_proportions %>%
 # replaces them with EIA 861 estimates instead.
 
 suspect_filings <- tribble(
-  ~utility_name,        ~emissions_year, ~reason,
+  ~utility_name, ~emissions_year, ~reason,
   "Great River Energy", gre_partial_year, "GRE 7610 filing excludes some member co-op load mid-transition (down ~40%)"
 ) %>%
   bind_rows(tibble(
