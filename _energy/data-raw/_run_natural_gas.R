@@ -19,7 +19,7 @@ source("_energy/data-raw/01_compile_minnesota_7610_reporting_natgas.R")
 
 # run ctu ingestion scripts only when new data is received. Xcel in particular is
 # a heavy run time
-run_ctu_sources <- FALSE
+run_ctu_sources <- TRUE
 
 if (run_ctu_sources) {
   # 01_compile_xcel_ctu.R
