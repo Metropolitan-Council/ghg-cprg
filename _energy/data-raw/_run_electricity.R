@@ -10,7 +10,7 @@ rm(list = ls())
 # 00 — ONE-TIME SETUP (spatial and reference inputs) ---------------------------
 # Rarely change; outputs are already in _energy/data(-raw). Set to TRUE to rebuild.
 
-run_setup <- FALSE
+run_setup <- TRUE
 
 if (run_setup) {
   # Utility service territory layers and CTU x utility intersections
@@ -41,7 +41,7 @@ source("_energy/data-raw/01_compile_minnesota_7610_reporting_electricity.R")
 
 # run ctu ingestion scripts only when new data is received. Xcel in particular is
 # a heavy run time
-run_ctu_sources <- FALSE
+run_ctu_sources <- TRUE
 
 if (run_ctu_sources) {
   # Utility data requests
