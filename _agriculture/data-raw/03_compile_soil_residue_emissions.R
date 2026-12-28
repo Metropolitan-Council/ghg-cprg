@@ -5,7 +5,7 @@ cprg_county <- readRDS("_meta/data/cprg_county.RDS")
 crops <- read_rds("_agriculture/data/county_crop_production.rds")
 ctu_crops <- read_rds("_agriculture/data/ctu_usda_crop_data.rds")
 
-ag_constants <- readRDS("_agriculture/data/ag_constants_formatted.rds")
+ag_constants <- readRDS("_agriculture/data/ag_constants.rds")
 ## convert to named vector for easier indexing
 ag_constants_vec <- ag_constants %>%
   select(short_text, value) %>%

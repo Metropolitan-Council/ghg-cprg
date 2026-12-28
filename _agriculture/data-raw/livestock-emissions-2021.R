@@ -10,7 +10,7 @@ manure_ch4 <- read_csv("_agriculture/data-raw/manure-ch4.csv")
 nex <- read_csv("_agriculture/data-raw/ag_nex.csv")
 
 # formatted files
-ag_constants <- readRDS("_agriculture/data/ag_constants_formatted.rds")
+ag_constants <- readRDS("_agriculture/data/ag_constants.rds")
 
 ## convert to named vector for easier indexing
 ag_constants_vec <- ag_constants %>%

@@ -18,9 +18,9 @@ ag_fertilizer <- read_csv("_agriculture/data-raw/ag_fertilizer.csv")
 # code should be revamped throughout to use the formatted
 # ag constants data for cleaner analysis, but for now using at end of script
 # formatted files
-ag_constants_formatted <- readRDS("_agriculture/data/ag_constants_formatted.rds")
+ag_constants <- readRDS("_agriculture/data/ag_constants.rds")
 ## convert to named vector for easier indexing
-ag_constants_vec <- ag_constants_formatted %>%
+ag_constants_vec <- ag_constants %>%
   select(short_text, value) %>%
   tibble::deframe()
 
@@ -53,7 +53,7 @@ usda_survey <- tidyUSDA::getQuickstat(
 
 ### extracting crops with conversions from EPA tool
 ### (corn and soy will likely account for >90% of emissions)
-### this is now more neatly presented in ag_constants_formatted
+### this is now more neatly presented in ag_constants
 ### but code needs to be rewritten
 crop_conversions <- left_join(
   ag_constants[28:44, 1:3] %>%

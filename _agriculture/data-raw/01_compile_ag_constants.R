@@ -244,7 +244,7 @@ animal_Bo <- data.frame( # max potential emissions (m3 CH4/kg VS)
   ) %>%
   filter(!is.na(value))
 
-ag_constants_formatted <- bind_rows(
+ag_constants <- bind_rows(
   general_constants,
   soil_plant_constants,
   soil_animal_constants,
@@ -258,10 +258,10 @@ ag_constants_formatted <- bind_rows(
 ag_constants_meta <-
   tibble::tribble(
     ~"Column", ~"Class", ~"Description",
-    "value", class(ag_constants_formatted$value), "Multiplier constant for agricultural emissions calculations",
-    "description", class(ag_constants_formatted$description), "Description of use case for multiplier constant",
-    "short_text", class(ag_constants_formatted$short_text), "Syntax friendly classifier for coding"
+    "value", class(ag_constants$value), "Multiplier constant for agricultural emissions calculations",
+    "description", class(ag_constants$description), "Description of use case for multiplier constant",
+    "short_text", class(ag_constants$short_text), "Syntax friendly classifier for coding"
   )
 
-saveRDS(ag_constants_formatted, "./_agriculture/data/ag_constants.rds")
+saveRDS(ag_constants, "./_agriculture/data/ag_constants.rds")
 saveRDS(ag_constants_meta, "./_agriculture/data/ag_constants_meta.rds")
