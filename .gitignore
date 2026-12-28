@@ -1535,3 +1535,21 @@ _waste/data-raw/solid_waste/w-sw1-39.xlsx
 
 
 .Renviron
+
+_meta/data-raw/ghg_inventory_2018.csv
+
+_meta/data-raw/mpca_ag_inv.csv
+
+_meta/data-raw/mpca_comm_inv.csv
+
+_meta/data-raw/mpca_elec_inv.csv
+
+_meta/data-raw/mpca_ind_inv.csv
+
+_meta/data-raw/mpca_res_inv.csv
+
+_meta/data-raw/mpca_tran_inv.csv
+
+_meta/data-raw/mpca_waste_inv.csv
+
+_meta/data-raw/state-ghg-inventory.csv
