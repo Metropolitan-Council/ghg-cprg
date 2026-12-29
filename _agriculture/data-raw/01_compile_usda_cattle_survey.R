@@ -38,7 +38,7 @@ usda_survey <- tidyUSDA::getQuickstat(
 ### pull out usable data
 usda_cattle <- usda_survey %>%
   filter(
-    !state_name == "WISCONSIN" & county_name == "WASHINGTON",
+    !(state_name == "WISCONSIN" & county_name == "WASHINGTON"),
     # exclude missing values, this omits Ramsey county
     # (the UofM has some cattle, but this is low importance)
     !is.na(Value),
