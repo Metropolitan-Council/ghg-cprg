@@ -1,4 +1,4 @@
-# Industrial
+# Industrial {#sec-industrial-energy}
 ```{r include=FALSE}
 knitr::opts_chunk$set(
   echo = FALSE,
