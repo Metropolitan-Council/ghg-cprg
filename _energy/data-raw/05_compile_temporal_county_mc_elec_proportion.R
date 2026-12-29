@@ -38,7 +38,7 @@ ctu_elec <- readRDS("_energy/data/_ctu_electricity_emissions.RDS")
 
 # ── County activity data ──────────────────────────────────────────────────────
 
-county_mwh <- readRDS(here::here("_energy", "data", "county_elec_activity.RDS")) %>%
+county_mwh <- readRDS(here::here("_energy/data/county_elec_activity.RDS")) %>%
   select(
     emissions_year,
     county_name,
@@ -164,10 +164,10 @@ county_elec_emissions <- county_mwh_activity %>%
 
 write_rds(
   county_mwh_activity,
-  here("_energy", "data", "county_elec_activity_by_sector.RDS")
+  here("_energy/data/county_elec_activity_by_sector.RDS")
 )
 
 write_rds(
   county_elec_emissions,
-  here("_energy", "data", "county_elec_emissions_by_sector.RDS")
+  here("_energy/data/county_elec_emissions_by_sector.RDS")
 )

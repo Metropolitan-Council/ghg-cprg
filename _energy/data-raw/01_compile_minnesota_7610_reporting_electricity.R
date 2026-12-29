@@ -313,7 +313,7 @@ elec_7610 <- elec_7610_raw %>%
 #     so drop GRE rows in these counties for all years.
 #   - Hennepin, Sherburne, Chisago: GRE also carries other members here
 #     (Wright-Hennepin, MVEC, East Central), so subtract Connexus's own
-#     same-year filing from GRE while GRE still included Connexus.
+#     same-year filing from GRE while GRE still including Connexus.
 
 gre_connexus_drop_counties <- c("Anoka", "Ramsey", "Washington")
 gre_connexus_net_counties <- c("Hennepin", "Sherburne", "Chisago")
@@ -357,8 +357,7 @@ elec_7610 <- elec_7610 %>%
 # --- manual gap-fills ---------------------------------------------------------
 # Elk River Municipal Utilities (Sherburne County) — not in 7610 system for
 # all years. 2021 value sourced from their published annual financial report.
-# Source: pg 54, https://www.ermumn.com/application/files/3316/5668/9846/
-#         2021_Annual_Financial_Report.pdf
+# Source: pg 54, https://www.ermumn.com/application/files/3316/5668/9846/2021_Annual_Financial_Report.pdf
 
 elk_river_fills <- tribble(
   ~county_code, ~county_name, ~value_activity, ~utility_name, ~emissions_year, ~entity_id, ~data_source,

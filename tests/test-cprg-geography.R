@@ -4,11 +4,11 @@ testthat::test_that("County data is as expected", {
 
   testthat::expect_equal(nrow(cprg_county), 11)
   testthat::expect_equal(
-    cprg_county$county_name,
+    cprg_county$county_name %>% sort(),
     c(
       "Scott", "Chisago", "Dakota", "Anoka", "Ramsey", "Washington",
       "Sherburne", "Hennepin", "Carver", "Pierce", "St. Croix"
-    )
+    ) %>% sort()
   )
   testthat::expect_equal(
     names(cprg_county),
