@@ -28,12 +28,15 @@ solid_waste_ctu <- solid_waste %>%
     factor_source,
     units_activity,
     units_emissions
-  ) %>% 
-  summarize(value_activity = sum(ctu_value_activity),
-            value_emissions = sum(ctu_value_emissions)) %>% 
+  ) %>%
+  summarize(
+    value_activity = sum(ctu_value_activity),
+    value_emissions = sum(ctu_value_emissions),
+    .groups = "keep"
+  ) %>%
   ungroup()
 
-solid_waste_ctu_meta <- 
+solid_waste_ctu_meta <-
   tibble::tribble(
     ~"Column", ~"Class", ~"Description",
     "gnis", class(solid_waste_ctu$gnis), "8-digit CTU code",
