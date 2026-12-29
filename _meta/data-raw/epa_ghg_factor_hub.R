@@ -1,5 +1,6 @@
 # 10 tables
 source("R/_load_pkgs.R")
+source("_energy/data-raw/cornerstone_egrid.R")
 # Table 1: Stationary Combustion -----
 #
 # Source:
@@ -412,7 +413,7 @@ egrid <- readxl::read_xlsx("_meta/data-raw/ghg-emission-factors-hub-2021.xlsx",
 
 # Time series eGRID as a separate object
 # Define the years available in the dataset and manually inout real values
-eGRID_years <- c(2005, 2007, 2009, 2010, 2012, 2014, 2016, 2018, 2019, 2020, 2021, 2022, 2023, 2024)
+eGRID_years <- c(2005, 2007, 2009, 2010, 2012, 2014, 2016, 2018, 2019, 2020, 2021, 2022, 2023)
 egrid2005_to_2024 <- tibble::tibble(
   eGrid_Subregion = rep("MROW (MRO West)", length(eGRID_years) * 3), # Repeat for all rows
   factor_type = rep("Total output", length(eGRID_years) * 3), # Repeat for all rows
@@ -420,18 +421,46 @@ egrid2005_to_2024 <- tibble::tibble(
   per_unit = rep("MWh", length(eGRID_years) * 3), # Repeat for all rows
   value = c(
     # CO2 values
-    1821.84, 1722.67, 1628.60, 1536.36, 1425.15, 1365.1, 1238.8, 1239.8, 1098.4, 979.5, 995.8, 936.5, 920, 862.63,
+    1821.84, 1722.67, 1628.60, 1536.36, 1425.15, 1365.1, 1238.8, 1239.8, 1098.4, 979.5, 995.8, 936.5, 920,
     # CH4 values (converted from GWh to MWh where applicable)
-    28 / 1000, 28.97 / 1000, 28.80 / 1000, 28.53 / 1000, 27.60 / 1000, 161.4 / 1000, 0.115, 0.138, 0.119, 0.104, 0.107, 0.102, 0.097, 0.089,
+    28 / 1000, 28.97 / 1000, 28.80 / 1000, 28.53 / 1000, 27.60 / 1000, 161.4 / 1000, 0.115, 0.138, 0.119, 0.104, 0.107, 0.102, 0.097,
     # N2O values (converted from GWh to MWh where applicable)
-    30.71 / 1000, 29.19 / 1000, 27.79 / 1000, 26.29 / 1000, 24.26 / 1000, 23.3 / 1000, 0.020, 0.020, 0.017, 0.015, 0.015, 0.015, 0.014, 0.013
+    30.71 / 1000, 29.19 / 1000, 27.79 / 1000, 26.29 / 1000, 24.26 / 1000, 23.3 / 1000, 0.020, 0.020, 0.017, 0.015, 0.015, 0.015, 0.014
   ),
   Year = rep(eGRID_years, times = 3), # Repeat each year for each emission
-  Source = paste("EPA eGRID", rep(eGRID_years, times = 3)) # Add source for each emission/year
+  Source = paste("EPA eGRID", rep(eGRID_years, times = 3))
 )
 
+cornerstone_rates_2024 <- readRDS("_energy/data/cornerstone_rates.rds") %>%
+  filter(
+    eGrid_Subregion == "MROW (MRO West)",
+    Year == 2024,
+    rate_type == "kg/MWh",
+    per_unit == "MWh",
+    gas_label %in% c("CO2", "CH4", "N2O")
+  ) %>%
+  transmute(
+    eGrid_Subregion,
+    factor_type = "Total output",
+    emission = paste("lb", gas_label),
+    per_unit,
+    value = lb_per_unit,
+    Year,
+    Source
+  )
+
+stopifnot(
+  "Cornerstone 2024 must contain one finite rate per gas" =
+    nrow(cornerstone_rates_2024) == 3 &&
+      n_distinct(cornerstone_rates_2024$emission) == 3 &&
+      all(is.finite(cornerstone_rates_2024$value)) &&
+      all(!is.na(cornerstone_rates_2024$Source) & nzchar(cornerstone_rates_2024$Source))
+)
+
+egrid2005_to_2024 <- bind_rows(egrid2005_to_2024, cornerstone_rates_2024)
+
 # Define the full range of years
-full_years <- seq(min(eGRID_years), max(eGRID_years))
+full_years <- seq(min(egrid2005_to_2024$Year), max(egrid2005_to_2024$Year))
 
 # Expand the dataset to include all years for each emission type
 expanded_data <- egrid2005_to_2024 %>%

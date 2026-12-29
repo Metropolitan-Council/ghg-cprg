@@ -242,9 +242,9 @@ $$
 \text{Emissions}_{\text{county,sector}} = \text{MWh delivered} \times \text{Emission Factor (MT CO}_2\text{e / MWh)}
 $$
 
-The eGRID emissions factor is subregion-specific, reflecting the generation mix in the Midwest Reliability Organization West region. It includes CO~2~, CH~4~, and N~2~O components, converted to CO~2~e using IPCC AR5 100-year global warming potentials. Importantly, the eGRID factor changes annually as the grid mix evolves — coal retirements and wind additions reduce the factor over time, which drives much of the observed decline in electricity emissions since 2005.
+The eGRID emissions factor is subregion-specific, reflecting the generation mix in the Midwest Reliability Organization West region. It includes CO~2~, CH~4~, and N~2~O components, converted to CO~2~e using IPCC AR5 100-year global warming potentials. Importantly, the eGRID factor changes annually as the grid mix evolves — coal retirements and wind additions reduce the factor over time, which drives much of the observed decline in electricity emissions since 2005.  
 
-EPA had not released eGRID2024 as of this inventory update. The 2024 MROW factor is taken from an independent run of EPA's open-source eGRID production code, which reproduces EPA's published eGRID2023 values for 2023. It will be replaced with the official eGRID2024 values when released.
+EPA had not released eGRID2024 as of this inventory update. 2024 values come from Cornerstone Sustainability Data Initiative's run of EPA's open-source eGRID production code and will be replaced when EPA publishes eGRID2024 [@cornerstone_egrid2024].
 
 This inventory uses a location-based accounting approach per the GPC protocol: emissions are attributed based on the average grid mix of the subregion where electricity is consumed, without adjusting for renewable energy certificates (RECs) or other market-based instruments.
 

@@ -13,6 +13,9 @@ rm(list = ls())
 run_setup <- TRUE
 
 if (run_setup) {
+  # Cornerstone Sustainability Data Initiative eGRID 2024 data for MROW subregion
+  source("_energy/data-raw/cornerstone_egrid.R")
+
   # Utility service territory layers and CTU x utility intersections
   # Outputs: MN_elecUtils.RDS, MN_fed_natGasUtils.RDS,
   #          ctu_elec_utility_intersect.RDS, ctu_ng_utility_intersect.RDS

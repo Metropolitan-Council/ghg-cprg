@@ -1553,3 +1553,5 @@ _meta/data-raw/mpca_tran_inv.csv
 _meta/data-raw/mpca_waste_inv.csv
 
 _meta/data-raw/state-ghg-inventory.csv
+
+_energy/data-raw/egrid2024_data_metric.xlsxdownload=1

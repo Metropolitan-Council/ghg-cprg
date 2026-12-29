@@ -29,7 +29,7 @@ hookaddcap()
 
 Note for solid waste, the global warming potentials used to calculate CO~2~e are sourced AR4, not AR5, like the rest of our inventory. However, documentation for the EPA WARM tool [@usepaWARMManagementPractices2019], indicates that the differences in total CO~2~e emissions is negligible. 
 
-All EPA Emission Factor Hub values were pulled from an Excel workbook downloaded from the EPA website. Values were processed in [epa_ghg_factor_hub.R](data-raw/epa_ghg_factor_hub.R). 
+EPA Emission Factor Hub values were pulled from an Excel workbook downloaded from the EPA website. The 2024 electricity time-series rates use Cornerstone Sustainability Data Initiative eGRID data [@cornerstone_egrid2024]. Values were processed in [epa_ghg_factor_hub.R](data-raw/epa_ghg_factor_hub.R).
 
 
 ```{r tbl-egrid}
