@@ -89,7 +89,7 @@ usda_census_operations <- usda_census_ops_raw %>%
 ### operation-size bin, e.g. "INVENTORY OF TURKEYS: (1 TO 1,999 HEAD)"
 usda_census_size_classes <- usda_census_ops_raw %>%
   filter(
-    stringr::str_detect(domain_desc, "^INVENTORY OF"),
+    stringr::str_detect(domain_desc, "^INVENTORY"),
     county_name %in% counties
   ) %>%
   separate_wider_delim(short_desc,

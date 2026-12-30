@@ -41,7 +41,10 @@ usda_census_agg <- usda_census %>%
   filter(
     # first avoid including non-targeted labels
     # as there is a lot of nesting and redundancy
-    domain_desc == "TOTAL", !is.na(Value),
+    # Suppressed "(D)" census values come back as NA. Keep those rows so
+    # they're flagged; they're set to 0 here and estimated from operation
+    # counts in 02_extend_usda_census_data.R
+    domain_desc == "TOTAL",
     short_desc %in% c(
       "CATTLE, (EXCL COWS) - INVENTORY",
       "CATTLE, ON FEED - INVENTORY",
@@ -67,7 +70,7 @@ usda_census_agg <- usda_census %>%
       )
   ) %>%
   group_by(year, county_name, livestock_type) %>%
-  summarise(head_count = sum(Value))
+  summarise(suppressed = any(is.na(Value)), head_count = sum(Value))
 
 ### subtract feedlot calves from total calves
 usda_census_corrected <- left_join(usda_census_agg,
@@ -77,7 +80,7 @@ usda_census_corrected <- left_join(usda_census_agg,
     summarise(feedlot_sum = sum(head_count)),
   by = c("year", "county_name")
 ) %>%
-  mutate(head_count = ifelse(livestock_type == "Calves", head_count - feedlot_sum, head_count)) %>%
+  mutate(head_count = ifelse(livestock_type == "Calves", head_count - replace_na(feedlot_sum, 0), head_count)) %>%
   dplyr::select(-feedlot_sum)
 
 ### interpolate between census years for all animal types
@@ -91,7 +94,8 @@ census_interpolated <- left_join(
   ),
   usda_census_corrected
 ) %>%
-  # override census years to be 0 if livestock-county combo is missing
+  # override census years to be 0 if livestock-county combo is missing or
+  # suppressed (suppressed values are estimated in 02_extend_usda_census_data.R)
   mutate(head_count = if_else(year %in% c(2002, 2007, 2012, 2017, 2022) &
     is.na(head_count), 0, head_count)) %>%
   group_by(county_name, livestock_type) %>%
@@ -101,8 +105,13 @@ census_interpolated <- left_join(
     # following the group_by
     head_count = zoo::na.approx(head_count, na.rm = FALSE),
     # marking whether values are from the census or interpolation
-    data_type = ifelse(year %in% c(2002, 2007, 2012, 2017, 2022), "census", "interpolated")
-  )
+    data_type = case_when(
+      year %in% c(2002, 2007, 2012, 2017, 2022) & suppressed %in% TRUE ~ "census_suppressed",
+      year %in% c(2002, 2007, 2012, 2017, 2022) ~ "census",
+      TRUE ~ "interpolated"
+    )
+  ) %>%
+  select(-suppressed)
 
 
 #### Poultry ####
@@ -132,7 +141,8 @@ usda_poultry <- tidyUSDA::getQuickstat(
 ### rename and aggregate
 usda_poultry_agg <- usda_poultry %>%
   filter(
-    domain_desc == "TOTAL", !is.na(Value),
+    # suppressed "(D)" values kept and flagged, as for mammals above
+    domain_desc == "TOTAL",
     short_desc %in% c(
       "CHICKENS, BROILERS - INVENTORY",
       "CHICKENS, LAYERS - INVENTORY",
@@ -153,7 +163,7 @@ usda_poultry_agg <- usda_poultry %>%
       )
   ) %>%
   group_by(year, county_name, livestock_type) %>%
-  summarise(head_count = sum(Value))
+  summarise(suppressed = any(is.na(Value)), head_count = sum(Value))
 
 
 ### interpolate between census years for all animal types
@@ -170,13 +180,18 @@ poultry_interpolated <- left_join( # this creates an empty grid of all desired y
   ),
   usda_poultry_agg
 ) %>% # merged with our populated census data, it creates NAs wherever data is missing
-  mutate(head_count = if_else(year %in% c(2002, 2007, 2012, 2017, 2022) & is.na(head_count), 0, head_count)) %>% # override census years to be 0 if livestock-county combo is missing
+  mutate(head_count = if_else(year %in% c(2002, 2007, 2012, 2017, 2022) & is.na(head_count), 0, head_count)) %>% # override census years to be 0 if livestock-county combo is missing or suppressed (estimated in 02)
   group_by(county_name, livestock_type) %>%
   arrange(year) %>%
   mutate(
     head_count = zoo::na.approx(head_count, na.rm = FALSE), # this function linearly interpolates NAs between known values, following the group_by
-    data_type = ifelse(year %in% c(2002, 2007, 2012, 2017, 2022), "census", "interpolated") # marking whether values are from the census or interpolation
-  )
+    data_type = case_when(
+      year %in% c(2002, 2007, 2012, 2017, 2022) & suppressed %in% TRUE ~ "census_suppressed",
+      year %in% c(2002, 2007, 2012, 2017, 2022) ~ "census",
+      TRUE ~ "interpolated"
+    )
+  ) %>%
+  select(-suppressed)
 
 
 ## stack mammals and poultry
@@ -193,7 +208,7 @@ livestock_census_meta <-
     "county_name", class(livestock_interpolated$county_name), "County name",
     "livestock_type", class(livestock_interpolated$livestock_type), "Livestock classification",
     "head_count", class(livestock_interpolated$head_count), "Number of individual (heads) of livestock type",
-    "data_type", class(livestock_interpolated$data_type), "Data source: interpolated is linear interpolation between census years",
+    "data_type", class(livestock_interpolated$data_type), "Data source: census; census_suppressed is a suppressed census value set to 0 (estimated in 02_extend_usda_census_data.R); interpolated is linear interpolation between census years",
   )
 
 saveRDS(livestock_interpolated, "./_agriculture/data/usda_census_data.rds")
