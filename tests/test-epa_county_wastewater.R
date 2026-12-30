@@ -5,6 +5,7 @@
 
 county_ww <- readRDS(file.path(here::here(), "_waste/data/county_wastewater_emissions.rds"))
 ctu_ww <- readRDS(file.path(here::here(), "_waste/data/ctu_wastewater_emissions.rds"))
+source(file.path(here::here(), "R/global_warming_potential.R"))
 
 testthat::test_that("wastewater years are complete and contiguous", {
   years <- sort(unique(county_ww$emissions_year))
