@@ -389,7 +389,7 @@ fig_list <- lapply(seq_along(counties_ordered), function(i) {
       stackgroup = "one",
       showlegend = (i == 1),
       customdata = ~category,
-      hovertemplate = ~paste0(
+      hovertemplate = ~ paste0(
         cty, " County<br>",
         "Year: %{x}<br>",
         "%{customdata}: %{y:,.0f} MCF<br>",
@@ -413,8 +413,7 @@ fig_list <- lapply(seq_along(counties_ordered), function(i) {
         "<extra></extra>"
       )
     ) %>%
-        plotly_layout() %>%
-
+    plotly_layout() %>%
     layout(
       xaxis = list(
         showticklabels = i > length(counties_ordered) - 2

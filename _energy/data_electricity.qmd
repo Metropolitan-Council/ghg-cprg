@@ -482,8 +482,10 @@ fig_list <- lapply(seq_along(counties_ordered), function(i) {
         x = 0.5, y = 1.05,
         xanchor = "center", yanchor = "bottom",
         showarrow = FALSE,
-        font = list(size = 14,
-        family = "Arial Narrow")
+        font = list(
+          size = 14,
+          family = "Arial Narrow"
+        )
       )
     )
 
