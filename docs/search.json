@@ -1066,7 +1066,7 @@
     "href": "changelog.html",
     "title": "Appendix I — Release notes",
     "section": "",
-    "text": "v2.1.0 (September 2025)\nCCAP Release - coming soon",
+    "text": "I.1 December 2026",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>I</span>  <span class='chapter-title'>Release notes</span>"
@@ -1125,6 +1125,28 @@
     "crumbs": [
       "Appendices",
       "References"
+    ]
+  },
+  {
+    "objectID": "changelog.html#december-2026",
+    "href": "changelog.html#december-2026",
+    "title": "Appendix I — Release notes",
+    "section": "",
+    "text": "I.1.1 Energy\n\nElectricity, propane, and natural gas are extended through 2024. 2025 is partial, held back because MERC’s 2025 7610 filing is missing, ACS 2025 data is unavailable for household propane use, and GHGRP data is stalled at 2024 indefinitely.\nPower plant gas now comes from EIA instead of GHGRP due to the latter’s likely stoppage. New download scripts for EIA-860 and EIA-923. EIA-923 power plant gas replaces GHGRP, which adds plants GHGRP missed (Shakopee Energy Park, Inver Hills) and better discriminates between natural gas used for energy generation vs secondary use at power plants. Point sources are subtracted only in years they’re inside the 7610 totals.\nCTU-level 2024 values are a temporary forecast from 2021–23 county shares, and will be replaced when utility CTU data are acquired. This required building a county_building natural gas object to prevent variation from large emitters influencing CTUs. Residential propane is a carried forward from 2023 for now as it’s 2024 uptake is gated by the CTU mmbtu modeling script.\nFixed the GRE co-op data. MVEC’s 7610 filings are now used directly in later years, and Wright-Hennepin is estimated from EIA-861 due to lack of data. Connexus double count is better accounted for, and GRE’s suspect 2022 and 2024 filings are filled from EIA.\nSupporting updates. eGRID 2024 MROW factors from an unofficial run of EPA’s eGRID code.\nCTU population extended through 2025 with Met Council annual estimates.\nMethods chapters rewritten to match, plus new run scripts for electricity and natural gas.",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Release notes</span>"
+    ]
+  },
+  {
+    "objectID": "changelog.html#v2.1.0-september-2025",
+    "href": "changelog.html#v2.1.0-september-2025",
+    "title": "Appendix I — Release notes",
+    "section": "v2.1.0 (September 2025)",
+    "text": "v2.1.0 (September 2025)\nCCAP Release - coming soon",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>I</span>  <span class='chapter-title'>Release notes</span>"
     ]
   }
 ]
