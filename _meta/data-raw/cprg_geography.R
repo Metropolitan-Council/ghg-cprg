@@ -273,7 +273,8 @@ cprg_ctu <- bind_rows(mn_ctu, wi_ctu) %>%
       "Non-Council Area",
       imagine_designation
     )
-  )
+  ) %>% 
+  filter(ctu_name != "Cannon Falls")
 
 
 cprg_ctu_meta <-
