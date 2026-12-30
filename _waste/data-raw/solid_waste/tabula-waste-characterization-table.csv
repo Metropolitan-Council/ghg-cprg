@@ -4,7 +4,7 @@ Newsprint (ONP),1.4%,1.1%,1.7%
 High Grade Office Paper,1.1%,0.7%,1.6%
 Magazines/Catalogs,0.7%,0.5%,1.0%
 Phone Books,0.1%,0.0%,0.3%
-"Gable Top/AsepticContainers/Cartons",0.3%,0.2%,0.4%
+"Gable Top/Aseptic Containers/Cartons",0.3%,0.2%,0.4%
 OCC and Kraft Bags,3.7%,3.1%,4.2%
 Boxboard,1.6%,1.4%,1.8%
 Compostable Paper,9.8%,8.7%,10.8%
@@ -14,7 +14,7 @@ Subtotal Paper,24.5%,22.4%,26.5%
 "",,,
 PLASTIC,,,
 "#1 PET Beverage Containers",0.8%,0.7%,0.9%
-"Other PET (e.g. jars andclamshells)",0.5%,0.5%,0.6%
+"Other PET (e.g. jars and clamshells)",0.5%,0.5%,0.6%
 HDPE Bottles/Jars,0.5%,0.4%,0.6%
 Other HDPE,0.6%,0.3%,0.8%
 PVC - #3,0.0%,0.0%,0.1%
@@ -51,7 +51,7 @@ Subtotal Glass,2.2%,1.6%,2.9%
 "",,,
 ELECTRONICS,,,
 Laptops,0.0%,0.0%,0.0%
-Computer Monitors,,"notfound",
+Computer Monitors,,"not found",
 Televisions,0.0%,0.0%,0.1%
 Printers,0.1%,0.0%,0.2%
 All Other Electronic Items,1.1%,0.7%,1.4%

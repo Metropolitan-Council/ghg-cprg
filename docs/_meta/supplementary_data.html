@@ -419,7 +419,7 @@ div.csl-indent {
 <section id="sec-factors" class="level2" data-number="A.1">
 <h2 data-number="A.1" class="anchored" data-anchor-id="sec-factors"><span class="header-section-number">A.1</span> Emissions factors</h2>
 <p>Note for solid waste, the global warming potentials used to calculate CO<sub>2</sub>e are sourced AR4, not AR5, like the rest of our inventory. However, documentation for the EPA WARM tool <span class="citation" data-cites="usepaWARMManagementPractices2019">(<a href="../references.html#ref-usepaWARMManagementPractices2019" role="doc-biblioref">USEPA 2019</a>)</span>, indicates that the differences in total CO<sub>2</sub>e emissions is negligible.</p>
-<p>All EPA Emission Factor Hub values were pulled from an Excel workbook downloaded from the EPA website. Values were processed in <a href="data-raw/epa_ghg_factor_hub.R">epa_ghg_factor_hub.R</a>.</p>
+<p>EPA Emission Factor Hub values were pulled from an Excel workbook downloaded from the EPA website. The 2024 electricity time-series rates use Cornerstone Sustainability Data Initiative eGRID data <span class="citation" data-cites="cornerstone_egrid2024">(<a href="../references.html#ref-cornerstone_egrid2024" role="doc-biblioref">Cornerstone Sustainability Data Initiative 2026</a>)</span>. Values were processed in <a href="data-raw/epa_ghg_factor_hub.R">epa_ghg_factor_hub.R</a>.</p>
 <div class="cell">
 <div id="tbl-egrid" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -428,23 +428,23 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
 </figcaption>
 <div aria-describedby="tbl-egrid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="xlhfwiipih" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xlhfwiipih table {
+<div id="xfjybkgvoo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#xfjybkgvoo table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xlhfwiipih thead, #xlhfwiipih tbody, #xlhfwiipih tfoot, #xlhfwiipih tr, #xlhfwiipih td, #xlhfwiipih th {
+#xfjybkgvoo thead, #xfjybkgvoo tbody, #xfjybkgvoo tfoot, #xfjybkgvoo tr, #xfjybkgvoo td, #xfjybkgvoo th {
   border-style: none;
 }
 
-#xlhfwiipih p {
+#xfjybkgvoo p {
   margin: 0;
   padding: 0;
 }
 
-#xlhfwiipih .gt_table {
+#xfjybkgvoo .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -470,12 +470,12 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-left-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_caption {
+#xfjybkgvoo .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xlhfwiipih .gt_title {
+#xfjybkgvoo .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -487,7 +487,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-bottom-width: 0;
 }
 
-#xlhfwiipih .gt_subtitle {
+#xfjybkgvoo .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -499,7 +499,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-top-width: 0;
 }
 
-#xlhfwiipih .gt_heading {
+#xfjybkgvoo .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -511,13 +511,13 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-right-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_bottom_border {
+#xfjybkgvoo .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_col_headings {
+#xfjybkgvoo .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -532,7 +532,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-right-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_col_heading {
+#xfjybkgvoo .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -552,7 +552,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   overflow-x: hidden;
 }
 
-#xlhfwiipih .gt_column_spanner_outer {
+#xfjybkgvoo .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -564,15 +564,15 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 4px;
 }
 
-#xlhfwiipih .gt_column_spanner_outer:first-child {
+#xfjybkgvoo .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xlhfwiipih .gt_column_spanner_outer:last-child {
+#xfjybkgvoo .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xlhfwiipih .gt_column_spanner {
+#xfjybkgvoo .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -584,11 +584,11 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   width: 100%;
 }
 
-#xlhfwiipih .gt_spanner_row {
+#xfjybkgvoo .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xlhfwiipih .gt_group_heading {
+#xfjybkgvoo .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -614,7 +614,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   text-align: left;
 }
 
-#xlhfwiipih .gt_empty_group_heading {
+#xfjybkgvoo .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -629,15 +629,15 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   vertical-align: middle;
 }
 
-#xlhfwiipih .gt_from_md > :first-child {
+#xfjybkgvoo .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xlhfwiipih .gt_from_md > :last-child {
+#xfjybkgvoo .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xlhfwiipih .gt_row {
+#xfjybkgvoo .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -656,7 +656,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   overflow-x: hidden;
 }
 
-#xlhfwiipih .gt_stub {
+#xfjybkgvoo .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -669,7 +669,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 5px;
 }
 
-#xlhfwiipih .gt_stub_row_group {
+#xfjybkgvoo .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -683,15 +683,15 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   vertical-align: top;
 }
 
-#xlhfwiipih .gt_row_group_first td {
+#xfjybkgvoo .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xlhfwiipih .gt_row_group_first th {
+#xfjybkgvoo .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xlhfwiipih .gt_summary_row {
+#xfjybkgvoo .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -701,16 +701,16 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 5px;
 }
 
-#xlhfwiipih .gt_first_summary_row {
+#xfjybkgvoo .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_first_summary_row.thick {
+#xfjybkgvoo .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xlhfwiipih .gt_last_summary_row {
+#xfjybkgvoo .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -720,7 +720,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-bottom-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_grand_summary_row {
+#xfjybkgvoo .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -730,7 +730,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 5px;
 }
 
-#xlhfwiipih .gt_first_grand_summary_row {
+#xfjybkgvoo .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -740,7 +740,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-top-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_last_grand_summary_row_top {
+#xfjybkgvoo .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -750,11 +750,11 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-bottom-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_striped {
+#xfjybkgvoo .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xlhfwiipih .gt_table_body {
+#xfjybkgvoo .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -763,7 +763,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-bottom-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_footnotes {
+#xfjybkgvoo .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -777,7 +777,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-right-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_footnote {
+#xfjybkgvoo .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -786,7 +786,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 5px;
 }
 
-#xlhfwiipih .gt_sourcenotes {
+#xfjybkgvoo .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -800,7 +800,7 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-right-color: #D3D3D3;
 }
 
-#xlhfwiipih .gt_sourcenote {
+#xfjybkgvoo .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -808,72 +808,72 @@ Table&nbsp;A.1: Electricity emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 5px;
 }
 
-#xlhfwiipih .gt_left {
+#xfjybkgvoo .gt_left {
   text-align: left;
 }
 
-#xlhfwiipih .gt_center {
+#xfjybkgvoo .gt_center {
   text-align: center;
 }
 
-#xlhfwiipih .gt_right {
+#xfjybkgvoo .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xlhfwiipih .gt_font_normal {
+#xfjybkgvoo .gt_font_normal {
   font-weight: normal;
 }
 
-#xlhfwiipih .gt_font_bold {
+#xfjybkgvoo .gt_font_bold {
   font-weight: bold;
 }
 
-#xlhfwiipih .gt_font_italic {
+#xfjybkgvoo .gt_font_italic {
   font-style: italic;
 }
 
-#xlhfwiipih .gt_super {
+#xfjybkgvoo .gt_super {
   font-size: 65%;
 }
 
-#xlhfwiipih .gt_footnote_marks {
+#xfjybkgvoo .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xlhfwiipih .gt_asterisk {
+#xfjybkgvoo .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xlhfwiipih .gt_indent_1 {
+#xfjybkgvoo .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xlhfwiipih .gt_indent_2 {
+#xfjybkgvoo .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xlhfwiipih .gt_indent_3 {
+#xfjybkgvoo .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xlhfwiipih .gt_indent_4 {
+#xfjybkgvoo .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xlhfwiipih .gt_indent_5 {
+#xfjybkgvoo .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xlhfwiipih .katex-display {
+#xfjybkgvoo .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xlhfwiipih div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#xfjybkgvoo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -941,23 +941,23 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
 </figcaption>
 <div aria-describedby="tbl-stationary-combustion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="gtdpnpfbbc" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#gtdpnpfbbc table {
+<div id="wysherroig" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#wysherroig table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#gtdpnpfbbc thead, #gtdpnpfbbc tbody, #gtdpnpfbbc tfoot, #gtdpnpfbbc tr, #gtdpnpfbbc td, #gtdpnpfbbc th {
+#wysherroig thead, #wysherroig tbody, #wysherroig tfoot, #wysherroig tr, #wysherroig td, #wysherroig th {
   border-style: none;
 }
 
-#gtdpnpfbbc p {
+#wysherroig p {
   margin: 0;
   padding: 0;
 }
 
-#gtdpnpfbbc .gt_table {
+#wysherroig .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -983,12 +983,12 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-left-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_caption {
+#wysherroig .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#gtdpnpfbbc .gt_title {
+#wysherroig .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1000,7 +1000,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-bottom-width: 0;
 }
 
-#gtdpnpfbbc .gt_subtitle {
+#wysherroig .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1012,7 +1012,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-top-width: 0;
 }
 
-#gtdpnpfbbc .gt_heading {
+#wysherroig .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1024,13 +1024,13 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-right-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_bottom_border {
+#wysherroig .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_col_headings {
+#wysherroig .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1045,7 +1045,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-right-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_col_heading {
+#wysherroig .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1065,7 +1065,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   overflow-x: hidden;
 }
 
-#gtdpnpfbbc .gt_column_spanner_outer {
+#wysherroig .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1077,15 +1077,15 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   padding-right: 4px;
 }
 
-#gtdpnpfbbc .gt_column_spanner_outer:first-child {
+#wysherroig .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#gtdpnpfbbc .gt_column_spanner_outer:last-child {
+#wysherroig .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#gtdpnpfbbc .gt_column_spanner {
+#wysherroig .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1097,11 +1097,11 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   width: 100%;
 }
 
-#gtdpnpfbbc .gt_spanner_row {
+#wysherroig .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#gtdpnpfbbc .gt_group_heading {
+#wysherroig .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1127,7 +1127,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   text-align: left;
 }
 
-#gtdpnpfbbc .gt_empty_group_heading {
+#wysherroig .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1142,15 +1142,15 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   vertical-align: middle;
 }
 
-#gtdpnpfbbc .gt_from_md > :first-child {
+#wysherroig .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#gtdpnpfbbc .gt_from_md > :last-child {
+#wysherroig .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#gtdpnpfbbc .gt_row {
+#wysherroig .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1169,7 +1169,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   overflow-x: hidden;
 }
 
-#gtdpnpfbbc .gt_stub {
+#wysherroig .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1182,7 +1182,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   padding-right: 5px;
 }
 
-#gtdpnpfbbc .gt_stub_row_group {
+#wysherroig .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1196,15 +1196,15 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   vertical-align: top;
 }
 
-#gtdpnpfbbc .gt_row_group_first td {
+#wysherroig .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#gtdpnpfbbc .gt_row_group_first th {
+#wysherroig .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#gtdpnpfbbc .gt_summary_row {
+#wysherroig .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1214,16 +1214,16 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   padding-right: 5px;
 }
 
-#gtdpnpfbbc .gt_first_summary_row {
+#wysherroig .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_first_summary_row.thick {
+#wysherroig .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#gtdpnpfbbc .gt_last_summary_row {
+#wysherroig .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1233,7 +1233,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-bottom-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_grand_summary_row {
+#wysherroig .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1243,7 +1243,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   padding-right: 5px;
 }
 
-#gtdpnpfbbc .gt_first_grand_summary_row {
+#wysherroig .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1253,7 +1253,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-top-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_last_grand_summary_row_top {
+#wysherroig .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1263,11 +1263,11 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-bottom-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_striped {
+#wysherroig .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#gtdpnpfbbc .gt_table_body {
+#wysherroig .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1276,7 +1276,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-bottom-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_footnotes {
+#wysherroig .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1290,7 +1290,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-right-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_footnote {
+#wysherroig .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1299,7 +1299,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   padding-right: 5px;
 }
 
-#gtdpnpfbbc .gt_sourcenotes {
+#wysherroig .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1313,7 +1313,7 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   border-right-color: #D3D3D3;
 }
 
-#gtdpnpfbbc .gt_sourcenote {
+#wysherroig .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1321,72 +1321,72 @@ Table&nbsp;A.2: Stationary combustion emission factors. 2021 EPA GHG Emission Fa
   padding-right: 5px;
 }
 
-#gtdpnpfbbc .gt_left {
+#wysherroig .gt_left {
   text-align: left;
 }
 
-#gtdpnpfbbc .gt_center {
+#wysherroig .gt_center {
   text-align: center;
 }
 
-#gtdpnpfbbc .gt_right {
+#wysherroig .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#gtdpnpfbbc .gt_font_normal {
+#wysherroig .gt_font_normal {
   font-weight: normal;
 }
 
-#gtdpnpfbbc .gt_font_bold {
+#wysherroig .gt_font_bold {
   font-weight: bold;
 }
 
-#gtdpnpfbbc .gt_font_italic {
+#wysherroig .gt_font_italic {
   font-style: italic;
 }
 
-#gtdpnpfbbc .gt_super {
+#wysherroig .gt_super {
   font-size: 65%;
 }
 
-#gtdpnpfbbc .gt_footnote_marks {
+#wysherroig .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#gtdpnpfbbc .gt_asterisk {
+#wysherroig .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#gtdpnpfbbc .gt_indent_1 {
+#wysherroig .gt_indent_1 {
   text-indent: 5px;
 }
 
-#gtdpnpfbbc .gt_indent_2 {
+#wysherroig .gt_indent_2 {
   text-indent: 10px;
 }
 
-#gtdpnpfbbc .gt_indent_3 {
+#wysherroig .gt_indent_3 {
   text-indent: 15px;
 }
 
-#gtdpnpfbbc .gt_indent_4 {
+#wysherroig .gt_indent_4 {
   text-indent: 20px;
 }
 
-#gtdpnpfbbc .gt_indent_5 {
+#wysherroig .gt_indent_5 {
   text-indent: 25px;
 }
 
-#gtdpnpfbbc .katex-display {
+#wysherroig .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#gtdpnpfbbc div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#wysherroig div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1530,23 +1530,23 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
 </figcaption>
 <div aria-describedby="tbl-waste-factors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="yzuicncycv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#yzuicncycv table {
+<div id="arpmvrosvr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#arpmvrosvr table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#yzuicncycv thead, #yzuicncycv tbody, #yzuicncycv tfoot, #yzuicncycv tr, #yzuicncycv td, #yzuicncycv th {
+#arpmvrosvr thead, #arpmvrosvr tbody, #arpmvrosvr tfoot, #arpmvrosvr tr, #arpmvrosvr td, #arpmvrosvr th {
   border-style: none;
 }
 
-#yzuicncycv p {
+#arpmvrosvr p {
   margin: 0;
   padding: 0;
 }
 
-#yzuicncycv .gt_table {
+#arpmvrosvr .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1572,12 +1572,12 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-left-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_caption {
+#arpmvrosvr .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#yzuicncycv .gt_title {
+#arpmvrosvr .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1589,7 +1589,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-bottom-width: 0;
 }
 
-#yzuicncycv .gt_subtitle {
+#arpmvrosvr .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1601,7 +1601,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-top-width: 0;
 }
 
-#yzuicncycv .gt_heading {
+#arpmvrosvr .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1613,13 +1613,13 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-right-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_bottom_border {
+#arpmvrosvr .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_col_headings {
+#arpmvrosvr .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1634,7 +1634,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-right-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_col_heading {
+#arpmvrosvr .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1654,7 +1654,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   overflow-x: hidden;
 }
 
-#yzuicncycv .gt_column_spanner_outer {
+#arpmvrosvr .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1666,15 +1666,15 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 4px;
 }
 
-#yzuicncycv .gt_column_spanner_outer:first-child {
+#arpmvrosvr .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#yzuicncycv .gt_column_spanner_outer:last-child {
+#arpmvrosvr .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#yzuicncycv .gt_column_spanner {
+#arpmvrosvr .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1686,11 +1686,11 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   width: 100%;
 }
 
-#yzuicncycv .gt_spanner_row {
+#arpmvrosvr .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#yzuicncycv .gt_group_heading {
+#arpmvrosvr .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1716,7 +1716,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   text-align: left;
 }
 
-#yzuicncycv .gt_empty_group_heading {
+#arpmvrosvr .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1731,15 +1731,15 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   vertical-align: middle;
 }
 
-#yzuicncycv .gt_from_md > :first-child {
+#arpmvrosvr .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#yzuicncycv .gt_from_md > :last-child {
+#arpmvrosvr .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#yzuicncycv .gt_row {
+#arpmvrosvr .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1758,7 +1758,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   overflow-x: hidden;
 }
 
-#yzuicncycv .gt_stub {
+#arpmvrosvr .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1771,7 +1771,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 5px;
 }
 
-#yzuicncycv .gt_stub_row_group {
+#arpmvrosvr .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1785,15 +1785,15 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   vertical-align: top;
 }
 
-#yzuicncycv .gt_row_group_first td {
+#arpmvrosvr .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#yzuicncycv .gt_row_group_first th {
+#arpmvrosvr .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#yzuicncycv .gt_summary_row {
+#arpmvrosvr .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1803,16 +1803,16 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 5px;
 }
 
-#yzuicncycv .gt_first_summary_row {
+#arpmvrosvr .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_first_summary_row.thick {
+#arpmvrosvr .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#yzuicncycv .gt_last_summary_row {
+#arpmvrosvr .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1822,7 +1822,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-bottom-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_grand_summary_row {
+#arpmvrosvr .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1832,7 +1832,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 5px;
 }
 
-#yzuicncycv .gt_first_grand_summary_row {
+#arpmvrosvr .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1842,7 +1842,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-top-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_last_grand_summary_row_top {
+#arpmvrosvr .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1852,11 +1852,11 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-bottom-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_striped {
+#arpmvrosvr .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#yzuicncycv .gt_table_body {
+#arpmvrosvr .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1865,7 +1865,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-bottom-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_footnotes {
+#arpmvrosvr .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1879,7 +1879,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-right-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_footnote {
+#arpmvrosvr .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1888,7 +1888,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 5px;
 }
 
-#yzuicncycv .gt_sourcenotes {
+#arpmvrosvr .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1902,7 +1902,7 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   border-right-color: #D3D3D3;
 }
 
-#yzuicncycv .gt_sourcenote {
+#arpmvrosvr .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1910,72 +1910,72 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
   padding-right: 5px;
 }
 
-#yzuicncycv .gt_left {
+#arpmvrosvr .gt_left {
   text-align: left;
 }
 
-#yzuicncycv .gt_center {
+#arpmvrosvr .gt_center {
   text-align: center;
 }
 
-#yzuicncycv .gt_right {
+#arpmvrosvr .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#yzuicncycv .gt_font_normal {
+#arpmvrosvr .gt_font_normal {
   font-weight: normal;
 }
 
-#yzuicncycv .gt_font_bold {
+#arpmvrosvr .gt_font_bold {
   font-weight: bold;
 }
 
-#yzuicncycv .gt_font_italic {
+#arpmvrosvr .gt_font_italic {
   font-style: italic;
 }
 
-#yzuicncycv .gt_super {
+#arpmvrosvr .gt_super {
   font-size: 65%;
 }
 
-#yzuicncycv .gt_footnote_marks {
+#arpmvrosvr .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#yzuicncycv .gt_asterisk {
+#arpmvrosvr .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#yzuicncycv .gt_indent_1 {
+#arpmvrosvr .gt_indent_1 {
   text-indent: 5px;
 }
 
-#yzuicncycv .gt_indent_2 {
+#arpmvrosvr .gt_indent_2 {
   text-indent: 10px;
 }
 
-#yzuicncycv .gt_indent_3 {
+#arpmvrosvr .gt_indent_3 {
   text-indent: 15px;
 }
 
-#yzuicncycv .gt_indent_4 {
+#arpmvrosvr .gt_indent_4 {
   text-indent: 20px;
 }
 
-#yzuicncycv .gt_indent_5 {
+#arpmvrosvr .gt_indent_5 {
   text-indent: 25px;
 }
 
-#yzuicncycv .katex-display {
+#arpmvrosvr .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#yzuicncycv div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#arpmvrosvr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2066,8 +2066,8 @@ Table&nbsp;A.3: Solid waste emission factors. 2021 EPA GHG Emission Factor Hub, 
 <div id="fig-gross-emissions-rates-historical" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-gross-emissions-rates-historical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="plotly html-widget html-fill-item" id="htmlwidget-169f77c7ca125ced0906" style="width:95%;height:60%;"></div>
-<script type="application/json" data-for="htmlwidget-169f77c7ca125ced0906">{"x":{"visdat":{"ab2476a8355f":["function () ","plotlyVisDat"]},"cur_data":"ab2476a8355f","attrs":{"ab2476a8355f":{"x":{},"y":{},"mode":"lines+markers","marker":{"size":10},"hoverinfo":"text","hovertext":{},"color":{},"colors":"Dark2","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":50,"l":50,"t":80,"r":50,"pad":0.5},"barmode":"group","title":{"text":"Gross transportation emissions rates","font":{"family":"Arial Narrow","size":24},"align":"left","x":0,"y":1.1499999999999999,"xref":"paper","yref":"paper"},"annotations":[{"text":"Compiled EPA emissions for all vehicle types, DOT annual vehicle miles traveled","font":{"family":"Arial Narrow","size":16},"align":"left","x":0,"y":1.0800000000000001,"xref":"paper","yref":"paper","showarrow":false}],"legend":{"title":{"text":"County","font":{"family":"Arial Narrow","size":20}},"font":{"family":"Arial Narrow","size":14},"orientation":"h","y":-0.34999999999999998},"yaxis":{"domain":[0,1],"automargin":true,"title":"","tickfont":{"family":"Arial Narrow","size":16}},"yaxis2":{"title":{"text":"Grams CO<sub>2<\/sub>e per vehicle mile traveled","font":{"family":"Arial Narrow","size":20}},"tickfont":{"family":"Arial Narrow","size":16}},"yaxis3":{"title":{"text":"Grams CO<sub>2<\/sub>e per vehicle mile traveled","font":{"family":"Arial Narrow","size":20}},"tickfont":{"family":"Arial Narrow","size":16}},"yaxis4":{"title":{"text":"Grams CO<sub>2<\/sub>e per vehicle mile traveled","font":{"family":"Arial Narrow","size":20}},"tickfont":{"family":"Arial Narrow","size":16}},"xaxis":{"domain":[0,1],"automargin":true,"tickfont":{"family":"Arial Narrow","size":16},"title":""},"xaxis2":{"tickfont":{"family":"Arial Narrow","size":16},"title":{"text":"Year","font":{"family":"Arial Narrow","size":24}}},"xaxis3":{"tickfont":{"family":"Arial Narrow","size":16},"title":{"text":"Year","font":{"family":"Arial Narrow","size":24}}},"xaxis4":{"tickfont":{"family":"Arial Narrow","size":16},"title":{"text":"Year","font":{"family":"Arial Narrow","size":24}}},"hovermode":"closest","hoverdistance":"10","hoverlabel":{"font":{"size":18,"family":"Arial Narrow","color":"#FFFFFF"},"stroke":["#666666","#666666","#666666","#666666"],"padding":{"l":5,"r":5,"b":5,"t":5}},"showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displaylogo":false,"modeBarButtonsToRemove":["drawopenpath","lasso","editInChartStudio","sendDataToCloud","zoom2d","pan2d"]},"data":[{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[544.04999999999995,539.75699999999995,548.70799999999997,559.85299999999995,544.82299999999998,532.81299999999999,521.54600000000005,504.51499999999999,498.29199999999997,487.99299999999999,504.98700000000002,503.66199999999998,553.27200000000005],"mode":"lines+markers","marker":{"color":"rgba(27,158,119,1)","size":10,"line":{"color":"rgba(27,158,119,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Anoka County, 2010 <br>544 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2011 <br>540 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2012 <br>549 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2013 <br>560 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2014 <br>545 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2015 <br>533 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2016 <br>522 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2017 <br>505 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2018 <br>498 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2019 <br>488 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2020 <br>505 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2021 <br>504 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2022 <br>553 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Anoka","textfont":{"color":"rgba(27,158,119,1)"},"error_y":{"color":"rgba(27,158,119,1)"},"error_x":{"color":"rgba(27,158,119,1)"},"line":{"color":"rgba(27,158,119,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[583.91200000000003,587.62699999999995,604.20500000000004,556.41800000000001,538.90200000000004,532.149,513.67600000000004,497.22000000000003,489.24799999999999,480.262,506.69799999999998,500.35199999999998,546.54999999999995],"mode":"lines+markers","marker":{"color":"rgba(183,120,48,1)","size":10,"line":{"color":"rgba(183,120,48,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Carver County, 2010 <br>584 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2011 <br>588 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2012 <br>604 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2013 <br>556 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2014 <br>539 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2015 <br>532 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2016 <br>514 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2017 <br>497 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2018 <br>489 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2019 <br>480 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2020 <br>507 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2021 <br>500 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2022 <br>547 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Carver","textfont":{"color":"rgba(183,120,48,1)"},"error_y":{"color":"rgba(183,120,48,1)"},"error_x":{"color":"rgba(183,120,48,1)"},"line":{"color":"rgba(183,120,48,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[570.60900000000004,558.39300000000003,580.17600000000004,553.97699999999998,539.78599999999994,526.26700000000005,517.35699999999997,493.32799999999997,487.13200000000001,480.89999999999998,502.62900000000002,499.74200000000002,534.11699999999996],"mode":"lines+markers","marker":{"color":"rgba(190,102,87,1)","size":10,"line":{"color":"rgba(190,102,87,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Chisago County, 2010 <br>571 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2011 <br>558 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2012 <br>580 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2013 <br>554 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2014 <br>540 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2015 <br>526 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2016 <br>517 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2017 <br>493 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2018 <br>487 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2019 <br>481 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2020 <br>503 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2021 <br>500 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2022 <br>534 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Chisago","textfont":{"color":"rgba(190,102,87,1)"},"error_y":{"color":"rgba(190,102,87,1)"},"error_x":{"color":"rgba(190,102,87,1)"},"line":{"color":"rgba(190,102,87,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[541.75099999999998,533.41999999999996,542.35799999999995,538.32899999999995,528.15099999999995,514.79300000000001,501.00599999999997,488.59199999999998,478.60000000000002,473.63299999999998,507.69999999999999,508.34800000000001,531.47500000000002],"mode":"lines+markers","marker":{"color":"rgba(132,108,175,1)","size":10,"line":{"color":"rgba(132,108,175,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Dakota County, 2010 <br>542 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2011 <br>533 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2012 <br>542 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2013 <br>538 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2014 <br>528 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2015 <br>515 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2016 <br>501 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2017 <br>489 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2018 <br>479 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2019 <br>474 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2020 <br>508 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2021 <br>508 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2022 <br>531 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Dakota","textfont":{"color":"rgba(132,108,175,1)"},"error_y":{"color":"rgba(132,108,175,1)"},"error_x":{"color":"rgba(132,108,175,1)"},"line":{"color":"rgba(132,108,175,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[513.09500000000003,507.20299999999997,503.06400000000002,512.75999999999999,505.03800000000001,499.03699999999998,496.40300000000002,489.55399999999997,483.62799999999999,474.51499999999999,514.14499999999998,518.65300000000002,541.00800000000004],"mode":"lines+markers","marker":{"color":"rgba(212,66,146,1)","size":10,"line":{"color":"rgba(212,66,146,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Hennepin County, 2010 <br>513 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2011 <br>507 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2012 <br>503 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2013 <br>513 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2014 <br>505 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2015 <br>499 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2016 <br>496 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2017 <br>490 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2018 <br>484 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2019 <br>475 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2020 <br>514 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2021 <br>519 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2022 <br>541 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Hennepin","textfont":{"color":"rgba(212,66,146,1)"},"error_y":{"color":"rgba(212,66,146,1)"},"error_x":{"color":"rgba(212,66,146,1)"},"line":{"color":"rgba(212,66,146,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[529.15999999999997,489.83999999999997,507.74900000000002,469.52300000000002,458.08499999999998,456.839,486.83600000000001,455.899,442.69400000000002,428.84500000000003,505.76100000000002,506.55099999999999,500.30700000000002],"mode":"lines+markers","marker":{"color":"rgba(178,125,93,1)","size":10,"line":{"color":"rgba(178,125,93,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Pierce County, 2010 <br>529 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2011 <br>490 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2012 <br>508 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2013 <br>470 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2014 <br>458 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2015 <br>457 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2016 <br>487 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2017 <br>456 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2018 <br>443 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2019 <br>429 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2020 <br>506 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2021 <br>507 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2022 <br>500 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Pierce","textfont":{"color":"rgba(178,125,93,1)"},"error_y":{"color":"rgba(178,125,93,1)"},"error_x":{"color":"rgba(178,125,93,1)"},"line":{"color":"rgba(178,125,93,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[522.34400000000005,516.59199999999998,517.82100000000003,532.59500000000003,533.05600000000004,526.24599999999998,525.072,506.911,503.02499999999998,493.41899999999998,562.226,569.46000000000004,565.74900000000002],"mode":"lines+markers","marker":{"color":"rgba(131,168,26,1)","size":10,"line":{"color":"rgba(131,168,26,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Ramsey County, 2010 <br>522 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2011 <br>517 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2012 <br>518 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2013 <br>533 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2014 <br>533 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2015 <br>526 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2016 <br>525 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2017 <br>507 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2018 <br>503 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2019 <br>493 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2020 <br>562 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2021 <br>569 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2022 <br>566 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Ramsey","textfont":{"color":"rgba(131,168,26,1)"},"error_y":{"color":"rgba(131,168,26,1)"},"error_x":{"color":"rgba(131,168,26,1)"},"line":{"color":"rgba(131,168,26,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[561.38499999999999,550.81799999999998,554.47000000000003,532.45000000000005,528.28200000000004,521.55700000000002,509.68400000000003,486.392,477.69200000000001,472.279,516.29700000000003,504.32299999999998,565.02700000000004],"mode":"lines+markers","marker":{"color":"rgba(218,171,6,1)","size":10,"line":{"color":"rgba(218,171,6,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Scott County, 2010 <br>561 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2011 <br>551 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2012 <br>554 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2013 <br>532 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2014 <br>528 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2015 <br>522 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2016 <br>510 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2017 <br>486 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2018 <br>478 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2019 <br>472 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2020 <br>516 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2021 <br>504 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2022 <br>565 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Scott","textfont":{"color":"rgba(218,171,6,1)"},"error_y":{"color":"rgba(218,171,6,1)"},"error_x":{"color":"rgba(218,171,6,1)"},"line":{"color":"rgba(218,171,6,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[515.99000000000001,514.18499999999995,535.12400000000002,513.28300000000002,507.23700000000002,500.142,496.81,494.33699999999999,501.423,497.62099999999998,513.52700000000004,508.10899999999998,534.35299999999995],"mode":"lines+markers","marker":{"color":"rgba(191,139,24,1)","size":10,"line":{"color":"rgba(191,139,24,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Sherburne County, 2010 <br>516 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2011 <br>514 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2012 <br>535 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2013 <br>513 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2014 <br>507 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2015 <br>500 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2016 <br>497 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2017 <br>494 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2018 <br>501 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2019 <br>498 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2020 <br>514 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2021 <br>508 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2022 <br>534 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Sherburne","textfont":{"color":"rgba(191,139,24,1)"},"error_y":{"color":"rgba(191,139,24,1)"},"error_x":{"color":"rgba(191,139,24,1)"},"line":{"color":"rgba(191,139,24,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[546.13999999999999,557.43799999999999,582.12599999999998,523.59000000000003,521.20000000000005,515.63900000000001,509.22300000000001,500.95100000000002,491.91300000000001,485.91800000000001,672.43499999999995,683.62400000000002,645.61500000000001],"mode":"lines+markers","marker":{"color":"rgba(149,113,56,1)","size":10,"line":{"color":"rgba(149,113,56,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["St. Croix County, 2010 <br>546 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2011 <br>557 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2012 <br>582 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2013 <br>524 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2014 <br>521 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2015 <br>516 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2016 <br>509 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2017 <br>501 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2018 <br>492 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2019 <br>486 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2020 <br>672 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2021 <br>684 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2022 <br>646 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"St. Croix","textfont":{"color":"rgba(149,113,56,1)"},"error_y":{"color":"rgba(149,113,56,1)"},"error_x":{"color":"rgba(149,113,56,1)"},"line":{"color":"rgba(149,113,56,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[546.88300000000004,537.23900000000003,550.16899999999998,545.87699999999995,520.76499999999999,513.91600000000005,503.91399999999999,490.5,483.089,473.44900000000001,502.75799999999998,497.42700000000002,525.78700000000003],"mode":"lines+markers","marker":{"color":"rgba(102,102,102,1)","size":10,"line":{"color":"rgba(102,102,102,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Washington County, 2010 <br>547 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2011 <br>537 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2012 <br>550 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2013 <br>546 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2014 <br>521 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2015 <br>514 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2016 <br>504 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2017 <br>490 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2018 <br>483 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2019 <br>473 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2020 <br>503 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2021 <br>497 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2022 <br>526 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Washington","textfont":{"color":"rgba(102,102,102,1)"},"error_y":{"color":"rgba(102,102,102,1)"},"error_x":{"color":"rgba(102,102,102,1)"},"line":{"color":"rgba(102,102,102,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-d4cdbac003cfda942fcd" style="width:95%;height:60%;"></div>
+<script type="application/json" data-for="htmlwidget-d4cdbac003cfda942fcd">{"x":{"visdat":{"1023c4100db7":["function () ","plotlyVisDat"]},"cur_data":"1023c4100db7","attrs":{"1023c4100db7":{"x":{},"y":{},"mode":"lines+markers","marker":{"size":10},"hoverinfo":"text","hovertext":{},"color":{},"colors":"Dark2","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":50,"l":50,"t":80,"r":50,"pad":0.5},"barmode":"group","title":{"text":"Gross transportation emissions rates","font":{"family":"Arial Narrow","size":24},"align":"left","x":0,"y":1.1499999999999999,"xref":"paper","yref":"paper"},"annotations":[{"text":"Compiled EPA emissions for all vehicle types, DOT annual vehicle miles traveled","font":{"family":"Arial Narrow","size":16},"align":"left","x":0,"y":1.0800000000000001,"xref":"paper","yref":"paper","showarrow":false}],"legend":{"title":{"text":"County","font":{"family":"Arial Narrow","size":20}},"font":{"family":"Arial Narrow","size":14},"orientation":"h","y":-0.34999999999999998},"yaxis":{"domain":[0,1],"automargin":true,"title":"","tickfont":{"family":"Arial Narrow","size":16}},"yaxis2":{"title":{"text":"Grams CO<sub>2<\/sub>e per vehicle mile traveled","font":{"family":"Arial Narrow","size":20}},"tickfont":{"family":"Arial Narrow","size":16}},"yaxis3":{"title":{"text":"Grams CO<sub>2<\/sub>e per vehicle mile traveled","font":{"family":"Arial Narrow","size":20}},"tickfont":{"family":"Arial Narrow","size":16}},"yaxis4":{"title":{"text":"Grams CO<sub>2<\/sub>e per vehicle mile traveled","font":{"family":"Arial Narrow","size":20}},"tickfont":{"family":"Arial Narrow","size":16}},"xaxis":{"domain":[0,1],"automargin":true,"tickfont":{"family":"Arial Narrow","size":16},"title":""},"xaxis2":{"tickfont":{"family":"Arial Narrow","size":16},"title":{"text":"Year","font":{"family":"Arial Narrow","size":24}}},"xaxis3":{"tickfont":{"family":"Arial Narrow","size":16},"title":{"text":"Year","font":{"family":"Arial Narrow","size":24}}},"xaxis4":{"tickfont":{"family":"Arial Narrow","size":16},"title":{"text":"Year","font":{"family":"Arial Narrow","size":24}}},"hovermode":"closest","hoverdistance":"10","hoverlabel":{"font":{"size":18,"family":"Arial Narrow","color":"#FFFFFF"},"stroke":["#666666","#666666","#666666","#666666"],"padding":{"l":5,"r":5,"b":5,"t":5}},"showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displaylogo":false,"modeBarButtonsToRemove":["drawopenpath","lasso","editInChartStudio","sendDataToCloud","zoom2d","pan2d"]},"data":[{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[544.04999999999995,539.75699999999995,548.70799999999997,559.85299999999995,544.82299999999998,532.81299999999999,521.54600000000005,504.51499999999999,498.29199999999997,487.99299999999999,504.98700000000002,503.66199999999998,553.27200000000005],"mode":"lines+markers","marker":{"color":"rgba(27,158,119,1)","size":10,"line":{"color":"rgba(27,158,119,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Anoka County, 2010 <br>544 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2011 <br>540 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2012 <br>549 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2013 <br>560 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2014 <br>545 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2015 <br>533 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2016 <br>522 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2017 <br>505 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2018 <br>498 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2019 <br>488 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2020 <br>505 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2021 <br>504 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Anoka County, 2022 <br>553 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Anoka","textfont":{"color":"rgba(27,158,119,1)"},"error_y":{"color":"rgba(27,158,119,1)"},"error_x":{"color":"rgba(27,158,119,1)"},"line":{"color":"rgba(27,158,119,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[583.91200000000003,587.62699999999995,604.20500000000004,556.41800000000001,538.90200000000004,532.149,513.67600000000004,497.22000000000003,489.24799999999999,480.262,506.69799999999998,500.35199999999998,546.54999999999995],"mode":"lines+markers","marker":{"color":"rgba(183,120,48,1)","size":10,"line":{"color":"rgba(183,120,48,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Carver County, 2010 <br>584 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2011 <br>588 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2012 <br>604 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2013 <br>556 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2014 <br>539 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2015 <br>532 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2016 <br>514 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2017 <br>497 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2018 <br>489 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2019 <br>480 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2020 <br>507 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2021 <br>500 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Carver County, 2022 <br>547 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Carver","textfont":{"color":"rgba(183,120,48,1)"},"error_y":{"color":"rgba(183,120,48,1)"},"error_x":{"color":"rgba(183,120,48,1)"},"line":{"color":"rgba(183,120,48,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[570.60900000000004,558.39300000000003,580.17600000000004,553.97699999999998,539.78599999999994,526.26700000000005,517.35699999999997,493.32799999999997,487.13200000000001,480.89999999999998,502.62900000000002,499.74200000000002,534.11699999999996],"mode":"lines+markers","marker":{"color":"rgba(190,102,87,1)","size":10,"line":{"color":"rgba(190,102,87,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Chisago County, 2010 <br>571 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2011 <br>558 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2012 <br>580 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2013 <br>554 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2014 <br>540 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2015 <br>526 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2016 <br>517 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2017 <br>493 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2018 <br>487 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2019 <br>481 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2020 <br>503 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2021 <br>500 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Chisago County, 2022 <br>534 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Chisago","textfont":{"color":"rgba(190,102,87,1)"},"error_y":{"color":"rgba(190,102,87,1)"},"error_x":{"color":"rgba(190,102,87,1)"},"line":{"color":"rgba(190,102,87,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[541.75099999999998,533.41999999999996,542.35799999999995,538.32899999999995,528.15099999999995,514.79300000000001,501.00599999999997,488.59199999999998,478.60000000000002,473.63299999999998,507.69999999999999,508.34800000000001,531.47500000000002],"mode":"lines+markers","marker":{"color":"rgba(132,108,175,1)","size":10,"line":{"color":"rgba(132,108,175,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Dakota County, 2010 <br>542 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2011 <br>533 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2012 <br>542 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2013 <br>538 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2014 <br>528 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2015 <br>515 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2016 <br>501 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2017 <br>489 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2018 <br>479 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2019 <br>474 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2020 <br>508 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2021 <br>508 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Dakota County, 2022 <br>531 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Dakota","textfont":{"color":"rgba(132,108,175,1)"},"error_y":{"color":"rgba(132,108,175,1)"},"error_x":{"color":"rgba(132,108,175,1)"},"line":{"color":"rgba(132,108,175,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[513.09500000000003,507.20299999999997,503.06400000000002,512.75999999999999,505.03800000000001,499.03699999999998,496.40300000000002,489.55399999999997,483.62799999999999,474.51499999999999,514.14499999999998,518.65300000000002,541.00800000000004],"mode":"lines+markers","marker":{"color":"rgba(212,66,146,1)","size":10,"line":{"color":"rgba(212,66,146,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Hennepin County, 2010 <br>513 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2011 <br>507 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2012 <br>503 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2013 <br>513 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2014 <br>505 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2015 <br>499 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2016 <br>496 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2017 <br>490 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2018 <br>484 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2019 <br>475 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2020 <br>514 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2021 <br>519 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Hennepin County, 2022 <br>541 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Hennepin","textfont":{"color":"rgba(212,66,146,1)"},"error_y":{"color":"rgba(212,66,146,1)"},"error_x":{"color":"rgba(212,66,146,1)"},"line":{"color":"rgba(212,66,146,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[529.15999999999997,489.83999999999997,507.74900000000002,469.52300000000002,458.08499999999998,456.839,486.83600000000001,455.899,442.69400000000002,428.84500000000003,505.76100000000002,506.55099999999999,500.30700000000002],"mode":"lines+markers","marker":{"color":"rgba(178,125,93,1)","size":10,"line":{"color":"rgba(178,125,93,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Pierce County, 2010 <br>529 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2011 <br>490 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2012 <br>508 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2013 <br>470 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2014 <br>458 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2015 <br>457 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2016 <br>487 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2017 <br>456 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2018 <br>443 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2019 <br>429 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2020 <br>506 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2021 <br>507 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Pierce County, 2022 <br>500 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Pierce","textfont":{"color":"rgba(178,125,93,1)"},"error_y":{"color":"rgba(178,125,93,1)"},"error_x":{"color":"rgba(178,125,93,1)"},"line":{"color":"rgba(178,125,93,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[522.34400000000005,516.59199999999998,517.82100000000003,532.59500000000003,533.05600000000004,526.24599999999998,525.072,506.911,503.02499999999998,493.41899999999998,562.226,569.46000000000004,565.74900000000002],"mode":"lines+markers","marker":{"color":"rgba(131,168,26,1)","size":10,"line":{"color":"rgba(131,168,26,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Ramsey County, 2010 <br>522 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2011 <br>517 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2012 <br>518 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2013 <br>533 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2014 <br>533 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2015 <br>526 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2016 <br>525 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2017 <br>507 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2018 <br>503 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2019 <br>493 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2020 <br>562 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2021 <br>569 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Ramsey County, 2022 <br>566 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Ramsey","textfont":{"color":"rgba(131,168,26,1)"},"error_y":{"color":"rgba(131,168,26,1)"},"error_x":{"color":"rgba(131,168,26,1)"},"line":{"color":"rgba(131,168,26,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[561.38499999999999,550.81799999999998,554.47000000000003,532.45000000000005,528.28200000000004,521.55700000000002,509.68400000000003,486.392,477.69200000000001,472.279,516.29700000000003,504.32299999999998,565.02700000000004],"mode":"lines+markers","marker":{"color":"rgba(218,171,6,1)","size":10,"line":{"color":"rgba(218,171,6,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Scott County, 2010 <br>561 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2011 <br>551 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2012 <br>554 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2013 <br>532 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2014 <br>528 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2015 <br>522 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2016 <br>510 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2017 <br>486 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2018 <br>478 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2019 <br>472 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2020 <br>516 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2021 <br>504 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Scott County, 2022 <br>565 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Scott","textfont":{"color":"rgba(218,171,6,1)"},"error_y":{"color":"rgba(218,171,6,1)"},"error_x":{"color":"rgba(218,171,6,1)"},"line":{"color":"rgba(218,171,6,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[515.99000000000001,514.18499999999995,535.12400000000002,513.28300000000002,507.23700000000002,500.142,496.81,494.33699999999999,501.423,497.62099999999998,513.52700000000004,508.10899999999998,534.35299999999995],"mode":"lines+markers","marker":{"color":"rgba(191,139,24,1)","size":10,"line":{"color":"rgba(191,139,24,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Sherburne County, 2010 <br>516 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2011 <br>514 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2012 <br>535 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2013 <br>513 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2014 <br>507 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2015 <br>500 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2016 <br>497 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2017 <br>494 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2018 <br>501 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2019 <br>498 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2020 <br>514 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2021 <br>508 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Sherburne County, 2022 <br>534 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Sherburne","textfont":{"color":"rgba(191,139,24,1)"},"error_y":{"color":"rgba(191,139,24,1)"},"error_x":{"color":"rgba(191,139,24,1)"},"line":{"color":"rgba(191,139,24,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[546.13999999999999,557.43799999999999,582.12599999999998,523.59000000000003,521.20000000000005,515.63900000000001,509.22300000000001,500.95100000000002,491.91300000000001,485.91800000000001,672.43499999999995,683.62400000000002,645.61500000000001],"mode":"lines+markers","marker":{"color":"rgba(149,113,56,1)","size":10,"line":{"color":"rgba(149,113,56,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["St. Croix County, 2010 <br>546 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2011 <br>557 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2012 <br>582 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2013 <br>524 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2014 <br>521 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2015 <br>516 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2016 <br>509 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2017 <br>501 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2018 <br>492 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2019 <br>486 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2020 <br>672 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2021 <br>684 Grams CO<sub>2<\/sub>e per vehicle mile traveled","St. Croix County, 2022 <br>646 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"St. Croix","textfont":{"color":"rgba(149,113,56,1)"},"error_y":{"color":"rgba(149,113,56,1)"},"error_x":{"color":"rgba(149,113,56,1)"},"line":{"color":"rgba(149,113,56,1)"},"xaxis":"x","yaxis":"y","frame":null},{"x":[2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022],"y":[546.88300000000004,537.23900000000003,550.16899999999998,545.87699999999995,520.76499999999999,513.91600000000005,503.91399999999999,490.5,483.089,473.44900000000001,502.75799999999998,497.42700000000002,525.78700000000003],"mode":"lines+markers","marker":{"color":"rgba(102,102,102,1)","size":10,"line":{"color":"rgba(102,102,102,1)"}},"hoverinfo":["text","text","text","text","text","text","text","text","text","text","text","text","text"],"hovertext":["Washington County, 2010 <br>547 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2011 <br>537 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2012 <br>550 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2013 <br>546 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2014 <br>521 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2015 <br>514 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2016 <br>504 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2017 <br>490 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2018 <br>483 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2019 <br>473 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2020 <br>503 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2021 <br>497 Grams CO<sub>2<\/sub>e per vehicle mile traveled","Washington County, 2022 <br>526 Grams CO<sub>2<\/sub>e per vehicle mile traveled"],"type":"scatter","name":"Washington","textfont":{"color":"rgba(102,102,102,1)"},"error_y":{"color":"rgba(102,102,102,1)"},"error_x":{"color":"rgba(102,102,102,1)"},"line":{"color":"rgba(102,102,102,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gross-emissions-rates-historical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;A.1: Gross emissions rates, 2010-2022
@@ -2085,23 +2085,23 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
 </figcaption>
 <div aria-describedby="tbl-emissions-rates-forecast-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="wxhksnjgst" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#wxhksnjgst table {
+<div id="unadpupnxu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#unadpupnxu table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#wxhksnjgst thead, #wxhksnjgst tbody, #wxhksnjgst tfoot, #wxhksnjgst tr, #wxhksnjgst td, #wxhksnjgst th {
+#unadpupnxu thead, #unadpupnxu tbody, #unadpupnxu tfoot, #unadpupnxu tr, #unadpupnxu td, #unadpupnxu th {
   border-style: none;
 }
 
-#wxhksnjgst p {
+#unadpupnxu p {
   margin: 0;
   padding: 0;
 }
 
-#wxhksnjgst .gt_table {
+#unadpupnxu .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2127,12 +2127,12 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-left-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_caption {
+#unadpupnxu .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#wxhksnjgst .gt_title {
+#unadpupnxu .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2144,7 +2144,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-bottom-width: 0;
 }
 
-#wxhksnjgst .gt_subtitle {
+#unadpupnxu .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2156,7 +2156,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-top-width: 0;
 }
 
-#wxhksnjgst .gt_heading {
+#unadpupnxu .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2168,13 +2168,13 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-right-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_bottom_border {
+#unadpupnxu .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_col_headings {
+#unadpupnxu .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2189,7 +2189,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-right-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_col_heading {
+#unadpupnxu .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2209,7 +2209,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   overflow-x: hidden;
 }
 
-#wxhksnjgst .gt_column_spanner_outer {
+#unadpupnxu .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2221,15 +2221,15 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   padding-right: 4px;
 }
 
-#wxhksnjgst .gt_column_spanner_outer:first-child {
+#unadpupnxu .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#wxhksnjgst .gt_column_spanner_outer:last-child {
+#unadpupnxu .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#wxhksnjgst .gt_column_spanner {
+#unadpupnxu .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2241,11 +2241,11 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   width: 100%;
 }
 
-#wxhksnjgst .gt_spanner_row {
+#unadpupnxu .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#wxhksnjgst .gt_group_heading {
+#unadpupnxu .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2271,7 +2271,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   text-align: left;
 }
 
-#wxhksnjgst .gt_empty_group_heading {
+#unadpupnxu .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2286,15 +2286,15 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   vertical-align: middle;
 }
 
-#wxhksnjgst .gt_from_md > :first-child {
+#unadpupnxu .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#wxhksnjgst .gt_from_md > :last-child {
+#unadpupnxu .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#wxhksnjgst .gt_row {
+#unadpupnxu .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2313,7 +2313,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   overflow-x: hidden;
 }
 
-#wxhksnjgst .gt_stub {
+#unadpupnxu .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2326,7 +2326,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   padding-right: 5px;
 }
 
-#wxhksnjgst .gt_stub_row_group {
+#unadpupnxu .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2340,15 +2340,15 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   vertical-align: top;
 }
 
-#wxhksnjgst .gt_row_group_first td {
+#unadpupnxu .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#wxhksnjgst .gt_row_group_first th {
+#unadpupnxu .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#wxhksnjgst .gt_summary_row {
+#unadpupnxu .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2358,16 +2358,16 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   padding-right: 5px;
 }
 
-#wxhksnjgst .gt_first_summary_row {
+#unadpupnxu .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_first_summary_row.thick {
+#unadpupnxu .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#wxhksnjgst .gt_last_summary_row {
+#unadpupnxu .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2377,7 +2377,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-bottom-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_grand_summary_row {
+#unadpupnxu .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2387,7 +2387,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   padding-right: 5px;
 }
 
-#wxhksnjgst .gt_first_grand_summary_row {
+#unadpupnxu .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2397,7 +2397,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-top-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_last_grand_summary_row_top {
+#unadpupnxu .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2407,11 +2407,11 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-bottom-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_striped {
+#unadpupnxu .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#wxhksnjgst .gt_table_body {
+#unadpupnxu .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2420,7 +2420,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-bottom-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_footnotes {
+#unadpupnxu .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2434,7 +2434,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-right-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_footnote {
+#unadpupnxu .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2443,7 +2443,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   padding-right: 5px;
 }
 
-#wxhksnjgst .gt_sourcenotes {
+#unadpupnxu .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2457,7 +2457,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   border-right-color: #D3D3D3;
 }
 
-#wxhksnjgst .gt_sourcenote {
+#unadpupnxu .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2465,72 +2465,72 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
   padding-right: 5px;
 }
 
-#wxhksnjgst .gt_left {
+#unadpupnxu .gt_left {
   text-align: left;
 }
 
-#wxhksnjgst .gt_center {
+#unadpupnxu .gt_center {
   text-align: center;
 }
 
-#wxhksnjgst .gt_right {
+#unadpupnxu .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#wxhksnjgst .gt_font_normal {
+#unadpupnxu .gt_font_normal {
   font-weight: normal;
 }
 
-#wxhksnjgst .gt_font_bold {
+#unadpupnxu .gt_font_bold {
   font-weight: bold;
 }
 
-#wxhksnjgst .gt_font_italic {
+#unadpupnxu .gt_font_italic {
   font-style: italic;
 }
 
-#wxhksnjgst .gt_super {
+#unadpupnxu .gt_super {
   font-size: 65%;
 }
 
-#wxhksnjgst .gt_footnote_marks {
+#unadpupnxu .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#wxhksnjgst .gt_asterisk {
+#unadpupnxu .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#wxhksnjgst .gt_indent_1 {
+#unadpupnxu .gt_indent_1 {
   text-indent: 5px;
 }
 
-#wxhksnjgst .gt_indent_2 {
+#unadpupnxu .gt_indent_2 {
   text-indent: 10px;
 }
 
-#wxhksnjgst .gt_indent_3 {
+#unadpupnxu .gt_indent_3 {
   text-indent: 15px;
 }
 
-#wxhksnjgst .gt_indent_4 {
+#unadpupnxu .gt_indent_4 {
   text-indent: 20px;
 }
 
-#wxhksnjgst .gt_indent_5 {
+#unadpupnxu .gt_indent_5 {
   text-indent: 25px;
 }
 
-#wxhksnjgst .katex-display {
+#unadpupnxu .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#wxhksnjgst div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#unadpupnxu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2603,7 +2603,7 @@ Table&nbsp;A.4: Forecasted annual gross emissions rates by county, 2050
 <td class="gt_row gt_left gt_striped" headers="County">Sherburne</td>
 <td class="gt_row gt_left gt_striped" headers="VMT data source">RTDM</td>
 <td class="gt_row gt_left gt_striped" headers="Emissions data source">Expected change in emissions in similar county</td>
-<td class="gt_row gt_right gt_striped" headers="Grams CO₂e per vehicle mile traveled">390.897</td>
+<td class="gt_row gt_right gt_striped" headers="Grams CO₂e per vehicle mile traveled">390.898</td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_left" headers="County">Washington</td>
@@ -2672,7 +2672,7 @@ Table&nbsp;A.5: Global Warming Potential (GWP) values
 </figcaption>
 <div aria-describedby="tbl-gwp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="ljdoqqujsh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="fnbnwmmvik" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   
   
 <table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false" data-bgcolor="#FFFFFF">
@@ -2748,7 +2748,7 @@ Table&nbsp;A.6: County geography metadata
 </figcaption>
 <div aria-describedby="tbl-cprg-county-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="xvzjloyrzw" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="luxybxwhgv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   
   
 <table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false" data-bgcolor="#FFFFFF">
@@ -2818,7 +2818,7 @@ Table&nbsp;A.7: County population metadata
 </figcaption>
 <div aria-describedby="tbl-cprg-population-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="yvjviuscqh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="pxndnyoidg" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   
   
 <table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false" data-bgcolor="#FFFFFF">
@@ -2833,7 +2833,7 @@ Table&nbsp;A.7: County population metadata
 <tr class="odd" style="border-style: none;">
 <td class="gt_row gt_left" headers="Column" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">geoid</td>
 <td class="gt_row gt_left" headers="Class" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">character</td>
-<td class="gt_row gt_left" headers="Description" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">Five digit county GEOID</td>
+<td class="gt_row gt_left" headers="Description" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">County GEOID. 5 digit.</td>
 </tr>
 <tr class="even" style="border-style: none;">
 <td class="gt_row gt_left gt_striped" headers="Column" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; background-color: rgba(128, 128, 128, 0.05);" data-valign="middle" data-bgcolor="rgba(128, 128, 128, 0.05)">county_name</td>
@@ -2883,7 +2883,7 @@ Table&nbsp;A.8: City geography metadata
 </figcaption>
 <div aria-describedby="tbl-cprg-ctu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<div id="knqbnipzrv" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<div id="sfrnsatyte" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
   
   
 <table class="gt_table cell caption-top table table-sm table-striped small" data-quarto-bootstrap="false" data-bgcolor="#FFFFFF">
@@ -2917,7 +2917,7 @@ Table&nbsp;A.8: City geography metadata
 </tr>
 <tr class="odd" style="border-style: none;">
 <td class="gt_row gt_left" headers="Column" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">geometry</td>
-<td class="gt_row gt_left" headers="Class" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">sfc_MULTIPOLYGON</td>
+<td class="gt_row gt_left" headers="Class" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">sfc_GEOMETRY</td>
 <td class="gt_row gt_left" headers="Description" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">Simple feature geometry</td>
 </tr>
 <tr class="even" style="border-style: none;">
@@ -2955,6 +2955,11 @@ Table&nbsp;A.8: City geography metadata
 <td class="gt_row gt_left gt_striped" headers="Class" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; background-color: rgba(128, 128, 128, 0.05);" data-valign="middle" data-bgcolor="rgba(128, 128, 128, 0.05)">logical</td>
 <td class="gt_row gt_left gt_striped" headers="Description" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; background-color: rgba(128, 128, 128, 0.05);" data-valign="middle" data-bgcolor="rgba(128, 128, 128, 0.05)">Whether county is included in the CPRG area</td>
 </tr>
+<tr class="odd" style="border-style: none;">
+<td class="gt_row gt_left" headers="Column" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">geometry</td>
+<td class="gt_row gt_left" headers="Class" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">sfc_MULTIPOLYGON</td>
+<td class="gt_row gt_left" headers="Description" style="text-align: left; border-style: none; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden;" data-valign="middle">Simple feature geometry</td>
+</tr>
 </tbody>
 </table>
 
@@ -2968,6 +2973,9 @@ Table&nbsp;A.8: City geography metadata
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
+<div id="ref-cornerstone_egrid2024" class="csl-entry" role="listitem">
+Cornerstone Sustainability Data Initiative. 2026. <span>“eGRID2024.”</span> Cornerstone Sustainability Data Initiative. <a href="https://doi.org/10.5281/zenodo.18968658">https://doi.org/10.5281/zenodo.18968658</a>.
+</div>
 <div id="ref-ipccAR62021" class="csl-entry" role="listitem">
 IPCC. 2023. <em>Climate Change 2021 – the Physical Science Basis: Working Group i Contribution to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change</em>. 1st ed. Cambridge University Press. <a href="https://doi.org/10.1017/9781009157896">https://doi.org/10.1017/9781009157896</a>.
 </div>

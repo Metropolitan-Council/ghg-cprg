@@ -16,7 +16,7 @@ cprg_city <- readRDS("_meta/data/cprg_ctu.RDS")
 
 
 # download city level emissions -----
-download.file("https://gds-files.nrel.gov/slope/ghg_emissions_baseline.zip",
+download.file("https://mapfiles.nlr.gov/slope/ghg_emissions_baseline.zip",
   destfile = "_meta/data-raw/nrel_slope/emissions/ghg_emissions_baseline.zip"
 )
 # unzip

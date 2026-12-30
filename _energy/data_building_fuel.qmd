@@ -20,10 +20,10 @@ seven_county <- c("Anoka", "Carver", "Dakota", "Hennepin", "Ramsey", "Scott", "W
 
 # ── Conversion constants ──────────────────────────────────────────────────────
 mcf_to_mmbtu <- 1.020
-target_year <- 2022
+target_year <- 2024
 ```
 
-Building energy emissions are estimated separately for natural gas and liquid stationary fuels (propane and fuel oil). Natural gas methodology is described first because it involves the most complex data integration, followed by the simpler propane and fuel oil approach. All emission factors are sourced from the EPA GHG Emission Factor Hub.
+Building energy emissions are estimated separately for natural gas and residential liquid stationary fuels (propane and fuel oil). Natural gas methodology is described first because it involves the most complex data integration, followed by the simpler propane and fuel oil approach. All emission factors are sourced from the EPA GHG Emission Factor Hub.
 
 # Natural gas
 
@@ -37,49 +37,50 @@ County-level natural gas deliveries are derived from two primary sources, both o
 
 2. **MN Utility Data Handbook.** For years prior to 2013, company-level statewide deliveries from the Minnesota Utility Data Handbook (Tables 12, 13, and 14, covering 2006 and 2012) are allocated to counties using the proportional share of each utility's deliveries observed in the earliest available 7610 filings. Gap years (2007–2011 and 2013) are interpolated using statewide sector scaling from Table 12, and 2005 is linearly extrapolated from 2006 using statewide sector ratios.
 
+### County totals
+
+County natural gas totals from 7610 filings represent all gas delivered by utilities within each county, including gas delivered to power plants and large industrial facilities. To avoid double-counting with natural gas derived electricity in the region, we subtracted away natural gas combusted for electricity generation within the region.
+
+$$
+\text{Reported county totals} = \text{County total (7610)} - \text{Power plants}
+$$
+
+- **Power plants**: total natural gas consumed at power plants is extracted from EIA Form 923 and assigned to counties with EIA Form 860. Total fuel (electricity generation plus useful thermal output from combined heat and power plants) is subtracted, since neither is building use. EIA-923 covers every plant of 1 MW or more from 2005 onward, providing better coverage than EPA's GHG Reporting Program.
+
 ### Sector decomposition
 
-County natural gas totals from 7610 filings represent all gas delivered within each county, including gas consumed by power plants, large industrial facilities, and commercial buildings. To partition this total into sectors, we apply the following decomposition:
+County totals were then split into sectors:
 
 $$
-\text{County total (7610)} = \text{Residential} + \text{Power plant} + \text{Industrial} + \text{Non-residential} + \text{Residual}
+\text{County total (7610)} = \text{Residential} + \text{Business} + \text{Industrial} + \text{Power plant} + \text{Refinery} + \text{Residual}
 $$
-
-Each component is estimated independently, and the residual captures the gap
-between the county total and the sum of estimated sectors:
 
 - **Residential**: the sum of CTU-level residential natural gas from the CTU
   model (described below), aggregated to county.
-- **Business**: the sum of CTU-level non-residential natural gas from the random
-  forest prediction model, aggregated to county.
-- **Power plant**: gas consumed by electric generating units, identified from EPA
-  GHGRP Subpart C records. Power plant gas is subtracted from the 7610 total, as
-  plant operators (primarily Xcel Energy) report these volumes in their utility
-  filings. An exception is Cottage Grove Cogeneration in Washington County, which
-  appears in Minnesota Energy Resources' 7610 filings only from 2018 onward,
-  following a contract restructuring that moved its volumes from a
-  FERC-jurisdictional arrangement onto state-regulated distribution tariffs.
-  GHGRP data (available from 2011 on) is backcasted to 2005 via Kalman smoothing.
-- **Industrial**: non-power-plant industrial combustion identified from GHGRP
-  Subpart C records and MPCA industrial inventory data, with GHGRP-MPCA overlap
-  removed to avoid double-counting. Two large in-boundary refineries (Flint
-  Hills Pine Bend in Dakota County and Marathon St. Paul Park in Washington
-  County) are excluded from this decomposition; their emissions are recorded in a
-  separate industrial sector analysis.
+- **Business**: the sum of CTU-level non-residential natural gas from the CTU
+  model, aggregated to county.
+- **Industrial**: Natural gas combustion from EPA GHGRP and MPCA data sources, with
+  power plants and refineries removed
+- **Power plant**: EIA-923 gas consumed for electricity generation. Power plant
+  gas is reported for reference but excluded from emissions totals, since these
+  emissions are accounted for in the electricity inventory.
+- **Refinery**: St. Paul Park refinery receives utility and interstate pipeline natural gas
+  so is accounted for here to avoid over-allocation to other sectors. 
+  However, refinery emissions are derived from GHGRP data and recorded in a separate industrial sector analysis, and thus
+  are excluded here to avoid double counting.
 
-**Residual adjustment.** After subtracting the four components above, a residual
-remains for each county-year. For Washington County, this residual is attributed
-to the Marathon St. Paul Park refinery, whose natural gas consumption flows
-through the 7610 totals but is not captured in the sector estimates above (GHGRP
-reports only partial bespoke natural gas consumption for this facility). For all other
-counties, the residual is redistributed to residential and business. Where the
-residual is negative---indicating likely overlap between the RF business
-predictions and GHGRP/MPCA industrial records---the adjustment first reduces
-business by up to the industrial amount before distributing any remainder
-proportionally across residential and business. For years prior to 2013, when
-county totals are derived from utility handbook estimates rather than direct 7610
-reporting, the adjustment uses a stable residual share benchmarked from
-2013--2015 to avoid propagating year-specific artifacts from the estimation
+**Residual adjustment.** After subtracting the components above, a residual
+remains for each county-year. A positive residual is proportionally redistributed to residential
+and business sectors. Where the residual is negative---indicating likely overlap between
+the CTU business estimates and GHGRP/MPCA industrial records---the adjustment
+first reduces business by up to the industrial amount before distributing any
+remainder proportionally across residential and business. For Washington County, 
+the large positive residual is attributed to the Marathon St. Paul Park refinery 
+which receives an unreported amount of natural gas from utilities. Therefore, 
+there is no reallocation in this county. For years prior to
+2013, when county totals are derived from utility handbook estimates rather than
+direct 7610 reporting, the adjustment uses a stable residual share benchmarked
+from 2013--2015 to avoid propagating year-specific artifacts from the estimation
 methodology.
 
 ### Emissions calculation
@@ -119,6 +120,10 @@ For CTUs with at least some years of known data, the random forest prediction is
 
 For years prior to 2010, CTU natural gas is estimated by applying each CTU's earliest three years of sector proportions to the county-level MCF totals derived from the handbook backfill. This step preserves pre-2010 RII data where applicable.
 
+### 2024 forecast
+
+CTU-level utility data has not yet been acquired for 2024. Until it is, 2024 CTU natural gas is estimated by applying each CTU's average 2021--2023 share of the county buildings total (by sector) to the 2024 county buildings total. County buildings are county natural gas totals less power plant and heavy industrial like refineries. Shares are taken of the county buildings total rather than of the sum of CTUs, so each CTU keeps its own level and follows the county trend.
+
 # Propane and fuel oil {#sec-propane-methods}
 
 Propane and fuel oil emissions are estimated for the residential sector only, using a state-total disaggregation approach rather than per-household rates.
@@ -127,7 +132,7 @@ Propane and fuel oil emissions are estimated for the residential sector only, us
 
 1. **EIA State Energy Data System (SEDS).** Annual state-level residential consumption of propane (HLRCB), distillate fuel oil (DFRCB), and kerosene (KSRCB) in billion BTU. SEDS provides complete coverage of total residential consumption for all fuel types and years.
 
-2. **American Community Survey (ACS), Table B25040.** Estimated number of households using each fuel type at the CTU and county scale. ACS data is available annually from 2009 and is Kalman-extrapolated back to 2005. Households using propane or kerosene in urban-class CTUs are forced to zero prior to extrapolation.
+2. **American Community Survey (ACS), Table B25040.** Estimated number of households using each fuel type at the CTU and county scale. ACS data is available annually from 2009 and is Kalman-extrapolated back to 2005. Households using propane or kerosene in urban-class CTUs are forced to zero prior to extrapolation as there is little to no residential heating from fuel oil in these designations.
 
 ## Methodology
 
@@ -136,8 +141,6 @@ Each CTU's share of state residential fuel consumption is calculated as:
 $$
 \text{CTU consumption} = \text{SEDS state total} \times \frac{\text{ACS fuel HH in CTU}}{\text{ACS fuel HH in state}}
 $$
-
-This treats the ACS as a spatial disaggregation weight rather than a direct intensity input. The approach captures total residential propane use (including water heating, cooking, and appliances), which is appropriate because propane households are unlikely to also have a natural gas connection.
 
 Fuel oil and kerosene are combined into a single "Fuel Oil & Other" category to match the ACS B25040 response category. County-level estimates follow the same methodology, substituting county household shares for CTU shares.
 
@@ -182,13 +185,35 @@ ctu_population <- readRDS(file.path(here::here(), "_meta/data/ctu_population.RDS
 
 The chart below places CTU-level modeled natural gas estimates (aggregated to county) alongside large point sources from the EPA Greenhouse Gas Reporting Program (GHGRP) and compares both to county-level utility delivery totals reported under MN Rules Chapter 7610. The 7610 figures represent the most complete accounting of gas delivered within each county. The overshoot between the stacked bars and the 7610 reference marker for Hennepin and Ramsey counties likely means some industrial combustion data from the GHGRP data is captured in our Business sector analysis. The gap between the stacked bars and the 7610 marker in Washinton county likely means the refinery, which has additional natural gas use beyond combustion, is delivered by a local utility, likely Xcel. Dakota County's refinery, however, is clearly not reported in 7610 reporting as evidenced in the bar chart. Refinery emissions are reported in the industrial sector.
 
+Both charts use the latest year available across all sources.
+
 ```{r fig-county-ng-comparison}
 #| fig-cap: "CTU model and GHGRP point sources compared to 7610 county gas deliveries"
 #| out-width: "95%"
 
+comparison_years <- intersect(
+  intersect(
+    ctu_ng %>%
+      filter(str_to_title(county_name) %in% seven_county, inventory_year <= target_year) %>%
+      pull(inventory_year),
+    ghgrp_fuel %>%
+      filter(
+        general_fuel_type == "Natural Gas",
+        str_to_title(county_name) %in% seven_county,
+        reporting_year <= target_year
+      ) %>%
+      pull(reporting_year)
+  ),
+  county_ng %>% filter(emissions_year <= target_year) %>% pull(emissions_year)
+)
+if (length(comparison_years) == 0) {
+  stop("No common year is available for the natural gas comparison.")
+}
+comparison_year <- max(comparison_years)
+
 # ── CTU NG aggregated to county ───────────────────────────────────────────────
 ctu_county_ng <- ctu_ng %>%
-  filter(inventory_year == target_year) %>%
+  filter(inventory_year == comparison_year) %>%
   transmute(
     county_name,
     mcf = ng_mmbtu / mcf_to_mmbtu,
@@ -203,7 +228,7 @@ ctu_county_ng <- ctu_ng %>%
 ghgrp_county_ng <- ghgrp_fuel %>%
   filter(
     general_fuel_type == "Natural Gas",
-    reporting_year == target_year,
+    reporting_year == comparison_year,
     !is.na(county_name)
   ) %>%
   mutate(
@@ -221,7 +246,7 @@ ghgrp_county_ng <- ghgrp_fuel %>%
 
 # ── Combined for chart ────────────────────────────────────────────────────────
 ctu_ghgrp_long <- bind_rows(ctu_county_ng, ghgrp_county_ng) %>%
-  left_join(county_ng %>% filter(emissions_year == target_year), by = "county_name") %>%
+  left_join(county_ng %>% filter(emissions_year == comparison_year), by = "county_name") %>%
   mutate(category = factor(category, levels = c(
     "Residential (CTU model)",
     "Business (CTU model)",
@@ -231,15 +256,15 @@ ctu_ghgrp_long <- bind_rows(ctu_county_ng, ghgrp_county_ng) %>%
   )))
 
 ctu_stack_colors <- c(
-  "Residential (CTU model)"  = colors$councilBlue,
-  "Business (CTU model)"     = cprg_colors$cprg_green,
-  "Industrial combustion"    = cprg_colors$cprg_yellow,
-  "Power plant generation"   = cprg_colors$cprg_da_yellow,
-  "Refinery emissions"       = cprg_colors$epa_blue
+  "Residential (CTU model)" = "#257de0", # blue
+  "Business (CTU model)"    = "#f47230", # orange
+  "Industrial combustion"   = "#00b894", # aqua
+  "Refinery emissions"      = "#f2a600", # amber
+  "Power plant generation"  = "#6a4ce2" # violet
 )
 
 ref_line_data <- county_ng %>%
-  filter(emissions_year == target_year, county_name %in% ctu_ghgrp_long$county_name)
+  filter(emissions_year == comparison_year, county_name %in% ctu_ghgrp_long$county_name)
 
 fig_county_ng_comparison <- plot_ly(source = "fig-county-ng-comparison") %>%
   add_bars(
@@ -273,7 +298,7 @@ fig_county_ng_comparison <- plot_ly(source = "fig-county-ng-comparison") %>%
     )
   ) %>%
   plotly_layout(
-    main_title   = paste("Natural gas: CTU model + GHGRP vs 7610 county totals,", target_year),
+    main_title   = paste("Natural gas: CTU model + GHGRP vs 7610 county totals,", comparison_year),
     subtitle     = "",
     x_title      = "County",
     y_title      = "Thousand cubic feet (MCF)",
@@ -287,13 +312,14 @@ fig_county_ng_comparison <- plot_ly(source = "fig-county-ng-comparison") %>%
 fig_county_ng_comparison
 ```
 
+
 ```{r fig-county-ng-temporal}
-#| fig-cap: "CTU model and GHGRP point sources compared to 7610 county gas deliveries, 2013–2022"
+#| fig-cap: "CTU model and GHGRP point sources compared to 7610 county gas deliveries over time"
 #| out-width: "95%"
-#| fig.height: 8
+#| out-height: "700px"
 #| fig.width: 10
 
-year_range <- 2013:2022
+year_range <- 2013:comparison_year
 
 # ── CTU NG aggregated to county, all years ────────────────────────────────────
 ctu_county_ng_temporal <- ctu_ng %>%
@@ -352,7 +378,6 @@ fig_list <- lapply(seq_along(counties_ordered), function(i) {
   cty <- counties_ordered[i]
 
   p <- plot_ly() %>%
-    # Stacked area for components
     add_trace(
       data = components_temporal %>% filter(county_name == cty),
       x = ~inventory_year,
@@ -363,39 +388,43 @@ fig_list <- lapply(seq_along(counties_ordered), function(i) {
       mode = "lines",
       stackgroup = "one",
       showlegend = (i == 1),
-      hovertemplate = paste0(
+      customdata = ~category,
+      hovertemplate = ~ paste0(
         cty, " County<br>",
-        "%{text}<br>",
-        "%{y:,.0f} MCF<br>",
+        "Year: %{x}<br>",
+        "%{customdata}: %{y:,.0f} MCF<br>",
         "<extra></extra>"
-      ),
-      text = ~category
+      )
     ) %>%
-    # 7610 total as black line
     add_trace(
       data = county_ng_temporal %>% filter(county_name == cty),
       x = ~emissions_year,
       y = ~mcf_county,
       type = "scatter",
       mode = "lines+markers",
-      line = list(color = "black", width = 2),
+      line = list(color = "black", width = 1),
       marker = list(color = "black", size = 4),
       name = "County total (7610)",
       showlegend = (i == 1),
       hovertemplate = paste0(
         cty, " County<br>",
+        "Year: %{x}<br>",
         "7610 reported: %{y:,.0f} MCF<br>",
         "<extra></extra>"
       )
     ) %>%
+    plotly_layout() %>%
     layout(
+      xaxis = list(
+        showticklabels = i > length(counties_ordered) - 2
+      ),
       annotations = list(
         text = cty,
         xref = "paper", yref = "paper",
         x = 0.5, y = 1.05,
         xanchor = "center", yanchor = "bottom",
         showarrow = FALSE,
-        font = list(size = 12)
+        font = list(size = 14, family = "Arial Narrow")
       )
     )
 
@@ -411,17 +440,26 @@ fig_county_ng_temporal <- subplot(
   margin     = 0.06
 ) %>%
   plotly_layout(
-    main_title = "Natural gas: CTU model + GHGRP vs 7610 county totals, 2013–2022",
+    main_title = paste("Natural gas: CTU model + GHGRP vs 7610 county totals,", paste(range(year_range), collapse = "–")),
     subtitle   = "",
     y_title    = "MCF"
   ) %>%
   layout(
     hovermode = "x unified",
+    hoverlabel = list(bgcolor = "white", font = list(color = "black")),
     legend = list(
       orientation = "h",
       x = 0.5, xanchor = "center",
       y = -0.08
     )
+  ) %>%
+  plotly_build()
+
+trace_names <- purrr::map_chr(fig_county_ng_temporal$x$data, "name", .default = "")
+fig_county_ng_temporal <- fig_county_ng_temporal %>%
+  style(
+    showlegend = TRUE,
+    traces = which(!duplicated(trace_names) & trace_names %in% levels(components_temporal$category))
   )
 
 fig_county_ng_temporal
@@ -516,9 +554,11 @@ fig_liquid_fuel_share
 
 **County sector decomposition.** The commercial sector is a residual after subtracting residential, power plant, and industrial gas from 7610 county totals. Some mid-size industrial users below the GHGRP threshold are likely included in the commercial estimate. Revisiting this with more granular MPCA industrial data could improve the split.
 
-**Power plant classification.** The distinction between distribution-served and NNG-served power plants relies on historical research into pipeline laterals and town border station construction. Blue Lake (Scott County) remains uncertain; we treat it as NNG-served but this may warrant revisiting as new information becomes available.
+**Point source subtraction.** Power plant gas reported to EIA-923 does not fully appear in the 7610 county totals: year-to-year changes in plant gas use are reflected at roughly 60--75% in county totals. Some plant gas may be delivered directly by interstate pipelines or reported to a different county, and the residual adjustment absorbs the difference. EIA-923 reports a 2023 heat rate at High Bridge about 8% below the plant's typical range, likely under-reported fuel; values are used as reported, so about 1.5 million MCF of 2023 Ramsey County business gas may be power plant gas. Whether a point source's gas is inside the 7610 totals is determined from EIA-860 and filing history, and is a working assumption for the St. Paul Park refinery.
 
-**CTU random forest model.** The RF model is limited to 2010 onward by UrbanSim data availability. Pre-2010 CTU estimates use proportional allocation from county totals, which does not capture CTU-level variation as well as the RF approach. The bias-decay correction assumes that the relationship between utility-reported data and RF predictions remains stable over time.
+**Missing filings.** Some utilities do not have filings for certain years and are interpolated when so.
+
+**CTU random forest model.** The RF model is limited to 2010 onward by UrbanSim data availability. Pre-2010 CTU estimates use proportional allocation from county totals, which does not capture CTU-level variation as well as the RF approach. The mean scale correction assumes that the relationship between utility-reported data and RF predictions remains stable over time. The 2024 forecast holds each CTU's 2021--2023 share of the county total, so it does not capture CTU-level growth or new large loads.
 
 **Propane and fuel oil.** The SEDS disaggregation approach assumes that per-household propane or fuel oil consumption is uniform across all households using that fuel within the state. It does not capture local variation in building efficiency, climate, or usage intensity. Fuel oil estimates are held constant at 2010 levels for years prior to 2010 due to limited ACS coverage. Only residential propane and fuel oil are included; commercial propane is not estimated at the CTU level due to insufficient data for defensible spatial allocation.
 

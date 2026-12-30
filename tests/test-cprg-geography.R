@@ -4,11 +4,11 @@ testthat::test_that("County data is as expected", {
 
   testthat::expect_equal(nrow(cprg_county), 11)
   testthat::expect_equal(
-    cprg_county$county_name,
+    cprg_county$county_name %>% sort(),
     c(
       "Scott", "Chisago", "Dakota", "Anoka", "Ramsey", "Washington",
       "Sherburne", "Hennepin", "Carver", "Pierce", "St. Croix"
-    )
+    ) %>% sort()
   )
   testthat::expect_equal(
     names(cprg_county),
@@ -27,8 +27,8 @@ testthat::test_that("CTU data is as expected", {
   testthat::expect_equal(nrow(cprg_ctu), 288)
   testthat::expect_equal(names(cprg_ctu), c(
     "ctu_name", "ctu_class", "county_name", "state_name", "statefp",
-    "state_abb", "geoid_wis", "gnis", "cprg_area", "geometry", "ctu_id",
-    "thrive_designation", "imagine_designation"
+    "state_abb", "geoid_wis", "gnis", "cprg_area", "ctu_id",
+    "thrive_designation", "imagine_designation", "geometry"
   ))
 
   testthat::expect_equal(cprg_ctu$state_name %>% unique(), c("Minnesota", "Wisconsin"))

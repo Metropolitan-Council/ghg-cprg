@@ -23,7 +23,7 @@ mmbtu_to_mcf <- 1
 # if file doesn't already exist...
 if (file.exists("_energy/data-raw/nrel_slope/energy_consumption_expenditure_business_as_usual_county.csv") == FALSE) {
   # download from NREL directly
-  download.file("https://gds-files.nrel.gov/slope/energy_consumption_expenditure_business_as_usual.zip",
+  download.file("https://mapfiles.nlr.gov/slope/energy_consumption_expenditure_business_as_usual.zip",
     destfile = "_energy/data-raw/nrel_slope/energy_consumption_expenditure_business_as_usual.zip"
   )
   # unpack the files into dedicated sub-directory
@@ -481,13 +481,13 @@ nrel_slope_city_emission_proportions <- nrel_emissions_inv_city %>%
 
 
 # Save activity/emissions inventory data - ungroup to save memory
-saveRDS(nrel_emissions_inv_county %>% ungroup(), "_energy/data-raw/nrel_slope/nrel_emissions_inv_county.RDS")
-saveRDS(nrel_emissions_inv_city %>% ungroup(), "_energy/data-raw/nrel_slope/nrel_emissions_inv_city.RDS")
+saveRDS(nrel_emissions_inv_county %>% ungroup(), "_energy/data-raw/nrel_slope/nrel_emissions_inv_county.RDS", compress = "xz")
+saveRDS(nrel_emissions_inv_city %>% ungroup(), "_energy/data-raw/nrel_slope/nrel_emissions_inv_city.RDS", compress = "xz")
 
 # NREL proportions
 # fix downstream references to county level RDS (named nrel_slope_county_proportions)
-saveRDS(nrel_slope_county_proportions, "_energy/data-raw/nrel_slope/nrel_slope_city_emission_proportions.RDS")
-saveRDS(nrel_slope_city_emission_proportions, "_energy/data-raw/nrel_slope/nrel_slope_city_emission_proportions.RDS")
+saveRDS(nrel_slope_county_proportions, "_energy/data-raw/nrel_slope/nrel_slope_city_emission_proportions.RDS", compress = "xz")
+saveRDS(nrel_slope_city_emission_proportions, "_energy/data-raw/nrel_slope/nrel_slope_city_emission_proportions.RDS", compress = "xz")
 
 # ARCHIVED COMMENTS/NOTES
 # For city 2021, use NREL-forecasted city proportion of forecasted COUNTY total emissions to allocate actual emissions gathered at county level (Separate from NREL)

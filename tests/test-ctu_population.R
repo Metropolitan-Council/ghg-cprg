@@ -33,7 +33,7 @@ testthat::test_that("CTU population matches county totals", {
 
   ctu_counties <- ctu_population %>%
     select(geoid, county_population, inventory_year) %>%
-    filter(inventory_year %in% 2000:2022) %>%
+    filter(inventory_year %in% 2000:2025) %>%
     unique() %>%
     arrange(
       geoid,
@@ -124,12 +124,12 @@ testthat::test_that("COCTU and CTU counts are correct", {
 
   testthat::expect_equal(n_ctu_fips, n_ctu_gnis)
 
-  testthat::expect_equal(n_ctu_fips, 188)
+  testthat::expect_equal(n_ctu_fips, 186)
 
   n_coctu_fips <- length(unique(ctu_population$coctu_id_fips))
   n_coctu_gnis <- length(unique(ctu_population$coctu_id_gnis))
 
   testthat::expect_equal(n_coctu_fips, n_coctu_gnis)
 
-  testthat::expect_equal(n_coctu_fips, 195)
+  testthat::expect_equal(n_coctu_fips, 193)
 })

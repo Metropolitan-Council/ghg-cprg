@@ -176,19 +176,19 @@ thrive <- arcgislayers::arc_open("https://arcgis.metc.state.mn.us/data1/rest/ser
     COCTU_ID_GNIS = COCTU_ID,
     GNIS_FEATURE_ID = stringr::str_sub(COCTU_ID_GNIS, -8, -1),
     COMDESNAME = factor(COMDESNAME,
-                        levels = c(
-                          "Urban Center",
-                          "Urban",
-                          "Suburban",
-                          "Suburban Edge",
-                          "Emerging Suburban Edge",
-                          "Rural Center",
-                          "Diversified Rural",
-                          "Rural Residential",
-                          "Agricultural",
-                          "Non-Council Community"
-                        ),
-                        ordered = T
+      levels = c(
+        "Urban Center",
+        "Urban",
+        "Suburban",
+        "Suburban Edge",
+        "Emerging Suburban Edge",
+        "Rural Center",
+        "Diversified Rural",
+        "Rural Residential",
+        "Agricultural",
+        "Non-Council Community"
+      ),
+      ordered = T
     ),
     URB_SUB_RURAL = case_when(
       COMDESNAME %in% c(
@@ -273,7 +273,8 @@ cprg_ctu <- bind_rows(mn_ctu, wi_ctu) %>%
       "Non-Council Area",
       imagine_designation
     )
-  )
+  ) %>%
+  filter(ctu_name != "Cannon Falls")
 
 
 cprg_ctu_meta <-
@@ -343,7 +344,7 @@ geogs_list <- bind_rows(
   )
 )
 # there are different CRS for geometries between CTU/CO; removed geometries above, geogs_list is a simple table
-# 
+#
 # waldo::compare(cprg_county, readRDS("_meta/data/cprg_county.RDS"))
 # waldo::compare(cprg_ctu, readRDS("_meta/data/cprg_ctu.RDS"))
 

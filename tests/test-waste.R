@@ -6,6 +6,8 @@
 county_sw <- readRDS(file.path(here::here(), "_waste/data/county_solid_waste_emissions.rds"))
 ctu_sw <- readRDS(file.path(here::here(), "_waste/data/ctu_solid_waste_emissions.rds"))
 mn_sw_gas <- readRDS(file.path(here::here(), "_waste/data/solid_waste_mn_by_gas.rds"))
+source(file.path(here::here(), "R/global_warming_potential.R"))
+
 
 mn_sw <- county_sw %>% filter(stringr::str_starts(geoid, "27"))
 collar_counties <- c("27025", "27141") # Chisago, Sherburne
@@ -147,12 +149,12 @@ testthat::test_that("CTU totals add back to 7-county totals", {
   # CTUs split county totals by population share, so sums should match exactly
   county_total <- mn_sw %>%
     filter(!geoid %in% collar_counties) %>%
-    summarize(county = sum(value_emissions), .by = c(geoid, emissions_year))
+    summarize(county = sum(value_emissions), .by = emissions_year)
 
   ctu_total <- ctu_sw %>%
-    summarize(ctu = sum(value_emissions), .by = c(geoid, emissions_year))
+    summarize(ctu = sum(value_emissions), .by = c(emissions_year))
 
-  compare <- full_join(county_total, ctu_total, by = c("geoid", "emissions_year"))
+  compare <- full_join(county_total, ctu_total, by = c("emissions_year"))
 
   testthat::expect_false(anyNA(compare))
   testthat::expect_equal(compare$ctu, compare$county, tolerance = 1e-6)

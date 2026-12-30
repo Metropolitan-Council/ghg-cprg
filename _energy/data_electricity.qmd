@@ -19,7 +19,7 @@ source(file.path(here::here(), "R/_plotting_helpers.R"))
 seven_county <- c("Anoka", "Carver", "Dakota", "Hennepin", "Ramsey", "Scott", "Washington")
 
 # ── Target year (single point of update) ─────────────────────────────────────
-target_year <- 2022
+target_year <- 2024
 ```
 
 Electricity emissions are estimated by collecting reported electricity deliveries from all utilities operating within our study area and applying EPA eGRID emissions factors to convert megawatt-hours delivered into metric tons CO~2~e. The inventory takes a demand-side approach: it accounts for electricity delivered to end-use customers (residential, commercial, and industrial) and does not include transmission and distribution losses or electricity resold to utilities outside the study area. All emission factors are sourced from the EPA eGRID database for the MROW subregion.
@@ -33,11 +33,13 @@ County-level electricity deliveries are derived from state regulatory filings in
 
 ### Minnesota
 
-Under Minnesota Administrative Rules Chapter 7610 [@mndocCHAPTER7610ENERGY2005], all electric utilities authorized to do business in Minnesota must file annual reports of county-level energy deliveries in megawatt-hours (MWh). These filings provide the primary source of measured utility-by-county-by-year electricity data.
+Under Minnesota Administrative Rules Chapter 7610 [@mndocCHAPTER7610ENERGY2005], all electric utilities authorized to do business in Minnesota must file annual reports of county-level energy deliveries in megawatt-hours (MWh). These filings provide the primary source of measured utility-by-county-by-year electricity data. Utility names are harmonized through a lookup table to resolve inconsistencies across filing years (e.g., "Northern States Power Company" and "Xcel Energy" map to the same entity).
 
-The ingestion pipeline parses county-level delivery data from the "ITS DELIVERIES TO ULTIMATE CONSUMERS BY COUNTY" section of each utility's annual report workbook using anchor-based detection (locating the COUNTY/MWH header row programmatically rather than relying on fixed cell positions). Utility names are harmonized through a lookup table to resolve inconsistencies across filing years (e.g., "Northern States Power Company" and "Xcel Energy" map to the same entity).
+**Great River Energy and member cooperatives.** Great River Energy (GRE) is a wholesale power cooperative supplying electricity to its member cooperatives. GRE's 7610 filing reports member co-op deliveries by county, and EIA 861 reports each member separately; the EIA 861 members are combined into a single GRE family so both sources cover the same cooperatives.
 
-**Great River Energy and member cooperatives.** Great River Energy (GRE) is a wholesale power cooperative that supplies electricity to 28 member cooperatives. Because GRE's 7610 filing reports all member co-op retail deliveries combined, the individual member cooperatives' filings are excluded to avoid double counting. In Anoka County, where both GRE and Connexus Energy (a GRE member) file independently, GRE's filing is dropped for that county. GRE did not file 7610 reports for 2013–2015, and their 2022–2023 filings were flagged as suspect (implausibly low, likely due to member cooperatives beginning to file independently); these years are filled from EIA 861 data as described below.
+Through 2022, GRE's filing also included Connexus Energy, which files its own 7610 report. To avoid double counting, GRE's filing is dropped in Anoka, Ramsey, and Washington counties, where its load is almost entirely Connexus, and Connexus's own same-year deliveries are subtracted from GRE in Hennepin, Sherburne, and Chisago counties.
+
+From 2023, Minnesota Valley Electric Cooperative (MVEC) and Wright-Hennepin Cooperative appear to no longer be included in GRE's filing. MVEC files its own 7610 report (2023 and 2025); Wright-Hennepin does not have filings on record. For years with an MVEC filing, the GRE family is rebuilt as GRE's filing plus MVEC's filing plus a Wright-Hennepin estimate. The Wright-Hennepin estimate is its EIA 861 total multiplied by a fixed Hennepin County share (about 0.47), derived from the available pre-2023 GRE filings. GRE's 2022 filing (mid-transition) and post-2022 years without an MVEC filing (2024) are treated as suspect and filled from EIA 861 as described below. 7610 reports for GRE were not found in years 2013--2015 or 2019--2020.
 
 **Gap-filling and backcast.** For utility-county-years where 7610 filings are missing (including GRE's gap years and all years prior to the earliest available filing), deliveries are estimated using EIA Form 861 data. The EIA 861 annual report provides statewide electricity sales by utility; county-level estimates are derived by applying each utility's county delivery proportions from the nearest available 7610 filing to the EIA 861 statewide total. Gap-fill and backcast use the same method — a unified fill loop covers all missing years from 2005 through the latest available filing year for each utility.
 
@@ -240,7 +242,9 @@ $$
 \text{Emissions}_{\text{county,sector}} = \text{MWh delivered} \times \text{Emission Factor (MT CO}_2\text{e / MWh)}
 $$
 
-The eGRID emissions factor is subregion-specific, reflecting the generation mix in the Midwest Reliability Organization West region. It includes CO~2~, CH~4~, and N~2~O components, converted to CO~2~e using IPCC AR5 100-year global warming potentials. Importantly, the eGRID factor changes annually as the grid mix evolves — coal retirements and wind additions reduce the factor over time, which drives much of the observed decline in electricity emissions since 2005.
+The eGRID emissions factor is subregion-specific, reflecting the generation mix in the Midwest Reliability Organization West region. It includes CO~2~, CH~4~, and N~2~O components, converted to CO~2~e using IPCC AR5 100-year global warming potentials. Importantly, the eGRID factor changes annually as the grid mix evolves — coal retirements and wind additions reduce the factor over time, which drives much of the observed decline in electricity emissions since 2005.  
+
+EPA had not released eGRID2024 as of this inventory update. 2024 values come from Cornerstone Sustainability Data Initiative's run of EPA's open-source eGRID production code and will be replaced when EPA publishes eGRID2024 [@cornerstone_egrid2024].
 
 This inventory uses a location-based accounting approach per the GPC protocol: emissions are attributed based on the average grid mix of the subregion where electricity is consumed, without adjusting for renewable energy certificates (RECs) or other market-based instruments.
 
@@ -279,6 +283,11 @@ The models are limited to 2010 onward by UrbanSim data availability.
 For years prior to 2010, CTU electricity consumption is estimated by applying each CTU's earliest three years of sector proportions to the county-level MWh totals. This approach parallels the natural gas backcast and preserves the relative distribution of electricity across CTUs within each county while anchoring to the county-level totals from the 7610/EIA pipeline.
 
 
+## 2024 forecast
+
+CTU-level utility data is not yet available for 2024. Until it is, 2024 CTU electricity is estimated by applying each CTU's average 2021--2023 share of the county total (by sector) to the 2024 county total. Shares are taken of the county total rather than of the sum of CTUs, so each CTU keeps its own level and follows the county trend. These estimates are temporary and will be replaced with utility-provided CTU data.
+
+
 # Validation
 
 ```{r validation-data, include=FALSE}
@@ -305,15 +314,26 @@ ctu_elec_combined <- readRDS(file.path(
 
 The chart below compares CTU-level modeled electricity (aggregated to county) against county-level delivery totals from 7610 filings and EIA 861 gap-fills. Similar to observations in natural gas modeling, we see under-estimates in Dakota and Washington counties, where large point source industrial facilities are not reported in CTU data due to privacy laws. The noticeable underestimate in Scott County is less clear, though may also be masked industrial data.
 
+Both charts use the latest year available across both sources.
+
 ```{r fig-county-elec-comparison}
 #| fig-cap: "CTU model aggregated to county vs. county activity totals"
 #| out-width: "95%"
 #| fig.height: 4
 #| fig.width: 10
 
+comparison_years <- intersect(
+  ctu_elec_combined %>% filter(inventory_year <= target_year) %>% pull(inventory_year),
+  county_elec_activity %>% filter(emissions_year <= target_year) %>% pull(emissions_year)
+)
+if (length(comparison_years) == 0) {
+  stop("No common year is available for the electricity comparison.")
+}
+comparison_year <- max(comparison_years)
+
 # ── CTU aggregated to county ────────────────────────────────────────────────
 ctu_county_elec <- ctu_elec_combined %>%
-  filter(inventory_year == target_year) %>%
+  filter(inventory_year == comparison_year) %>%
   transmute(
     county_name,
     mwh,
@@ -324,7 +344,7 @@ ctu_county_elec <- ctu_elec_combined %>%
 
 # ── County reference totals ─────────────────────────────────────────────────
 county_ref <- county_elec_activity %>%
-  filter(emissions_year == target_year)
+  filter(emissions_year == comparison_year)
 
 ctu_stack_colors <- c(
   "Residential (CTU model)" = colors$councilBlue,
@@ -363,7 +383,7 @@ fig_county_elec_comparison <- plot_ly(source = "fig-county-elec-comparison") %>%
     )
   ) %>%
   plotly_layout(
-    main_title = paste("Electricity: CTU model vs. county totals,", target_year),
+    main_title = paste("Electricity: CTU model vs. county totals,", comparison_year),
     subtitle = "",
     x_title = "County",
     y_title = "Megawatt-hours (MWh)",
@@ -379,12 +399,12 @@ fig_county_elec_comparison
 
 
 ```{r fig-county-elec-temporal}
-#| fig-cap: "CTU model vs. county activity totals, 2013–2022"
+#| fig-cap: "CTU model vs. county activity totals over time"
 #| out-width: "95%"
-#| fig.height: 8
+#| out-height: "700px"
 #| fig.width: 10
 
-year_range <- 2013:target_year
+year_range <- 2013:comparison_year
 
 # ── CTU aggregated to county, all years ─────────────────────────────────────
 ctu_county_elec_temporal <- ctu_elec_combined %>%
@@ -426,13 +446,13 @@ fig_list <- lapply(seq_along(counties_ordered), function(i) {
       mode = "lines",
       stackgroup = "one",
       showlegend = (i == 1),
+      customdata = ~category,
       hovertemplate = paste0(
         cty, " County<br>",
-        "%{text}<br>",
-        "%{y:,.0f} MWh<br>",
+        "Year: %{x}<br>",
+        "%{customdata}: %{y:,.0f} MWh<br>",
         "<extra></extra>"
-      ),
-      text = ~category
+      )
     ) %>%
     add_trace(
       data = county_elec_temporal %>% filter(county_name == cty),
@@ -440,24 +460,32 @@ fig_list <- lapply(seq_along(counties_ordered), function(i) {
       y = ~value_activity,
       type = "scatter",
       mode = "lines+markers",
-      line = list(color = "black", width = 2),
+      line = list(color = "black", width = 1),
       marker = list(color = "black", size = 4),
       name = "County total (7610/EIA)",
       showlegend = (i == 1),
       hovertemplate = paste0(
         cty, " County<br>",
+        "Year: %{x}<br>",
         "County total: %{y:,.0f} MWh<br>",
         "<extra></extra>"
       )
     ) %>%
+    plotly_layout() %>%
     layout(
+      xaxis = list(
+        showticklabels = i > 2 * (ceiling(length(counties_ordered) / 2) - 1)
+      ),
       annotations = list(
         text = cty,
         xref = "paper", yref = "paper",
         x = 0.5, y = 1.05,
         xanchor = "center", yanchor = "bottom",
         showarrow = FALSE,
-        font = list(size = 12)
+        font = list(
+          size = 14,
+          family = "Arial Narrow"
+        )
       )
     )
 
@@ -479,6 +507,7 @@ fig_county_elec_temporal <- subplot(
   ) %>%
   layout(
     hovermode = "x unified",
+    hoverlabel = list(bgcolor = "white", font = list(color = "black")),
     legend = list(
       orientation = "h",
       x = 0.5, xanchor = "center",
@@ -561,7 +590,9 @@ fig_electricity_emissions_population
 
 **Wisconsin county allocation.** Wisconsin county-level estimates rely on customer count or population proportions to allocate utility-wide deliveries to individual counties. This implicitly assumes uniform per-account or per-capita demand within each utility's service area, which may not hold where residential and commercial/industrial mixes differ across counties.
 
-**GRE member cooperative reporting.** The inventory uses GRE's consolidated filing as a substitute for individual member cooperative filings. This may represent a marginal undercount for cooperatives that source small amounts of electricity from non-GRE suppliers. For 2022–2023, GRE's own 7610 filings appeared suspect (likely due to member cooperatives beginning to file independently) and were replaced with EIA 861 estimates.
+**GRE member cooperative reporting.** The inventory uses GRE's consolidated filing in place of individual member cooperative filings. GRE's filing changes over time as members leave it (Connexus through 2022; MVEC and Wright-Hennepin from 2023). The rebuilt GRE family for 2023 onward uses MVEC's own county allocation, which differs from GRE's earlier allocation (Scott County about 9% lower and Carver County about 16% higher at 2023), and an estimated Wright-Hennepin Hennepin County share. Years without an MVEC filing rely on EIA 861 totals and the nearest available county proportions.
+
+**2024 forecast.** 2024 CTU estimates hold each CTU's 2021--2023 share of the county total and do not capture CTU-level growth or new large loads.
 
 
 ```{r echo=FALSE}

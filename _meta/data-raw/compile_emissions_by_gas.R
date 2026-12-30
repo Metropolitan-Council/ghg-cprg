@@ -89,7 +89,7 @@ agriculture_gas <- readRDS("_agriculture/data/agricultural_emissions_county.rds"
   ungroup() %>%
   left_join(cprg_county %>%
     st_drop_geometry() %>%
-    select(geoid, county_name)) %>%
+    select(geoid, county_name), by = "geoid") %>%
   select(-geoid) %>%
   rename(emissions_year = inventory_year) %>%
   mutate(
@@ -126,9 +126,12 @@ waste_gas <- bind_rows(
   group_by(geoid, emissions_year, units_emissions) %>%
   summarize(value_emissions = sum(value_emissions), .groups = "keep") %>%
   ungroup() %>%
-  left_join(cprg_county %>%
-    st_drop_geometry() %>%
-    select(geoid, county_name)) %>%
+  left_join(
+    cprg_county %>%
+      st_drop_geometry() %>%
+      select(geoid, county_name),
+    by = "geoid"
+  ) %>%
   select(-geoid) %>%
   mutate(
     sector = "Waste",
@@ -241,9 +244,12 @@ gas_by_county <- bind_rows(
   ns_gas,
   industrial_gas
 ) %>%
-  left_join(cprg_county %>%
-    st_drop_geometry() %>%
-    select(geoid, county_name))
+  left_join(
+    cprg_county %>%
+      st_drop_geometry() %>%
+      select(geoid, county_name),
+    by = "county_name"
+  )
 
 county_emissions <- read_rds("_meta/data/cprg_county_emissions.RDS")
 

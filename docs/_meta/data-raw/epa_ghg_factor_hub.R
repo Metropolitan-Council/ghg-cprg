@@ -1,5 +1,6 @@
 # 10 tables
 source("R/_load_pkgs.R")
+source("_energy/data-raw/cornerstone_egrid.R")
 # Table 1: Stationary Combustion -----
 #
 # Source:
@@ -413,7 +414,7 @@ egrid <- readxl::read_xlsx("_meta/data-raw/ghg-emission-factors-hub-2021.xlsx",
 # Time series eGRID as a separate object
 # Define the years available in the dataset and manually inout real values
 eGRID_years <- c(2005, 2007, 2009, 2010, 2012, 2014, 2016, 2018, 2019, 2020, 2021, 2022, 2023)
-egrid2005_to_2023 <- tibble::tibble(
+egrid2005_to_2024 <- tibble::tibble(
   eGrid_Subregion = rep("MROW (MRO West)", length(eGRID_years) * 3), # Repeat for all rows
   factor_type = rep("Total output", length(eGRID_years) * 3), # Repeat for all rows
   emission = rep(c("lb CO2", "lb CH4", "lb N2O"), each = length(eGRID_years)), # Repeat emission types for all eGRID_years
@@ -427,16 +428,44 @@ egrid2005_to_2023 <- tibble::tibble(
     30.71 / 1000, 29.19 / 1000, 27.79 / 1000, 26.29 / 1000, 24.26 / 1000, 23.3 / 1000, 0.020, 0.020, 0.017, 0.015, 0.015, 0.015, 0.014
   ),
   Year = rep(eGRID_years, times = 3), # Repeat each year for each emission
-  Source = paste("EPA eGRID", rep(eGRID_years, times = 3)) # Add source for each emission/year
+  Source = paste("EPA eGRID", rep(eGRID_years, times = 3))
 )
 
+cornerstone_rates_2024 <- readRDS("_energy/data/cornerstone_rates.rds") %>%
+  filter(
+    eGrid_Subregion == "MROW (MRO West)",
+    Year == 2024,
+    rate_type == "kg/MWh",
+    per_unit == "MWh",
+    gas_label %in% c("CO2", "CH4", "N2O")
+  ) %>%
+  transmute(
+    eGrid_Subregion,
+    factor_type = "Total output",
+    emission = paste("lb", gas_label),
+    per_unit,
+    value = lb_per_unit,
+    Year,
+    Source
+  )
+
+stopifnot(
+  "Cornerstone 2024 must contain one finite rate per gas" =
+    nrow(cornerstone_rates_2024) == 3 &&
+      n_distinct(cornerstone_rates_2024$emission) == 3 &&
+      all(is.finite(cornerstone_rates_2024$value)) &&
+      all(!is.na(cornerstone_rates_2024$Source) & nzchar(cornerstone_rates_2024$Source))
+)
+
+egrid2005_to_2024 <- bind_rows(egrid2005_to_2024, cornerstone_rates_2024)
+
 # Define the full range of years
-full_years <- seq(min(eGRID_years), max(eGRID_years))
+full_years <- seq(min(egrid2005_to_2024$Year), max(egrid2005_to_2024$Year))
 
 # Expand the dataset to include all years for each emission type
-expanded_data <- egrid2005_to_2023 %>%
+expanded_data <- egrid2005_to_2024 %>%
   expand(eGrid_Subregion, factor_type, emission, per_unit, Year = full_years) %>%
-  left_join(egrid2005_to_2023, by = c("eGrid_Subregion", "factor_type", "emission", "per_unit", "Year"))
+  left_join(egrid2005_to_2024, by = c("eGrid_Subregion", "factor_type", "emission", "per_unit", "Year"))
 
 interpolated_data <- expanded_data %>%
   group_by(emission) %>%
