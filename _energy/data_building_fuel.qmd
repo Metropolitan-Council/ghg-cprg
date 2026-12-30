@@ -20,7 +20,7 @@ seven_county <- c("Anoka", "Carver", "Dakota", "Hennepin", "Ramsey", "Scott", "W
 
 # ── Conversion constants ──────────────────────────────────────────────────────
 mcf_to_mmbtu <- 1.020
-target_year <- 2022
+target_year <- 2024
 ```
 
 Building energy emissions are estimated separately for natural gas and residential liquid stationary fuels (propane and fuel oil). Natural gas methodology is described first because it involves the most complex data integration, followed by the simpler propane and fuel oil approach. All emission factors are sourced from the EPA GHG Emission Factor Hub.

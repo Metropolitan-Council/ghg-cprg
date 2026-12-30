@@ -19,7 +19,7 @@ source(file.path(here::here(), "R/_plotting_helpers.R"))
 seven_county <- c("Anoka", "Carver", "Dakota", "Hennepin", "Ramsey", "Scott", "Washington")
 
 # ── Target year (single point of update) ─────────────────────────────────────
-target_year <- 2022
+target_year <- 2024
 ```
 
 Electricity emissions are estimated by collecting reported electricity deliveries from all utilities operating within our study area and applying EPA eGRID emissions factors to convert megawatt-hours delivered into metric tons CO~2~e. The inventory takes a demand-side approach: it accounts for electricity delivered to end-use customers (residential, commercial, and industrial) and does not include transmission and distribution losses or electricity resold to utilities outside the study area. All emission factors are sourced from the EPA eGRID database for the MROW subregion.
