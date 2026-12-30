@@ -19,7 +19,7 @@ source(file.path(here::here(), "R/_plotting_helpers.R"))
 seven_county <- c("Anoka", "Carver", "Dakota", "Hennepin", "Ramsey", "Scott", "Washington")
 
 # ── Target year (single point of update) ─────────────────────────────────────
-target_year <- 2022
+target_year <- 2024
 ```
 
 Electricity emissions are estimated by collecting reported electricity deliveries from all utilities operating within our study area and applying EPA eGRID emissions factors to convert megawatt-hours delivered into metric tons CO~2~e. The inventory takes a demand-side approach: it accounts for electricity delivered to end-use customers (residential, commercial, and industrial) and does not include transmission and distribution losses or electricity resold to utilities outside the study area. All emission factors are sourced from the EPA eGRID database for the MROW subregion.
@@ -314,15 +314,26 @@ ctu_elec_combined <- readRDS(file.path(
 
 The chart below compares CTU-level modeled electricity (aggregated to county) against county-level delivery totals from 7610 filings and EIA 861 gap-fills. Similar to observations in natural gas modeling, we see under-estimates in Dakota and Washington counties, where large point source industrial facilities are not reported in CTU data due to privacy laws. The noticeable underestimate in Scott County is less clear, though may also be masked industrial data.
 
+Both charts use the latest year available across both sources.
+
 ```{r fig-county-elec-comparison}
 #| fig-cap: "CTU model aggregated to county vs. county activity totals"
 #| out-width: "95%"
 #| fig.height: 4
 #| fig.width: 10
 
+comparison_years <- intersect(
+  ctu_elec_combined %>% filter(inventory_year <= target_year) %>% pull(inventory_year),
+  county_elec_activity %>% filter(emissions_year <= target_year) %>% pull(emissions_year)
+)
+if (length(comparison_years) == 0) {
+  stop("No common year is available for the electricity comparison.")
+}
+comparison_year <- max(comparison_years)
+
 # ── CTU aggregated to county ────────────────────────────────────────────────
 ctu_county_elec <- ctu_elec_combined %>%
-  filter(inventory_year == target_year) %>%
+  filter(inventory_year == comparison_year) %>%
   transmute(
     county_name,
     mwh,
@@ -333,7 +344,7 @@ ctu_county_elec <- ctu_elec_combined %>%
 
 # ── County reference totals ─────────────────────────────────────────────────
 county_ref <- county_elec_activity %>%
-  filter(emissions_year == target_year)
+  filter(emissions_year == comparison_year)
 
 ctu_stack_colors <- c(
   "Residential (CTU model)" = colors$councilBlue,
@@ -372,7 +383,7 @@ fig_county_elec_comparison <- plot_ly(source = "fig-county-elec-comparison") %>%
     )
   ) %>%
   plotly_layout(
-    main_title = paste("Electricity: CTU model vs. county totals,", target_year),
+    main_title = paste("Electricity: CTU model vs. county totals,", comparison_year),
     subtitle = "",
     x_title = "County",
     y_title = "Megawatt-hours (MWh)",
@@ -388,12 +399,12 @@ fig_county_elec_comparison
 
 
 ```{r fig-county-elec-temporal}
-#| fig-cap: "CTU model vs. county activity totals, 2013–2022"
+#| fig-cap: "CTU model vs. county activity totals over time"
 #| out-width: "95%"
-#| fig.height: 8
+#| out-height: "700px"
 #| fig.width: 10
 
-year_range <- 2013:target_year
+year_range <- 2013:comparison_year
 
 # ── CTU aggregated to county, all years ─────────────────────────────────────
 ctu_county_elec_temporal <- ctu_elec_combined %>%
@@ -435,13 +446,13 @@ fig_list <- lapply(seq_along(counties_ordered), function(i) {
       mode = "lines",
       stackgroup = "one",
       showlegend = (i == 1),
+      customdata = ~category,
       hovertemplate = paste0(
         cty, " County<br>",
-        "%{text}<br>",
-        "%{y:,.0f} MWh<br>",
+        "Year: %{x}<br>",
+        "%{customdata}: %{y:,.0f} MWh<br>",
         "<extra></extra>"
-      ),
-      text = ~category
+      )
     ) %>%
     add_trace(
       data = county_elec_temporal %>% filter(county_name == cty),
@@ -449,24 +460,32 @@ fig_list <- lapply(seq_along(counties_ordered), function(i) {
       y = ~value_activity,
       type = "scatter",
       mode = "lines+markers",
-      line = list(color = "black", width = 2),
+      line = list(color = "black", width = 1),
       marker = list(color = "black", size = 4),
       name = "County total (7610/EIA)",
       showlegend = (i == 1),
       hovertemplate = paste0(
         cty, " County<br>",
+        "Year: %{x}<br>",
         "County total: %{y:,.0f} MWh<br>",
         "<extra></extra>"
       )
     ) %>%
+    plotly_layout() %>%
     layout(
+      xaxis = list(
+        showticklabels = i > 2 * (ceiling(length(counties_ordered) / 2) - 1)
+      ),
       annotations = list(
         text = cty,
         xref = "paper", yref = "paper",
         x = 0.5, y = 1.05,
         xanchor = "center", yanchor = "bottom",
         showarrow = FALSE,
-        font = list(size = 12)
+        font = list(
+          size = 14,
+          family = "Arial Narrow"
+        )
       )
     )
 
@@ -488,6 +507,7 @@ fig_county_elec_temporal <- subplot(
   ) %>%
   layout(
     hovermode = "x unified",
+    hoverlabel = list(bgcolor = "white", font = list(color = "black")),
     legend = list(
       orientation = "h",
       x = 0.5, xanchor = "center",

@@ -240,7 +240,7 @@ all_industrial_counties <- union(
   unique(mpca_county$county_name)
 )
 
-# 1
+# Step 1
 mpca_county_backcasted <- expand.grid(
   emissions_year = 2011:industrial_last_year,
   county_name = all_industrial_counties,
@@ -258,7 +258,7 @@ mpca_county_backcasted <- expand.grid(
   ) %>%
   ungroup()
 
-# 2
+# Step 2
 industrial_combined_2011_on <- expand.grid(
   emissions_year = 2011:industrial_last_year,
   county_name = all_industrial_counties,
@@ -278,7 +278,7 @@ industrial_combined_2011_on <- expand.grid(
     mcf_industrial_combined = mcf_ghgrp_industrial + mcf_mpca_industrial
   )
 
-# 3
+# Step 3
 industrial_combustion_full <- expand.grid(
   emissions_year = 2005:industrial_last_year,
   county_name = all_industrial_counties,
@@ -317,7 +317,7 @@ ggplot(
 
 # ── County buildings total ───────────────────────────────────────────────────
 
-county_buildings <- county_mcf %>%
+county_buildings_mcf <- county_mcf %>%
   left_join(powerplant_natgas, by = c("county_name", "emissions_year")) %>%
   left_join(refinery_natgas, by = c("county_name", "emissions_year")) %>%
   left_join(
@@ -331,7 +331,7 @@ county_buildings <- county_mcf %>%
 
 # Hold industrial and refinery at their recent shares of non-power-plant gas
 # after the last measured year
-industrial_share <- county_buildings %>%
+industrial_share <- county_buildings_mcf %>%
   filter(emissions_year %in% industrial_share_years) %>%
   group_by(county_name) %>%
   summarise(
@@ -346,7 +346,7 @@ message(
 )
 print(industrial_share)
 
-county_buildings <- county_buildings %>%
+county_buildings <- county_buildings_mcf %>%
   left_join(industrial_share, by = "county_name") %>%
   mutate(
     industrial_data_type = case_when(
