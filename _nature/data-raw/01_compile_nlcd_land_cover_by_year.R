@@ -177,7 +177,7 @@ pctBar <- function(percentage, msg = NULL) {
 # Loop thru years ---------------------------------------------------------
 # Create empty dataframes to store the results
 start_year <- 2000
-end_year <- 2022
+end_year <- if_else(exists("max_year"), max_year, 2025)
 
 
 # by county

@@ -1,5 +1,7 @@
 rm(list = ls())
 
+max_year <- 2025
+
 # 01 ----------------------------------------------------------------------
 # 01_compile_land_cover_carbon.R
 # Compiles sequestration rates by land cover type from peer-reviewed literature
