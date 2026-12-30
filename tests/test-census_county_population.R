@@ -52,7 +52,7 @@ testthat::test_that("All CPRG counties are included and flagged", {
 testthat::test_that("County populations are plausible", {
   # Hennepin is the largest county in either state in every year
   largest <- census_county_population %>%
-    filter(state_abb == "MN") %>% 
+    filter(state_abb == "MN") %>%
     group_by(population_year) %>%
     slice_max(population, n = 1)
   testthat::expect_equal(unique(largest$county_name), "Hennepin")

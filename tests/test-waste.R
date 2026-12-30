@@ -173,4 +173,3 @@ testthat::test_that("compiled county emissions match the solid waste output", {
   testthat::expect_setequal(compiled$emissions_year, source_total$emissions_year)
   testthat::expect_equal(compare$compiled, compare$source, tolerance = 1e-6)
 })
-
