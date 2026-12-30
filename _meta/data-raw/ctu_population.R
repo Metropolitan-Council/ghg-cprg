@@ -178,18 +178,20 @@ ctu_pop_estimates <- ctu_estimates_2000 %>%
   # years so they join to emissions inputs and stay one continuous CTU
   left_join(
     tribble(
-      ~ctu_name,      ~geoid,  ~gnis_city, ~coctu_id_gnis_city,
-      "Empire",       "27037", "02831011", "03702831011",
-      "Credit River", "27139", "02830139", "13902830139"
+      ~ctu_name,      ~geoid,  ~ctuid_city, ~coctu_id_fips_city, ~gnis_city, ~coctu_id_gnis_city,
+      "Empire",       "27037", "19358",     "03719358",          "02831011", "03702831011",
+      "Credit River", "27139", "13708",     "13913708",          "02830139", "13902830139"
     ),
     by = c("ctu_name", "geoid")
   ) %>%
   mutate(
     ctu_class     = if_else(!is.na(gnis_city), "CITY", ctu_class),
+    ctuid         = coalesce(ctuid_city, ctuid),
+    coctu_id_fips = coalesce(coctu_id_fips_city, coctu_id_fips),
     gnis          = coalesce(gnis_city, gnis),
     coctu_id_gnis = coalesce(coctu_id_gnis_city, coctu_id_gnis)
   ) %>%
-  select(-gnis_city, -coctu_id_gnis_city) %>%
+  select(-ctuid_city, -coctu_id_fips_city, -gnis_city, -coctu_id_gnis_city) %>%
   group_by(
     geoid, inventory_year
   ) %>%
